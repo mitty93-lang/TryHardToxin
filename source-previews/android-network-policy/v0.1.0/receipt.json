@@ -1,0 +1,25 @@
+{
+  "id": "THT-NETWORK-POLICY",
+  "version": "0.1.0",
+  "license": "MIT",
+  "artifact_commit": "ae548628364d2f8dbdde1f3af5db55f1a7e926ca",
+  "source_zip": "https://raw.githubusercontent.com/mitty93-lang/TryHardToxin/ae548628364d2f8dbdde1f3af5db55f1a7e926ca/source-previews/android-network-policy/TryHardToxin-network-policy-review-v0.1.0-source-preview.zip",
+  "source_sha256": "71ebe9e262dd2dcbbb3d94761d3a2df14c656ed3c60e35816dfacfc365f33320",
+  "source_git_blob": "a7f8b6669b0f3495948281bf771a971be7de3faf",
+  "tests": {
+    "python": 121,
+    "source_files": 81,
+    "requirements": 17,
+    "reproducible_zip": true
+  },
+  "real_android_evidence": {
+    "source_run_id": 49099302927,
+    "api_scopes": [
+      "35",
+      "36",
+      "37.2"
+    ],
+    "result": "review on all three: no evidence of PAC or explicit DNS mode in older audit format, correctly unverified"
+  },
+  "scope": "offline policy review plus one read-only PAC observation; source only, no production APK, physical devices, or network probes"
+}
