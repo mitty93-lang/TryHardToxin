@@ -131,7 +131,9 @@
         "tools/review_qualification_trend.py",
         "docs/ANDROID-QUALIFICATION-TREND.md",
         "tools/audit_privacy_batch.py",
-        "docs/PRIVATE-SAFE-AUDIT-BATCH.md"
+        "docs/PRIVATE-SAFE-AUDIT-BATCH.md",
+        "tools/verify_emulator_apk_evidence.py",
+        "docs/EMULATOR-APK-EVIDENCE-MATCH.md"
       ]
     },
     {

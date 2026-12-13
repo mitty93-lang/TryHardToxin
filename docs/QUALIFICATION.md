@@ -78,3 +78,7 @@ Verified the checked-in Android XML against the reviewed manifest policy: one re
 ## Android Device Admin Declaration Review v0.1.0 — source preview
 
 The exact checked-in manifest resolved a single administrator XML definition. The receiver binding and action matched the reviewed policy, and the default resource declared zero administrator policy grants. See [the replay scope](../source-previews/android-admin-declaration-review/v0.1.0/EVIDENCE.md).
+
+## Emulator APK Evidence Match v0.1.0 — source preview
+
+Verified all four original debug qualification archives from canonical run 49152608066. The actual app and instrumentation APK digests matched those recorded by all three exact emulator API reports. See [the replay scope](../source-previews/emulator-apk-evidence-match/v0.1.0/EVIDENCE.md).
