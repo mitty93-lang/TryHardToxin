@@ -1,0 +1,24 @@
+{
+  "actual_replay_sha256": "0ea471ae2a6db73f5e5d3ba3e11297f72b7ae50be10f4e48cf9811128bcdabdc",
+  "artifact_commit": "c378c6bee85cc2ecf752f6b54002914ad8c9a103",
+  "bytes": 320374,
+  "channel": "source-preview",
+  "compression_runtime": "1.3.2",
+  "expected_parent": "6cc344cba6fd4dead48d29458c20d9903d14fe75",
+  "new_python_tests": 10,
+  "packaged_manifest_sha256": "9b093b6fb7afab4ba691f71bda9088b6ab574479e277252c19b44c3878dddbb7",
+  "production_apk": false,
+  "python_tests": 354,
+  "sha256": "9a79bc33a4e487ac52fd33469714aaa456d1d4bd3094d2dadee73d46f0334d5c",
+  "source_files": 235,
+  "source_zip": "source-previews/host-qualification-checkpoints/TryHardToxin-host-qualification-checkpoints-v0.1.0-source-preview.zip",
+  "verified_interruption_summary": {
+    "completed_before_interrupt": 1,
+    "exit_code": 130,
+    "interrupted_stage_recorded": true,
+    "next_stage_not_started": true,
+    "startup_checkpoint_observed": true,
+    "verified_log_digests": 2
+  },
+  "version": "0.1.0"
+}
