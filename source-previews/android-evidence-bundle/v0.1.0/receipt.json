@@ -1,0 +1,14 @@
+{
+  "actual_android_ci_artifact_ids": [
+    16672508698,
+    16672627202,
+    16672921281
+  ],
+  "artifact_commit": "804faed2ea744b6285ce6f04c4932e34242982f5",
+  "production_apk": false,
+  "python_tests": 144,
+  "sha256": "26b276523a70502cf3e0cd9be4204c1e7864a0e174c09d1aadae5170fffbbb72",
+  "source_files": 99,
+  "source_zip": "source-previews/android-evidence-bundle/TryHardToxin-evidence-bundle-verifier-v0.1.0-source-preview.zip",
+  "verified_baseline_ci": 49105595629
+}
