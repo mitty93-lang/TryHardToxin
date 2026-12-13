@@ -1,0 +1,27 @@
+{
+  "actual_replay_sha256": {
+    "host-evidence-macos-latest": "1271f58f55a6cb604b88a6baae4b96ccc9bdd1808d1f0779d429b5c8a750436a",
+    "host-evidence-ubuntu-latest": "1271f58f55a6cb604b88a6baae4b96ccc9bdd1808d1f0779d429b5c8a750436a",
+    "host-evidence-windows-latest": "1271f58f55a6cb604b88a6baae4b96ccc9bdd1808d1f0779d429b5c8a750436a"
+  },
+  "artifact_commit": "0a2ed34a55938399c6093f8f5c836caf63ae55d0",
+  "bytes": 202662,
+  "channel": "source-preview",
+  "compression_runtime": "1.3.2",
+  "expected_parent": "68b47bee16f8e74ee5dc1ab5232f11c982a311e2",
+  "new_python_tests": 10,
+  "packaged_manifest_sha256": "93d7c25f80b96ef8f88ca2e586e7b3fb2ab84ebd762c1c0abf07463f65d281fe",
+  "production_apk": false,
+  "python_tests": 197,
+  "sha256": "2f4cd1f38b14c8871841e6eb34657e1e01f8a5d22f1e418cb13b293c00d7569d",
+  "source_files": 141,
+  "source_zip": "source-previews/host-qualification-evidence/TryHardToxin-host-qualification-evidence-v0.1.0-source-preview.zip",
+  "verified_ci_artifact_ids": [
+    16681376570,
+    16681252828,
+    16680869775
+  ],
+  "verified_ci_run": 49126533657,
+  "verified_host_log_hashes": 15,
+  "version": "0.1.0"
+}
