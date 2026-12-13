@@ -4,7 +4,7 @@ import json
 from pathlib import Path, PurePosixPath
 
 ROOT = Path(__file__).resolve().parents[1]
-BASELINE = {f"THT-R{i:02d}" for i in range(1, 17)}
+BASELINE = {f"THT-R{i:02d}" for i in range(1, 18)}
 
 def verify(root=ROOT):
     root = Path(root)

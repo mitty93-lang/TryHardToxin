@@ -162,6 +162,16 @@ Canonical additive specification for TryHardToxin. This records the full connect
 
 **Traceability:** [docs/ENGINEERING.md](../docs/ENGINEERING.md) · [tools/qualification.py](../tools/qualification.py) · [docs/REQUIREMENTS.md](../docs/REQUIREMENTS.md) · [requirements.json](../requirements.json)
 
+## THT-R17 — Preventative CI and operational maintenance
+
+**Requirement:** Continuously inspect workflows, failed jobs, artifact integrity, SDK and dependency compatibility and scheduled task continuity. Diagnose and repair root causes in parallel with all existing R&D tracks; never mask failures or weaken qualification.
+
+**Acceptance:** Record incident evidence, implement targeted repairs, execute affected real workflows, retain prior results and keep independent tracks operating.
+
+**Current planning status:** partial.
+
+**Traceability:** [docs/CI-MAINTENANCE.md](../docs/CI-MAINTENANCE.md) · [tools/ci_avd.py](../tools/ci_avd.py) · [tests/test_pipeline.py](../tests/test_pipeline.py) · [.github/workflows/qualification.yml](../.github/workflows/qualification.yml) · [.github/workflows/continuous-catalog.yml](../.github/workflows/continuous-catalog.yml)
+
 ## Continuity
 
 Review [the machine-readable ledger](../requirements.json), existing source, qualification results and prior handoff before every R&D cycle. New requirements are additive unless expressly superseded. Preserve historical results and the latest qualified release. An individual incomplete track does not cancel independent work. Do not confuse the project target with demonstrated functionality.
