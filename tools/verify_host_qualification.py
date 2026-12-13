@@ -33,6 +33,29 @@ def verified_bytes(path, expected):
     return raw
 
 
+def checkpoint_state(report, rows):
+    keys = {"planned_stages", "active_stage", "state"}
+    present = keys & report.keys()
+    if not present:
+        return "legacy"
+    if present != keys or report["planned_stages"] != list(STAGES):
+        raise ValueError("incomplete or unknown checkpoint plan")
+    state, active = report["state"], report["active_stage"]
+    interrupted = [i for i,r in enumerate(rows) if r.get("reason") == "KeyboardInterrupt"]
+    if state == "running":
+        if len(rows) >= len(STAGES) or active not in (None, STAGES[len(rows)]) or interrupted:
+            raise ValueError("inconsistent running checkpoint")
+    elif state == "completed":
+        if len(rows) != len(STAGES) or active is not None or interrupted:
+            raise ValueError("inconsistent completed checkpoint")
+    elif state == "interrupted":
+        if not rows or active is not None or interrupted != [len(rows)-1] or rows[-1]["result"] != "incomplete":
+            raise ValueError("inconsistent interrupted checkpoint")
+    else:
+        raise ValueError("unknown checkpoint state")
+    return state
+
+
 def inspect(raw):
     with zipfile.ZipFile(io.BytesIO(raw)) as arc:
         members = {}
@@ -75,11 +98,12 @@ def inspect(raw):
                 raise ValueError("log size or digest mismatch")
             declared.add(name)
             states[stage] = state
+        checkpoint = checkpoint_state(report, rows)
         coherent = len(states) == len(STAGES) and all(s == "pass" for s in states.values())
         if declared != set(members) or coherent != all_pass:
             raise ValueError("extra logs or incorrect aggregate result")
     return {"schema": 1, "scope": "archived_host_qualification",
-            "verified_logs": len(states), "stages": {s: states.get(s, "unrecorded") for s in STAGES},
+            "verified_logs": len(states), "checkpoint_state": checkpoint, "stages": {s: states.get(s, "unrecorded") for s in STAGES},
             "complete_record_set": len(states) == len(STAGES),
             "outcome": "verified_pass" if coherent else "verified_review",
             "production_qualified": False}

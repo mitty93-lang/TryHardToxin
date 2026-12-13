@@ -249,7 +249,9 @@
         "tools/check_requirements_parity.py",
         "docs/REQUIREMENTS-DOCUMENTATION-PARITY.md",
         "tools/qualification.py",
-        "docs/HOST-QUALIFICATION-CHECKPOINTS.md"
+        "docs/HOST-QUALIFICATION-CHECKPOINTS.md",
+        "tools/verify_host_qualification.py",
+        "docs/HOST-CHECKPOINT-EVIDENCE-VERIFY.md"
       ]
     }
   ]
