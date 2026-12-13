@@ -14,6 +14,14 @@
 
 ---
 
+## Start here
+
+**Latest source preview:** [Android Installer Review v0.1.0](source-previews/android-installer-review/v0.1.0/README.md) checks installer records in authorized Android audit exports. **No production APK is published.**
+
+- [Download verified source previews](#published-source-previews) or follow the [quick start](#quick-start).
+- [Requirements and roadmap](docs/REQUIREMENTS.md) and [release and qualification status](#release-status).
+- [Public failure ledger](FAILURE-LEDGER.md).
+
 ## Your phone. Your security.
 
 TryHardToxin is a free, open-source initiative to make advanced Android security maintenance accessible to ordinary people, security-conscious professionals and authorized device administrators. It brings update assessment, security hardening, threat intelligence, configuration monitoring and evidence collection into a single project.
