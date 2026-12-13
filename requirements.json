@@ -240,7 +240,8 @@
         "tools/review_android_admin_declarations.py",
         "docs/ANDROID-ADMIN-DECLARATION-REVIEW.md",
         "tools/review_qualification_retention.py",
-        "docs/QUALIFICATION-EVIDENCE-RETENTION.md"
+        "docs/QUALIFICATION-EVIDENCE-RETENTION.md",
+        "docs/SOURCE-INTEGRITY-HARDENING.md"
       ]
     }
   ]

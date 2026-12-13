@@ -90,3 +90,7 @@ Verified original simulator evidence archives from canonical run 49155079085 and
 ## Qualification Evidence Retention Review v0.1.0 — source preview
 
 Verified retention metadata for all ten original expected artifact records from run 49158320380. Seven-day and exact-expiry deadline replays produced the intended classifications without making claims about live availability or retrieving archive bytes. See [the replay scope](../source-previews/qualification-evidence-retention/v0.1.0/EVIDENCE.md).
+
+## Source Integrity Hardening v0.1.0 — source preview
+
+The existing host source-integrity stage now validates a bounded, unambiguous manifest and checks portable regular source files for exact SHA-256. Local canonical and clean ZIP replays matched. See [the replay scope](../source-previews/source-integrity-hardening/v0.1.0/EVIDENCE.md).

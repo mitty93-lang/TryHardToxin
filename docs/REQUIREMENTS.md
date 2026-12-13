@@ -170,7 +170,7 @@ Canonical additive specification for TryHardToxin. This records the full connect
 
 **Current planning status:** partial.
 
-**Traceability:** [Qualification Evidence Retention Review](QUALIFICATION-EVIDENCE-RETENTION.md) · [Android Device Admin Declaration Review](ANDROID-ADMIN-DECLARATION-REVIEW.md) · [Android Manifest Contract Review](ANDROID-MANIFEST-CONTRACT.md) · [Android Build Contract Review](ANDROID-BUILD-CONTRACT.md) · [docs/CI-MAINTENANCE.md](../docs/CI-MAINTENANCE.md) · [tools/ci_avd.py](../tools/ci_avd.py) · [tests/test_pipeline.py](../tests/test_pipeline.py) · [.github/workflows/qualification.yml](../.github/workflows/qualification.yml) · [.github/workflows/continuous-catalog.yml](../.github/workflows/continuous-catalog.yml)
+**Traceability:** [Source Integrity Hardening](SOURCE-INTEGRITY-HARDENING.md) · [Qualification Evidence Retention Review](QUALIFICATION-EVIDENCE-RETENTION.md) · [Android Device Admin Declaration Review](ANDROID-ADMIN-DECLARATION-REVIEW.md) · [Android Manifest Contract Review](ANDROID-MANIFEST-CONTRACT.md) · [Android Build Contract Review](ANDROID-BUILD-CONTRACT.md) · [docs/CI-MAINTENANCE.md](../docs/CI-MAINTENANCE.md) · [tools/ci_avd.py](../tools/ci_avd.py) · [tests/test_pipeline.py](../tests/test_pipeline.py) · [.github/workflows/qualification.yml](../.github/workflows/qualification.yml) · [.github/workflows/continuous-catalog.yml](../.github/workflows/continuous-catalog.yml)
 
 ## Continuity
 
