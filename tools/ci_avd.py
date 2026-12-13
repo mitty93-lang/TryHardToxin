@@ -133,6 +133,30 @@ def run(api, sdk, apk, test_apk, out):
                     evidence['checks']['postcondition_report'] = 'pass'
                 except (ValueError, TypeError, KeyError, AttributeError):
                     evidence['checks']['postcondition_report'] = 'needs_rework'
+            # Exercise installer evidence on the same real read-only audit.
+            # A debug image can legitimately contain app installs with no
+            # installer of record; valid review output is not a policy pass.
+            if len(reports) != 1:
+                evidence['checks']['installer_report'] = 'incomplete'
+            else:
+                installers = call([sys.executable, ROOT/'tools'/'review_installers.py', reports[0].parent,
+                                   '--allow-installer', 'com.android.vending'], timeout=60, check=False)
+                (out/'installer-review.log').write_text(installers.stdout+'\n'+installers.stderr, encoding='utf-8')
+                try:
+                    summary = json.loads(installers.stdout)
+                    counts = summary['counts']
+                    schema_ok = (summary['schema']==1 and summary['scope']=='third_party_apps_reported_by_audit'
+                                 and set(counts)=={'approved_installer','installer_not_approved','installer_unverified'}
+                                 and all(type(n) is int and n>=0 for n in counts.values())
+                                 and 'packages' not in summary)
+                    expected = ('review' if counts['installer_not_approved'] or counts['installer_unverified']
+                                else 'matches_policy' if counts['approved_installer'] else 'no_apps_reported')
+                    if not schema_ok or summary['result'] != expected or installers.returncode != (1 if expected=='review' else 0):
+                        raise ValueError('inconsistent installer report')
+                    evidence['installer_review'] = summary
+                    evidence['checks']['installer_report'] = 'pass'
+                except (ValueError, TypeError, KeyError, AttributeError):
+                    evidence['checks']['installer_report'] = 'needs_rework'
             evidence['result'] = 'pass' if all(x == 'pass' for x in evidence['checks'].values()) else 'needs_rework'
     except (RuntimeError, OSError, sp.SubprocessError) as exc:
         evidence['reason'] = str(exc)[:1000]
