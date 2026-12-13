@@ -1,0 +1,15 @@
+{
+  "actual_android_ci_artifact_ids": [
+    16677278332,
+    16677665791,
+    16677581862
+  ],
+  "artifact_commit": "c834f82452daa581ee936ea30b7213743ede5ad4",
+  "bytes": 176818,
+  "production_apk": false,
+  "python_tests": 167,
+  "sha256": "32c9e238ab78734146dcd69cacfd5477f07b10d001ed955fe1d81473809185d0",
+  "source_files": 123,
+  "source_zip": "source-previews/android-qualification-matrix/TryHardToxin-qualification-matrix-v0.1.0-source-preview.zip",
+  "verified_baseline_ci": 49116946957
+}
