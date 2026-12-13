@@ -1,0 +1,109 @@
+# SPDX-License-Identifier: MIT
+# Adam Joseph Rivers, CEO & Founder, Synthicsoft Labs LLC
+import hashlib
+import json
+from pathlib import Path
+import subprocess
+import sys
+import tempfile
+import unittest
+from zipfile import ZipFile
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
+from verify_source_preview_receipt import verify
+
+HEAD = "a"*40
+
+
+def sha(data):
+    return hashlib.sha256(data).hexdigest()
+
+
+class ReceiptVerifier(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.tmp.cleanup)
+        root = Path(self.tmp.name)
+        self.archive = root / "TryHardToxin-sample-v0.1.0-source-preview.zip"
+        self.receipt = root / "receipt.json"
+        self.sums = root / "SHA256SUMS"
+        manifest = json.dumps({"proof.txt": sha(b"example")}).encode()
+        with ZipFile(self.archive, "w") as z:
+            z.writestr("proof.txt", b"example")
+            z.writestr("SOURCE-SHA256.json", manifest)
+        blob = self.archive.read_bytes()
+        self.record = {"version": "0.1.0", "channel": "source-preview", "artifact_commit": HEAD,
+                       "source_zip": "source-previews/sample/" + self.archive.name, "production_apk": False,
+                       "sha256": sha(blob), "bytes": len(blob), "source_files": 1,
+                       "packaged_manifest_sha256": sha(manifest)}
+        self.sums.write_text(sha(blob) + "  " + self.archive.name + "\n", encoding="ascii")
+
+    def write_receipt(self):
+        data = json.dumps(self.record).encode()
+        self.receipt.write_bytes(data)
+        return sha(data)
+
+    def result(self, commit=HEAD, receipt_hash=None):
+        valid_sha = self.write_receipt()
+        return verify(self.receipt, receipt_hash or valid_sha, commit, self.sums, self.archive)
+
+    def test_success(self):
+        found = self.result()
+        self.assertEqual(found["outcome"], "verified")
+        self.assertEqual(found["source_files_verified"], 1)
+        self.assertFalse(found["production_qualified"])
+
+    def test_wrong_reviewed_receipt(self):
+        with self.assertRaises(ValueError):
+            self.result(receipt_hash="0"*64)
+
+    def test_wrong_commit(self):
+        with self.assertRaises(ValueError):
+            self.result(commit="b"*40)
+
+    def test_wrong_channel(self):
+        self.record["channel"] = "production"
+        with self.assertRaises(ValueError):
+            self.result()
+
+    def test_false_production_proof_rejected(self):
+        self.record["production_apk"] = 0
+        with self.assertRaises(ValueError):
+            self.result()
+
+    def test_unexpected_release_version(self):
+        self.record["version"] = "2.0.0"
+        with self.assertRaises(ValueError):
+            self.result()
+
+    def test_wrong_manifest_and_count(self):
+        self.record["source_files"] = 2
+        with self.assertRaises(ValueError):
+            self.result()
+        self.record["source_files"] = 1
+        self.record["packaged_manifest_sha256"] = "0"*64
+        with self.assertRaises(ValueError):
+            self.result()
+
+    def test_tampered_archive(self):
+        self.archive.write_bytes(b"broken")
+        with self.assertRaises(ValueError):
+            self.result()
+
+    def test_checksum_bad_and_multiple(self):
+        existing = self.sums.read_text()
+        for value in ("0"*64 + "  " + self.archive.name, existing * 2):
+            self.sums.write_text(value)
+            with self.assertRaises(ValueError):
+                self.result()
+
+    def test_cli_no_partial_output(self):
+        receipt_sha = self.write_receipt()
+        self.archive.write_bytes(b"unexpected")
+        cmd = [sys.executable, "-B", str(Path(__file__).resolve().parents[1] / "tools/verify_source_preview_receipt.py"),
+               "--receipt", str(self.receipt), "--receipt-sha256", receipt_sha, "--expected-commit", HEAD,
+               "--checksums", str(self.sums), "--archive", str(self.archive)]
+        result = subprocess.run(cmd, capture_output=True, check=False)
+        self.assertEqual(result.returncode, 2)
+        self.assertEqual(result.stdout, b"")
+        self.assertNotIn(str(self.archive).encode(), result.stderr)

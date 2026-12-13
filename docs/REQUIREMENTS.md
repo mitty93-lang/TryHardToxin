@@ -110,7 +110,7 @@ Canonical additive specification for TryHardToxin. This records the full connect
 
 **Current planning status:** partial.
 
-**Traceability:** [Source Preview Change Audit](SOURCE-PREVIEW-CHANGE-AUDIT.md) · [Qualification Delivery Audit](QUALIFICATION-DELIVERY-AUDIT.md) · [Host Qualification Evidence](HOST-QUALIFICATION-EVIDENCE.md) · [docs/ENGINEERING.md](../docs/ENGINEERING.md) · [tools/qualification.py](../tools/qualification.py) · [tools/retry.py](../tools/retry.py) · [.github/workflows/qualification.yml](../.github/workflows/qualification.yml) · [.github/workflows/continuous-catalog.yml](../.github/workflows/continuous-catalog.yml)
+**Traceability:** [Source Preview Receipt Verify](SOURCE-PREVIEW-RECEIPT-VERIFY.md) · [Source Preview Change Audit](SOURCE-PREVIEW-CHANGE-AUDIT.md) · [Qualification Delivery Audit](QUALIFICATION-DELIVERY-AUDIT.md) · [Host Qualification Evidence](HOST-QUALIFICATION-EVIDENCE.md) · [docs/ENGINEERING.md](../docs/ENGINEERING.md) · [tools/qualification.py](../tools/qualification.py) · [tools/retry.py](../tools/retry.py) · [.github/workflows/qualification.yml](../.github/workflows/qualification.yml) · [.github/workflows/continuous-catalog.yml](../.github/workflows/continuous-catalog.yml)
 
 ## THT-R12 — Production assurance
 

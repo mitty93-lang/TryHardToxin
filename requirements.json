@@ -151,7 +151,9 @@
         "tools/audit_qualification_delivery.py",
         "docs/QUALIFICATION-DELIVERY-AUDIT.md",
         "tools/audit_source_preview_changes.py",
-        "docs/SOURCE-PREVIEW-CHANGE-AUDIT.md"
+        "docs/SOURCE-PREVIEW-CHANGE-AUDIT.md",
+        "tools/verify_source_preview_receipt.py",
+        "docs/SOURCE-PREVIEW-RECEIPT-VERIFY.md"
       ]
     },
     {

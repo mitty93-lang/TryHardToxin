@@ -62,3 +62,7 @@ Verified the two prior source previews using their public original ZIP bytes and
 ## Private-Safe Audit Batch v0.1.0 — source preview
 
 The offline CLI summarized the three API 35, 36 and 37.2 audit ZIPs from canonical run 49123622104. Independent counting reproduced the pooled report, observation and finding counts. See [the replay scope](../source-previews/private-safe-audit-batch/v0.1.0/EVIDENCE.md).
+
+## Source Preview Receipt Verify v0.1.0 — source preview
+
+Verified the receipts, checksum rows, original archive bytes, three inner manifests and all 461 declared source files across three earlier public previews. See [the replay scope](../source-previews/source-preview-receipt-verify/v0.1.0/EVIDENCE.md).
