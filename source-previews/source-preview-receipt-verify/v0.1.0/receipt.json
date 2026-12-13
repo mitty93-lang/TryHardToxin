@@ -1,0 +1,22 @@
+{
+  "actual_replay_sha256": {
+    "private-safe-audit-batch": "cf10e7ca207e64b5075256c048849c90e7b9aa00b03217525593c9c493f2dbae",
+    "qualification-delivery-audit": "e650bec562053b7f4ea83422fdb3cdf7da25c94d1f8720171dfb88f7e03119e8",
+    "source-preview-change-audit": "89309fffbc8645b44d853bdb0b89203a041a67f295b9ea085ae1775b466e62ac"
+  },
+  "artifact_commit": "27a59345804e375e0d411d1f98d1f5510c86645f",
+  "bytes": 236143,
+  "channel": "source-preview",
+  "compression_runtime": "1.3.2",
+  "expected_parent": "4b29387a15b3e633c1fe62a6a1ba81c96405558f",
+  "new_python_tests": 10,
+  "packaged_manifest_sha256": "8280062394fdbe0f6c155743fd839da92050c4fdee98619968bfa0c6a451999e",
+  "production_apk": false,
+  "python_tests": 239,
+  "sha256": "9fc4ecfb0640b6900da7bd6e5f1207d1f273f416c3f9e224b612261def7ca911",
+  "source_files": 166,
+  "source_zip": "source-previews/source-preview-receipt-verify/TryHardToxin-source-preview-receipt-verify-v0.1.0-source-preview.zip",
+  "verified_replay_packages": 3,
+  "verified_replay_source_files": 461,
+  "version": "0.1.0"
+}
