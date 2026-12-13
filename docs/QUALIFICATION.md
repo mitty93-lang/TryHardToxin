@@ -58,3 +58,7 @@ Offline reconciliation of canonical run 49131196624 verified the original aggreg
 ## Source Preview Change Audit v0.1.0 — source preview
 
 Verified the two prior source previews using their public original ZIP bytes and independent release checksums: 141 baseline files, 147 candidate files, six approved additions, four approved modifications and no removals. See [the replay scope](../source-previews/source-preview-change-audit/v0.1.0/EVIDENCE.md).
+
+## Private-Safe Audit Batch v0.1.0 — source preview
+
+The offline CLI summarized the three API 35, 36 and 37.2 audit ZIPs from canonical run 49123622104. Independent counting reproduced the pooled report, observation and finding counts. See [the replay scope](../source-previews/private-safe-audit-batch/v0.1.0/EVIDENCE.md).

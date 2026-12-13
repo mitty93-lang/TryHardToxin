@@ -100,7 +100,7 @@ Canonical additive specification for TryHardToxin. This records the full connect
 
 **Current planning status:** open.
 
-**Traceability:** [Qualification Trend](ANDROID-QUALIFICATION-TREND.md) · [Qualification Run Binding](ANDROID-QUALIFICATION-RUN-BINDING.md) · [tools/avd.py](../tools/avd.py) · [tools/ci_avd.py](../tools/ci_avd.py) · [.github/workflows/qualification.yml](../.github/workflows/qualification.yml)
+**Traceability:** [Private-Safe Audit Batch](PRIVATE-SAFE-AUDIT-BATCH.md) · [Qualification Trend](ANDROID-QUALIFICATION-TREND.md) · [Qualification Run Binding](ANDROID-QUALIFICATION-RUN-BINDING.md) · [tools/avd.py](../tools/avd.py) · [tools/ci_avd.py](../tools/ci_avd.py) · [.github/workflows/qualification.yml](../.github/workflows/qualification.yml)
 
 ## THT-R11 — Continuous R&D and recovery
 

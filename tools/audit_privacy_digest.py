@@ -46,7 +46,11 @@ def summarize(folder):
         if not hmac.compare_digest(hashlib.sha256(blob).hexdigest(), expected):
             raise ValueError("digest mismatch")
         values[name] = parse(blob)
-    after, envelope = values[AUDIT], values[FINDINGS]
+    return summarize_reports(values[AUDIT], values[FINDINGS])
+
+
+def summarize_reports(after, envelope):
+    """Normalize validated documents without emitting raw report values."""
     if type(envelope) is not dict:
         raise ValueError("invalid findings envelope")
     findings = envelope.get("findings")

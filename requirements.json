@@ -129,7 +129,9 @@
         "tools/review_qualification_run_binding.py",
         "docs/ANDROID-QUALIFICATION-RUN-BINDING.md",
         "tools/review_qualification_trend.py",
-        "docs/ANDROID-QUALIFICATION-TREND.md"
+        "docs/ANDROID-QUALIFICATION-TREND.md",
+        "tools/audit_privacy_batch.py",
+        "docs/PRIVATE-SAFE-AUDIT-BATCH.md"
       ]
     },
     {
