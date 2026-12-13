@@ -1,96 +1,259 @@
 <div align="center">
-  <img src="site/mark.svg" width="112" alt="TryHardToxin shield">
+  <img src="site/mark.svg" width="120" alt="TryHardToxin shield">
   <h1>TryHardToxin</h1>
-  <p><strong>Update. Harden. Verify.</strong></p>
-  <p>Open-source Android security maintenance by Synthicsoft Labs LLC.</p>
-  <p><a href="#quick-start">Get started</a> · <a href="#android-app">Android app</a> · <a href="docs/SECURITY.md">Security model</a> · <a href="docs/QUALIFICATION.md">Test evidence</a> · <a href="site/index.html">Project presentation</a></p>
-  <p><img alt="License MIT" src="https://img.shields.io/badge/license-MIT-006c65"> <img alt="Version 0.5.1" src="https://img.shields.io/badge/version-0.5.1-172b32"> <img alt="Source preview" src="https://img.shields.io/badge/qualification-source%20preview-e6a23c"></p>
+  <h3>Update. Harden. Verify.</h3>
+  <p><strong>Open-source Android security maintenance and threat-informed defense.</strong></p>
+  <p>Built by Synthicsoft Labs LLC · Free to use · Local-first · No application subscription or API key</p>
+  <p>
+    <a href="LICENSE"><img alt="MIT license" src="https://img.shields.io/badge/license-MIT-006c65?style=for-the-badge"></a>
+    <a href="#release-status"><img alt="Version 0.5.1 source preview" src="https://img.shields.io/badge/0.5.1-source_preview-172b32?style=for-the-badge"></a>
+    <a href="https://github.com/mitty93-lang/TryHardToxin/actions"><img alt="Live qualification workflow status" src="https://github.com/mitty93-lang/TryHardToxin/actions/workflows/qualification.yml/badge.svg?branch=main"></a>
+  </p>
+  <p><a href="#quick-start">Quick start</a> · <a href="#what-it-addresses">Threat coverage</a> · <a href="#how-it-works">Architecture</a> · <a href="#android-app">Android app</a> · <a href="#release-status">Release status</a> · <a href="#contributing">Contribute</a></p>
 </div>
+
+---
 
 ## Your phone. Your security.
 
-TryHardToxin runs a launch-triggered defensive maintenance transaction, verifies each supported change, and records unresolved attack surfaces separately. Use a USB companion on Windows, Linux or macOS, or the native Android dashboard without a PC. No root, application account, API key, paid tier or background telemetry.
+TryHardToxin is a free, open-source initiative to make advanced Android security maintenance accessible to ordinary people, security-conscious professionals and authorized device administrators. It brings update assessment, security hardening, threat intelligence, configuration monitoring and evidence collection into a single project.
 
-| Capability | USB companion | Native Android |
-|---|---|---|
-| OS, vendor firmware, modem, bootloader | OEM workflow; validated Pixel full OTA adapter | OEM update settings |
-| Google Play system updates / Mainline | Guided updates; APEX inventory | Security settings |
-| Play Store, Galaxy Store, other apps | Trusted store guidance; inventory | Store shortcuts and guidance |
-| CVE and exploited-vulnerability research | Official feeds, candidate patch gaps, KEV overlap | Official advisory links and reported patch reference |
-| Security settings | Four reversible settings with readback and journal | Local audit and security settings |
-| Boot verification, SELinux, privileged access | Reported state and evidence | Limited by Android app permissions |
-| Automatic OS updates | OEM workflow | Supported device-owner automatic policy |
-| Evidence | Local JSON, SHA-256 manifest | Shareable local summary |
+**The mission:** make devices harder to compromise, reduce opportunities for persistent access, and make it easier for their owners to maintain and verify effective protections as threats evolve.
+
+There are two complementary applications: a USB-connected PC companion for Windows, Linux and macOS, and a native Android app intended to work without a computer. The companion currently automates a narrowly scoped security-configuration transaction on authorized devices; the mobile app audits personal devices and applies supported policies on already authorized Android Enterprise device-owner deployments.
+
+> [!NOTE]
+> **Current release channel: engineering source preview (v0.5.1).** The project builds a debug APK, and host and JVM checks have passed. Production signing, full emulator qualification and applicable OEM hardware qualification are still engineering work. See [release status](#release-status) before installing anything.
+
+## Why TryHardToxin exists
+
+Android security is distributed across the operating system, manufacturer firmware, hardware components, Google Play system modules, app stores, application permissions and network settings. Staying current is not always as simple as installing a single update.
+
+The project was inspired by the practical challenge of maintaining trustworthy devices in the face of persistent intrusion attempts, interference with updates, unexpected privileged components and suspicious network configuration changes. Those reported observations informed the defensive design; they do not by themselves identify a particular attacker or establish that a device is infected.
+
+TryHardToxin combines that motivation with public Android security research and a continuously growing defensive catalog. Its name is a tongue-in-cheek tribute to making life difficult for would-be intruders. Its purpose is strictly protective: defend the devices people own or are authorized to administer.
+
+## Who it's for
+
+| Use case | How TryHardToxin helps |
+| --- | --- |
+| Everyday Android owners | Understand patch status, security settings and update pathways without a subscription. |
+| Privacy-conscious users | Review unexpected proxy, DNS, VPN, overlay and privileged-access configurations. |
+| People concerned about targeted surveillance | Identify relevant defensive checks and unresolved risks; use the findings alongside specialist security assistance. |
+| IT administrators | Maintain authorized managed devices using supported Android policies and local verification. |
+| Security researchers and incident responders | Collect structured observations, compare configuration drift and reproduce defensive checks in a controlled lab. |
+| Open-source contributors | Extend the catalog, improve supported controls and add reproducible qualification evidence. |
+
+## What it addresses
+
+The project organizes defensive work around the following security layers:
+
+| Security layer | Present capability | Engineering objective |
+| --- | --- | --- |
+| Boot chain and persistent implants | Reported verified boot, lock state, verity and production-build observations | Independently establish boot integrity and support verified recovery |
+| Kernel, modem, chipset and vendor firmware | Build, firmware and patch inventory; applicable advisory research | Exact-model patch and mitigation verification |
+| Android OS, Mainline and WebView | Patch and component inventory; official update routes | Reliable compatible updates with post-update verification |
+| App installation and malware exposure | Verifier settings and managed unknown-source restrictions | Stronger trusted application lifecycle and mitigation |
+| Accessibility, overlays and notification access | USB inventory and local security settings | Identify unapproved privilege changes while preserving legitimate accessibility |
+| Device administration and secondary users | Ownership checks and supported managed user restrictions | Preserve authorized policy and reduce unauthorized persistence |
+| Proxy, DNS, VPN and certificates | Local observations, drift checks and supported managed credential restrictions | Detect unauthorized configuration changes without disrupting approved networks |
+| USB and wireless debugging | Authorized USB maintenance; supported wireless-debugging and managed debugging controls | Minimize unnecessary remote-access exposure |
+| Known exploited vulnerabilities | Candidate CVE matches from public advisories and CISA KEV | Verify applicable fixes or mitigations against authoritative OEM evidence |
+| Emerging and unknown threats | Defensive catalog and statistical triage | Expand coverage through verified controls and continuous research |
+
+The catalog includes 24 initial defensive families and covers research into malware, spyware, rootkits, bootkits, advanced persistent threats (APTs), vulnerability exploitation and related techniques. A catalog entry describes an engineering target; it is not a claim that every threat in that category is already prevented.
+
+## How it works
+
+```mermaid
+flowchart TD
+    A["Official advisories and public threat intelligence"] --> B["Defensive catalog and applicability review"]
+    B --> C["Prioritized controls and acceptance criteria"]
+    C --> D["USB companion"]
+    C --> E["Native Android app"]
+    D --> F["Authorized device maintenance"]
+    E --> F
+    F --> G["Readback, local reports and drift monitoring"]
+    G --> H["Regression, emulator and hardware qualification"]
+    H --> I["Verified release artifacts"]
+    H --> B
+```
+
+*Architecture diagram — the full engineering lifecycle, including capabilities under development.*
+
+The companion identifies the connected phone, records its initial security state, refreshes available public intelligence, verifies supported configuration changes and produces local evidence. Device identity and authorization are checked around changes. The app uses documented Android APIs rather than acquiring hidden privileges or unlocking the bootloader.
+
+### Choose your edition
+
+| | USB companion | Native Android app |
+| --- | --- | --- |
+| Runs on | Windows, Linux, macOS with Python and ADB | Android 8.0+ build target (API 26); actual compatibility requires qualification |
+| Connection | Authorized local USB | No PC required after installation |
+| Hardening | Four supported reversible settings with readback and journal | Automatic policy enforcement on authorized managed devices; personal-device audit |
+| OS and firmware | Guided OEM routes; supported Pixel full-OTA adapter | Official system-update settings; automatic OTA policy on managed devices |
+| Intelligence | Public advisory ingestion and candidate patch gaps | Advisory links and reported patch reference |
+| Evidence | Local JSON reports, drift history and SHA-256 manifest | Local audit summary and policy results |
 
 ## Quick start
 
-1. Back up the phone. Install Python 3.10+ and [Google Android Platform Tools](https://developer.android.com/tools/releases/platform-tools). Put ADB on PATH or unpack Platform Tools next to the program. Install your OEM USB driver if required.
-2. Connect your own phone by USB. Enable USB debugging temporarily and approve the computer's RSA fingerprint on the phone. Do not enable wireless debugging.
-3. From the extracted folder, run:
+### PC companion — source preview
+
+Download the [current source archive](https://github.com/mitty93-lang/TryHardToxin/archive/refs/heads/main.zip) or clone this repository. Install [Python 3.10+](https://www.python.org/downloads/) and [Google Android Platform Tools](https://developer.android.com/tools/releases/platform-tools). Make ADB available on PATH or unpack Platform Tools into the project directory. Some Windows phones require their manufacturer's USB driver.
+
+1. Back up the phone. Connect your own phone by USB and temporarily enable USB debugging.
+2. Approve the computer's RSA fingerprint on the phone; keep wireless debugging disabled.
+3. Open a terminal in the extracted project directory and choose the command for your environment.
+
+**Windows PowerShell**
 
 ```powershell
 .\Run-TryHardToxin.ps1
 ```
 
-Or on any Python-compatible host:
+**Python — Windows, Linux or macOS**
 
 ```sh
 python tryhardtoxin.py
 ```
 
-The default `auto` command applies four verified, reversible settings without per-step prompts after authorized USB setup. It refuses ambiguous devices, unverified boot state and existing management. It records unresolved firmware, app and integrity findings; it does not silently install firmware. For manual OEM update workflows, use `maintain` or `ota`. `maintain` obtains public security intelligence, gathers evidence, guides update screens and offers reversible changes. Review reports for unknown or potential patch gaps. `finish` opens debugging settings; revoke authorizations and disable debugging on the phone. It is not silently disabled by the tool.
-
-Other commands:
+The default command performs the authorized autonomous settings transaction and reports unresolved update, application and integrity findings separately. It does not silently flash firmware. To inspect a device without configuration writes, use:
 
 ```sh
-python tryhardtoxin.py sync --months 12
-python tryhardtoxin.py harden
-python tryhardtoxin.py rollback --journal reports/RUN/changes.json
-python tryhardtoxin.py screen --screen vpn
+python tryhardtoxin.py audit --offline
 ```
 
-For supported Google Pixel models only, obtain a stable full OTA and independently published SHA-256 from [Google](https://developers.google.com/android/ota). After backup, use `python tryhardtoxin.py ota --ota-file FILE.zip --sha256 SHA256`. Stock recovery must validate the OEM signature, and a newer matching build and locked boot state must be reported after reboot. Never use an OTA from an unverified mirror. Samsung owners use their device's updater or official [Smart Switch](https://www.samsung.com/us/support/owners/app/smart-switch); there is no generic Odin or cross-region flashing adapter.
+After maintenance, run `python tryhardtoxin.py finish`, revoke debugging authorizations on the phone, disable debugging and return USB to charging-only mode.
+
+<details>
+<summary><strong>Additional maintenance commands</strong></summary>
+
+| Command | Purpose |
+| --- | --- |
+| `python tryhardtoxin.py catalog` | View the baseline defensive catalog |
+| `python tryhardtoxin.py sync --months 12` | Refresh public advisory metadata |
+| `python tryhardtoxin.py maintain` | Guided OEM and app update workflow |
+| `python tryhardtoxin.py harden` | Explicit reversible hardening transaction |
+| `python tryhardtoxin.py rollback --journal reports/RUN/changes.json` | Restore eligible settings from a specific journal |
+| `python tryhardtoxin.py screen --screen vpn` | Open the device's VPN settings |
+
+For supported Pixel models, the full-OTA adapter accepts an independently obtained official image and manufacturer-published checksum. Consult [the security model](docs/SECURITY.md) and [Google's full OTA instructions](https://developers.google.com/android/ota) first. For Samsung, use the official device updater or [Smart Switch](https://www.samsung.com/us/support/owners/app/smart-switch). Firmware compatibility depends on the exact model, region, carrier and OEM support.
+
+</details>
 
 ## Android app
 
-The native Java app uses the Android SDK without third-party runtime libraries. Open `android/` in Android Studio, install SDK 35 and JDK 17, or use Gradle 8.11.1:
+The native Java app provides a local security dashboard, update shortcuts, a shareable audit and a periodic policy engine. Its supported managed-device controls include automatic OTA policy, app verification, restrictions on untrusted installers, debugging, new users and user credential configuration. Existing administrator policies are preserved. These restrictions can affect legitimate managed-device workflows.
+
+Personal-device mode audits and guides the user through supported Android settings. It cannot silently acquire device-owner privileges or install every app and firmware update.
+
+**For developers and authorized test devices:** use Android Studio or JDK 17, SDK 35 and Gradle 8.11.1.
 
 ```sh
 gradle -p android assembleDebug
+```
+
+```sh
 adb install android/app/build/outputs/apk/debug/app-debug.apk
 ```
 
-The debug APK is for testing only. Public distribution requires a verified release build signed with a maintained publisher key. There is no signed installable production APK in this source preview. The consumer app works independently of a computer once installed. On first launch and periodically via JobScheduler, an existing authorized device-owner deployment applies automatic OTA policy if unset, enforces app verification, restricts untrusted installers where supported, and disables debugging features. The owner is provisioned separately, not acquired by the app. Personal mode performs local audit. Pause stops future cycles without removing existing protection; the app does not attempt to provision an owner or bypass Android security. It deliberately preserves preexisting administrator policies.
+The resulting debug APK is a development artifact, not a production distribution. The project aims to deliver signed standalone APKs through the [official releases channel](https://github.com/mitty93-lang/TryHardToxin/releases) once qualified.
 
-## Threat-informed engineering
+## Evidence and privacy
 
-The companion checks reported verified boot state, build and patch identity, SELinux, encryption, debugging, update settings, accessibility and notification access, app overlays, unknown-source installers, app/ APEX inventories, device management, VPN, DNS and proxy. These correspond to prior defensive concerns about update interference, persistent privileged components, overlays, redirected network traffic and unauthorized remote access. The tool does not diagnose an implant from those indicators alone.
+The companion keeps its reports in a local `reports/` directory. Important outputs include:
 
-Sources: [Android Security Bulletins](https://source.android.com/docs/security/bulletin/asb-overview), [Pixel updates](https://source.android.com/docs/security/bulletin/pixel), [Samsung Mobile Security](https://security.samsungmobile.com/securityUpdate.smsb), [Samsung update scope](https://security.samsungmobile.com/workScope.smsb), [CISA KEV](https://www.cisa.gov/known-exploited-vulnerabilities-catalog), [MITRE Mobile ATT&CK](https://attack.mitre.org/matrices/mobile/), [Android Enterprise update policy](https://developer.android.com/work/dpc/system-updates).
+| Report | What it tells you |
+| --- | --- |
+| `before.json` / `after.json` | Observed security state before and after a cycle |
+| `changes.json` | Journal of intended and attempted configuration changes |
+| `findings.json` | Security observations and potential patch gaps |
+| `autonomous-result.json` | Verified transaction status and unresolved areas |
+| `drift.json` | Changes from prior observations |
+| `threat-coverage.json` | Defensive catalog status |
+| `public-threat-index.json` | Deduplicated public intelligence |
+| `manifest.sha256.json` | Report file integrity hashes |
 
-## Threat catalog and drift monitoring
+No application account, API key, paid tier or background telemetry is required. Online companion intelligence refreshes contact the named public sources; use `--offline` to avoid that refresh. Reports can contain sensitive device and application information. Keep them private and redact them before sharing. See [security and privacy](docs/SECURITY.md).
 
-The 24-family defensive catalog links boot, kernel, vendor firmware, application, network, access and update risks to available evidence and supported responses. Each autonomous run emits `threat-coverage.json` and `public-threat-index.json`, a deduplicated metadata index of official advisory CVEs, CISA KEV overlap and explicitly Android-scoped MITRE techniques and software. The feed metadata is inert and has no exploit procedures or binaries. `python tryhardtoxin.py catalog` prints the baseline catalog offline. `drift.json` compares local observations across maintenance runs without silently accepting sensitive setting changes or patch/package regressions. A catalog entry or CVE candidate is not a verified fix. Managed deployments also restrict new user creation and user credential configuration; existing credentials are preserved and these restrictions can affect legitimate configuration workflows.
+## Continuous defensive research
 
-## Qualification & release
+TryHardToxin treats emerging security findings as engineering inputs, not executable instructions. Public sources include [Android Security Bulletins](https://source.android.com/docs/security/bulletin/asb-overview), [Google Pixel bulletins](https://source.android.com/docs/security/bulletin/pixel), [Samsung Mobile Security](https://security.samsungmobile.com/securityUpdate.smsb), [CISA KEV](https://www.cisa.gov/known-exploited-vulnerabilities-catalog), [MITRE ATT&CK for Mobile](https://attack.mitre.org/matrices/mobile/) and [Android Enterprise policy documentation](https://developer.android.com/work/dpc/system-updates).
 
-- `python -m unittest discover -s tests -v` runs synthetic stateful USB tests; they do not stand in for hardware.
-- `python tools/avd.py --sdk /path/to/sdk --software` provisions a fresh official Android 17 QPR2 AVD and runs a read-only audit (requires access to Google SDK servers and license acceptance).
-- `.github/workflows/qualification.yml` defines multi-OS tests, APK compilation and Android 17 emulator instrumentation. CI is not claimed to have run until results exist.
-- See [qualification evidence](docs/QUALIFICATION.md), [release policy](docs/RELEASE.md), and [security boundaries](docs/SECURITY.md).
+The [continuous catalog workflow](.github/workflows/continuous-catalog.yml) refreshes public metadata. The acceptance engine links threat families to observable defensive outcomes; statistical triage helps prioritize new research. Each case is evaluated against the applicable build and environment rather than inferred from a CVE count.
 
-**Release channel: source preview.** OEM/carrier support governs the newest compatible firmware. No app can guarantee every known vulnerability is fixed or every attack prevented; unsupported devices need migration to supported hardware. Never unlock the bootloader, bypass update signatures, disable verified boot, force an incompatible update or erase data as part of this workflow.
+**Research → Develop → Test → Analyze → Optimize → Retest → Validate → Publish → Repeat.**
 
-MIT licensed · Synthicsoft Labs LLC · [Official repository](https://github.com/mitty93-lang/TryHardToxin) · [Synthicsoft Labs](https://synthicsoftlabs.com/)
+Inspect the catalog and acceptance specification locally:
 
-## Catalog-driven acceptance (0.5.1)
+```sh
+python acceptance.py
+```
 
-`python acceptance.py` produces the 24-family defensive acceptance specification. `python acceptance.py --triage "public advisory title"` provides an inert Naive Bayes triage suggestion; it is a tiny unvalidated model, not an exploit generator or CVE applicability decision. `python acceptance.py --ledger evidence.json --build SHA256` checks that every case has an unambiguous evidence record for the same build and each required environment. A complete ledger is not release approval: artifacts must be independently checked, and applicable OEM/hardware tests, signed release and independent security review remain required. No claim of universal threat neutralization. See [acceptance protocol](docs/ACCEPTANCE.md).
+The [engineering standard](docs/ENGINEERING.md), [acceptance protocol](docs/ACCEPTANCE.md) and [qualification workflow](.github/workflows/qualification.yml) define the evidence needed for improvements and eventual production distribution.
 
-## Continuous qualification
+## Release status
 
-The [engineering protocol](docs/ENGINEERING.md) defines independent qualification tracks, repeatable infrastructure recovery, retained evidence, and catalog-driven iteration. Run `python tools/qualification.py` to execute all independent host checks. CI builds a test APK separately from emulator qualification and runs exact Android API 35, 36 and 37.2 tracks without canceling sibling jobs. The qualification summary records each track independently.
+| Qualification track | Recorded status |
+| --- | --- |
+| Host testing on Windows, Linux and macOS | Passed in the [recorded CI run](https://github.com/mitty93-lang/TryHardToxin/actions/runs/49074342484) |
+| JVM policy tests | Passed in the same run; supplementary regression evidence |
+| Android debug and test APK compilation | Passed in the same run |
+| Actual Android emulator qualification (API 35, 36, 37.2) | Incomplete in that run |
+| Samsung One UI and applicable physical-device qualification | Not established in the published evidence |
+| Production APK signing and public production release | Not established |
 
-## Production engineering commitment
+The recorded run is a historical snapshot, not a live guarantee. Consult [GitHub Actions](https://github.com/mitty93-lang/TryHardToxin/actions) and the [qualification ledger](docs/QUALIFICATION.md) for further results.
 
-Working end-to-end protection, not placeholder or mock functionality. The [binding engineering standard](docs/ENGINEERING.md#binding-production-engineering-standard) requires real platform qualification, applicable OEM hardware evidence, and verified signed installable releases. Development fixtures provide supplementary regression checks only.
+### Production engineering commitment
+
+Deliver genuine, working end-to-end software. Replace incomplete functionality, verify the exact compiled artifact on applicable platforms, preserve evidence and distribute signed installable releases only after qualification. Regression fixtures supplement real-world testing; they do not replace it.
+
+The intended assurance level is rigorous protection against sophisticated threats, not an assertion of military certification, universal malware removal or guaranteed immunity. A compromised boot chain may require independently verified OEM recovery; unsupported devices may need migration to supported hardware.
+
+## Frequently asked questions
+
+**Is it free?** Yes. The project is MIT licensed and has no paid application tier.
+
+**Does it require root?** No. The companion requires authorized USB debugging; the native app uses documented Android permissions and existing management authority.
+
+**Does it work on Samsung Galaxy phones?** Samsung is a priority target. The companion supports general Android inspection and official Samsung update guidance. Exact model and One UI qualification is tracked separately.
+
+**Will it erase my phone?** The default companion transaction is non-destructive and journaled. It does not unlock the bootloader or force an incompatible update. Always back up before firmware maintenance.
+
+**Can it prove I have no spyware or rootkit?** No single reported setting or local audit establishes absence of compromise. The project distinguishes observations, verified controls and independently qualified outcomes.
+
+**Where can I get an APK?** Test artifacts are associated with GitHub Actions runs when available. Use the official releases channel for future qualified production downloads; do not install unverified copies from third-party mirrors.
+
+## Contributing
+
+Security engineers, Android developers, QA testers, documentation contributors and users are welcome. Useful contributions include verified device compatibility findings, defensive control improvements, reproducible test cases, accessibility feedback and documentation fixes.
+
+Start with [GitHub Issues](https://github.com/mitty93-lang/TryHardToxin/issues) or a focused pull request. Include device model, Android version, expected versus observed behavior and sanitized evidence. For security vulnerabilities, use private vulnerability reporting if available; do not publish sensitive logs or credentials.
+
+Run the local qualification suite before submitting changes:
+
+```sh
+python tools/qualification.py
+```
+
+## Project resources
+
+| Resource | Purpose |
+| --- | --- |
+| [Engineering protocol](docs/ENGINEERING.md) | Continuous R&D and binding production standard |
+| [Security model](docs/SECURITY.md) | Authorization, privacy, defensive scope and recovery |
+| [Acceptance protocol](docs/ACCEPTANCE.md) | Build-specific defensive evidence |
+| [Qualification ledger](docs/QUALIFICATION.md) | Test history and engineering results |
+| [Release process](docs/RELEASE.md) | Signing, verification and distribution |
+| [Project presentation](site/index.html) | Branded presentation source |
+| [Source integrity manifest](SOURCE-SHA256.json) | SHA-256 digests of tracked source files |
+
+## License and credits
+
+Created by **Adam Joseph Rivers**, founder of **Synthicsoft Labs LLC**. Released under the [MIT License](LICENSE). Android, Google Play, Samsung and other product names belong to their respective owners; TryHardToxin is an independent project.
+
+<div align="center">
+  <img src="site/mark.svg" width="44" alt="">
+  <p><strong>TryHardToxin — Make security accessible. Make persistence difficult.</strong></p>
+  <p><a href="https://github.com/mitty93-lang/TryHardToxin">Source code</a> · <a href="https://github.com/mitty93-lang/TryHardToxin/issues">Community</a> · <a href="https://github.com/mitty93-lang/TryHardToxin/actions">Engineering evidence</a></p>
+</div>
