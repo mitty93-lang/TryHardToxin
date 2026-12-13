@@ -1,0 +1,25 @@
+{
+  "id": "THT-INSTALLER-REVIEW",
+  "version": "0.1.0",
+  "license": "MIT",
+  "artifact_commit": "02b2ab31babd4a25e913a7c1358c1264037e166c",
+  "source_zip": "https://raw.githubusercontent.com/mitty93-lang/TryHardToxin/02b2ab31babd4a25e913a7c1358c1264037e166c/source-previews/android-installer-review/TryHardToxin-installer-review-v0.1.0-source-preview.zip",
+  "source_sha256": "c85b7f2057d88a129e7768d21751322a8442cd1a2215cdb8647eaa163a00c93a",
+  "source_git_blob": "9889fcf625100f0a7867ecab2c0b84ff35190c25",
+  "tests": {
+    "python": 114,
+    "source_files": 74,
+    "requirements": 17,
+    "reproducible_zip": true
+  },
+  "real_android_evidence": {
+    "source_run_id": 49094783058,
+    "api_scopes": [
+      "35",
+      "36",
+      "37.2"
+    ],
+    "result": "review on all three: two unverified installers per image and no identifiers by default"
+  },
+  "scope": "local reconciliation of authorized audit evidence; source only, no native APK or production signing evidence"
+}
