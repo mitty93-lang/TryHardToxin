@@ -82,3 +82,7 @@ The exact checked-in manifest resolved a single administrator XML definition. Th
 ## Emulator APK Evidence Match v0.1.0 — source preview
 
 Verified all four original debug qualification archives from canonical run 49152608066. The actual app and instrumentation APK digests matched those recorded by all three exact emulator API reports. See [the replay scope](../source-previews/emulator-apk-evidence-match/v0.1.0/EVIDENCE.md).
+
+## Android Instrumentation Coverage Verify v0.1.0 — source preview
+
+Verified original simulator evidence archives from canonical run 49155079085 and independently counted two SmokeTest executions on each exact emulator API 35, 36 and 37.2. This is six observed executions across API scopes, not six distinct test methods. See [the replay scope](../source-previews/android-instrumentation-coverage/v0.1.0/EVIDENCE.md).

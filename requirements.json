@@ -133,7 +133,9 @@
         "tools/audit_privacy_batch.py",
         "docs/PRIVATE-SAFE-AUDIT-BATCH.md",
         "tools/verify_emulator_apk_evidence.py",
-        "docs/EMULATOR-APK-EVIDENCE-MATCH.md"
+        "docs/EMULATOR-APK-EVIDENCE-MATCH.md",
+        "tools/verify_android_instrumentation_coverage.py",
+        "docs/ANDROID-INSTRUMENTATION-COVERAGE.md"
       ]
     },
     {
