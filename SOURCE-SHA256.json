@@ -1,6 +1,7 @@
 {
   ".gitattributes": "e92227356317511cc7a947b107d7ffa2841fb1b69c728bcecbcee375e22d18fa",
-  ".github/workflows/qualification.yml": "5df4c16fcb48983221fbd389494fd59f11131a9996b03ed0013f350870cb8948",
+  ".github/workflows/continuous-catalog.yml": "1889a03f625bd2ba1a69ff144c8eefa2f23f15167c45ba3f7a5de2617a67c59b",
+  ".github/workflows/qualification.yml": "9b460c279f799b919f8688885c821e3c582c7ba6608d6e11142520a85d178034",
   ".gitignore": "0fd88754d53b15f133887c42e9caaed3022c1bc86d5c8377b1646bd46c5c9b63",
   "LICENSE": "f83151028e92a460548c75ef044cd88877358a6051d53c09a1aadc780d18d088",
   "README.md": "37edfea9e1f6dce7cb5ecf17db287f5cc03f83665ebced29e38516efbe653983",
@@ -20,7 +21,7 @@
   "android/settings.gradle": "8323b45e9680ba2b625dc737f9605df0470e7311aaaa84e2dd595cdf9b342cd6",
   "autonomous.py": "b3c0378c6e32f99ae1e883a99f86d7f306ffc228a33187e04c54f5a923f46a46",
   "docs/ACCEPTANCE.md": "e85b2133c7285e72d8cb1ee8bc8ed6b8765045d13d3c12b2379e0783e9015845",
-  "docs/ENGINEERING.md": "2da9438dc17e6795f345f991792c2c57794a822b2d2a5c9883029928cf851a9f",
+  "docs/ENGINEERING.md": "da5e71656a3095d3e727f1884a7f1e0f1e3a1beff92ddb9243e9107fc6bdf204",
   "docs/QUALIFICATION.md": "7d4392b2e0cbe39f3e14cefc614157ba94c2967173ea05e9cb51082fe1e98ea4",
   "docs/RELEASE.md": "c8b403dcbb8fa3402c61cfd081ba760626e2b9cab94585f99cb4b144c2b987fe",
   "docs/SECURITY.md": "14c3a584a56a1951a4400a278ace5871ed21c02b53723c89276e7673a88df380",

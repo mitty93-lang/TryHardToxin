@@ -1,0 +1,51 @@
+name: Continuous defensive catalog
+on:
+  schedule:
+    - cron: '17 * * * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: defensive-catalog-refresh
+  cancel-in-progress: false
+jobs:
+  intelligence:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Verify declared source integrity
+        run: python tools/source_integrity.py
+      - name: Refresh public defensive metadata
+        run: python tryhardtoxin.py sync --months 3 --out research
+      - name: Preserve normalized results and source status
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: public-defensive-catalog
+          path: |
+            research/intelligence/index.json
+            research/intelligence/public-threat-index.json
+          if-no-files-found: warn
+          retention-days: 30
+  acceptance:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Generate defensive acceptance specification
+        run: python acceptance.py > acceptance-specification.json
+      - name: Test catalog and evidence handling
+        run: python -m unittest discover -s tests -v
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: acceptance-specification
+          path: acceptance-specification.json
+          if-no-files-found: warn

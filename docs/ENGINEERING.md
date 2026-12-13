@@ -20,3 +20,11 @@ python tools/qualification.py
 ```
 
 The workflow uses a dedicated debug APK artifact for emulation and records Android API 35, 36 and 37.2 separately. A compiled test APK is not a production-signed release. No private device reports are uploaded by this pipeline.
+
+## Scheduled development and catalog growth
+
+- The independent hourly defensive catalog workflow refreshes recent official Android advisory metadata, CISA KEV overlap and Android-scoped MITRE records, and preserves normalized results as CI artifacts. Partial-source status is retained; new snapshots never erase historical engineering evidence.
+- The acceptance track exports the current specification and runs the regression suite independently of live feeds. Public metadata remains inert and cannot authorize device operations or executable code.
+- Full qualification runs on changes and once daily, independently of the hourly feed refresh. Each run records exact build and platform scope.
+- Recurring R&D reviews the catalog, prioritizes applicability and control gaps, uses statistical classification for defensive triage, implements and tests improvements, and records provenance, verified outcomes and remaining work. Expand from authoritative advisories, published defensive research and benign representative scenarios, not generated exploits.
+- Distribute only qualified signed builds via the existing release process. Development cadence is independent of production release approval. Preserve the latest qualified build until its replacement is verified.
