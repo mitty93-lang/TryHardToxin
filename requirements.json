@@ -247,7 +247,9 @@
         "docs/QUALIFICATION-EVIDENCE-RETENTION.md",
         "docs/SOURCE-INTEGRITY-HARDENING.md",
         "tools/check_requirements_parity.py",
-        "docs/REQUIREMENTS-DOCUMENTATION-PARITY.md"
+        "docs/REQUIREMENTS-DOCUMENTATION-PARITY.md",
+        "tools/qualification.py",
+        "docs/HOST-QUALIFICATION-CHECKPOINTS.md"
       ]
     }
   ]

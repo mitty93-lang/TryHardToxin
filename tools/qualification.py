@@ -4,6 +4,8 @@ import argparse
 import datetime as dt
 import hashlib
 import json
+import os
+import re
 import subprocess
 import sys
 from pathlib import Path
@@ -11,34 +13,66 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 
 
+def hash_log(path):
+    digest = hashlib.sha256()
+    with path.open("rb") as handle:
+        for chunk in iter(lambda: handle.read(65536), b""):
+            digest.update(chunk)
+    return digest.hexdigest()
+
+
+def checkpoint(out, records, planned, *, active=None, state="running"):
+    result = {"stages": records.copy(), "planned_stages": planned,
+              "active_stage": active, "state": state,
+              "all_required_pass": state == "completed" and len(records) == len(planned)
+              and all(row["result"] == "pass" for row in records)}
+    tmp = out / "qualification.tmp"
+    with tmp.open("w", encoding="utf-8") as f:
+        json.dump(result, f, indent=2)
+        f.write("\n")
+        f.flush()
+        os.fsync(f.fileno())
+    tmp.replace(out / "qualification.json")
+    return result
+
+
 def execute(stages, out, cwd=ROOT, runner=subprocess.run):
     """Stages are trusted local argv lists, never instructions from threat feeds."""
+    stages = tuple(stages)
+    names = [name for name, _, _ in stages]
+    if (not names or any(not isinstance(name, str) or not re.fullmatch(r"[a-z][a-z0-9-]{0,63}", name)
+                         or re.fullmatch(r"con|prn|aux|nul|com[1-9]|lpt[1-9]", name) for name in names)
+            or len(set(names)) != len(names)):
+        raise ValueError("expected unique portable qualification stage names")
     out = Path(out).resolve()
     out.mkdir(parents=True, exist_ok=False)
     records = []
+    checkpoint(out, records, names)
     for name, argv, timeout in stages:
-        log = out / (name + '.log')
-        row = {'stage': name, 'result': 'incomplete', 'exit_code': None}
+        checkpoint(out, records, names, active=name)
+        log = out / (name + ".log")
+        row = {"stage": name, "result": "incomplete", "exit_code": None}
+        interrupted = False
         try:
-            with log.open('wb') as stream:
+            with log.open("xb") as stream:
                 result = runner(argv, cwd=cwd, stdout=stream, stderr=subprocess.STDOUT,
                                 timeout=timeout, check=False)
                 row.update(exit_code=result.returncode,
-                           result='pass' if result.returncode == 0 else 'needs_rework')
-        except (OSError, subprocess.TimeoutExpired) as exc:
-            with log.open('ab') as stream:
-                stream.write(('\nExecution status: ' + type(exc).__name__ + '\n').encode())
-            row['reason'] = type(exc).__name__
-        row['log'] = log.name
-        row['sha256'] = hashlib.sha256(log.read_bytes()).hexdigest()
+                           result="pass" if result.returncode == 0 else "needs_rework")
+        except (OSError, subprocess.TimeoutExpired, KeyboardInterrupt) as exc:
+            interrupted = isinstance(exc, KeyboardInterrupt)
+            with log.open("ab") as stream:
+                stream.write(("\nExecution status: " + type(exc).__name__ + "\n").encode())
+            row["reason"] = type(exc).__name__
+        row["log"] = log.name
+        row["sha256"] = hash_log(log)
         records.append(row)
-        # Persist after every stage, not only on the successful path.
-        result = {'stages': records, 'all_required_pass': len(records) == len(stages)
-                  and all(x['result'] == 'pass' for x in records)}
-        tmp = out / 'qualification.tmp'
-        tmp.write_text(json.dumps(result, indent=2) + '\n', encoding='utf-8')
-        tmp.replace(out / 'qualification.json')
-    return result
+        if interrupted:
+            return checkpoint(out, records, names, state="interrupted")
+        if len(records) == len(stages):
+            return checkpoint(out, records, names, state="completed")
+        checkpoint(out, records, names)
+    raise AssertionError("nonempty qualification plan did not complete")
 
 
 def main():
@@ -57,7 +91,9 @@ def main():
     for row in result['stages']:
         print(row['stage'] + ': ' + row['result'])
     print('Evidence:', a.out)
-    return 0 if result['all_required_pass'] else 2
+    if result["state"] == "interrupted":
+        return 130
+    return 0 if result["all_required_pass"] else 2
 
 
 if __name__ == '__main__':

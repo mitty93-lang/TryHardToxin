@@ -106,3 +106,7 @@ The offline binder reconciles exact-build local evidence against the real catalo
 ## Requirements Documentation Parity v0.1.0 — source preview
 
 Repaired 15 missing human-facing source links across four requirements tracks and added Markdown/JSON parity checking to the existing traceability stage. The verified release matched all 17 requirements records and their declared source links without changing planning or qualification statuses. See [the replay scope](../source-previews/requirements-documentation-parity/v0.1.0/EVIDENCE.md).
+
+## Host Qualification Checkpoints v0.1.0 — source preview
+
+In a controlled local subprocess run, one stage completed and the next received a real interrupt after emitting a diagnostic. The host runner returned exit 130, preserved exact hashes for both logs, and left later stages unstarted. The existing host and CI interfaces were retained. See [the replay scope](../source-previews/host-qualification-checkpoints/v0.1.0/EVIDENCE.md).
