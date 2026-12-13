@@ -1,0 +1,20 @@
+{
+  "actual_replay_sha256": "f6a9963b06bd2db29416e1b100150650ccac02f82652a509ad6a59cd199919ef",
+  "artifact_commit": "73ff01140385aecb072dd2953a14a9f953a5761a",
+  "baseline_ci": 49116946957,
+  "bytes": 194708,
+  "candidate_ci": 49123622104,
+  "channel": "source-preview",
+  "compression_runtime": "1.3.2",
+  "expected_parent": "b8c6023fbd281449da55a88f0cbb959e7f02b11e",
+  "new_python_tests": 10,
+  "packaged_manifest_sha256": "303d208893f061e305407ed967c4bb0f86886f8d5c01550d49ce7d1b924b9917",
+  "passing_stage_comparisons": 24,
+  "production_apk": false,
+  "python_tests": 187,
+  "sha256": "c859516a5bbe04435182229e207ac94a5bf69627fe546df586f138d5264cbbf0",
+  "source_files": 135,
+  "source_zip": "source-previews/android-qualification-trend/TryHardToxin-qualification-trend-v0.1.0-source-preview.zip",
+  "unchanged_observation_comparisons": 30,
+  "version": "0.1.0"
+}
