@@ -31,3 +31,7 @@ Previous CI run 49071892230: Windows, Linux and macOS host jobs passed; Android 
 ## Cumulative product qualification
 
 The [requirements ledger](REQUIREMENTS.md) adds independently tracked acceptance criteria for each original and subsequent project objective. The traceability check validates scope and referenced files; it does not prove implementation, hardware qualification or production readiness. Preserve all earlier results and link future build-specific evidence to affected requirement IDs.
+
+## CI preventative maintenance
+
+Run 49076082907 passed host, JVM and Android APK compilation; three emulator jobs remained incomplete. See [incident diagnosis and corrective actions](CI-MAINTENANCE.md). Corrective source changes are not proof of successful emulator execution until the replacement run completes.

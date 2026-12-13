@@ -202,6 +202,20 @@
         "docs/REQUIREMENTS.md",
         "requirements.json"
       ]
+    },
+    {
+      "id": "THT-R17",
+      "title": "Preventative CI and operational maintenance",
+      "requirement": "Continuously inspect workflows, failed jobs, artifact integrity, SDK and dependency compatibility and scheduled task continuity. Diagnose and repair root causes in parallel with all existing R&D tracks; never mask failures or weaken qualification.",
+      "acceptance": "Record incident evidence, implement targeted repairs, execute affected real workflows, retain prior results and keep independent tracks operating.",
+      "status": "partial",
+      "paths": [
+        "docs/CI-MAINTENANCE.md",
+        "tools/ci_avd.py",
+        "tests/test_pipeline.py",
+        ".github/workflows/qualification.yml",
+        ".github/workflows/continuous-catalog.yml"
+      ]
     }
   ]
 }

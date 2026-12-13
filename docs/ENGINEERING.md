@@ -40,3 +40,7 @@ Treat all incomplete evidence and implementation gaps as prioritized corrective 
 ## Cumulative requirements and handoff
 
 Read [all cumulative requirements](REQUIREMENTS.md) and the machine-readable [ledger](../requirements.json) before choosing the next R&D work item. Select a tractable change without dropping any independent track. Preserve stable IDs, existing functional coverage, tests and prior evidence. Track new guidance as an addition unless explicitly superseded. Update status only with real evidence. Run the requirements traceability check as part of qualification; its success does not certify a feature or release. Each handoff records affected IDs, actual changes, verification, and remaining requirements.
+
+## Preventative operational maintenance
+
+Run the independent [CI maintenance track](CI-MAINTENANCE.md) alongside product development. Inspect actual workflow jobs, artifacts, toolchain changes and recurring dependencies, diagnose root causes, implement targeted repairs and verify by rerunning affected checks. Preserve failure evidence and do not substitute another API or suppress assertions. Continue independent development tracks during infrastructure repairs.

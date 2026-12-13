@@ -18,7 +18,7 @@ def images(listing, api):
     # Discover package IDs from official SDK inventory, never interpolate arbitrary commands.
     if not re.fullmatch(r'\d+(?:\.\d+)?', api): raise ValueError('invalid API')
     candidates = set(re.findall(r'(?m)^\s*(system-images;android-[^;\s|]+;[^;\s|]+;x86_64)\s*\|', listing))
-    return [x for tag in ('google_apis', 'google_apis_playstore', 'default')
+    return [x for tag in ('google_apis', 'google_apis_ps16k', 'google_apis_playstore', 'google_apis_playstore_ps16k', 'default')
             for x in [f'system-images;android-{api};{tag};x86_64'] if x in candidates]
 
 
@@ -35,8 +35,12 @@ def run(api, sdk, apk, test_apk, out):
                 'apk_sha256': None, 'test_apk_sha256': None}
     proc = None
     created = False
+    # AVD creation and emulator launch must share one explicit, disposable registry.
+    avd_home = out / 'avd-registry'
+    avd_home.mkdir()
+    env = dict(os.environ, ANDROID_AVD_HOME=str(avd_home), ANDROID_HOME=str(sdk), ANDROID_SDK_ROOT=str(sdk))
     def call(argv, timeout=90, check=True, **kw):
-        return sp.run([str(x) for x in argv], text=True, capture_output=True, timeout=timeout, check=check, **kw)
+        return sp.run([str(x) for x in argv], text=True, capture_output=True, timeout=timeout, check=check, env=env, **kw)
     try:
         evidence['apk_sha256'] = hashlib.sha256(apk.read_bytes()).hexdigest()
         evidence['test_apk_sha256'] = hashlib.sha256(test_apk.read_bytes()).hexdigest()
@@ -48,15 +52,22 @@ def run(api, sdk, apk, test_apk, out):
         if not evidence['image']: raise RuntimeError('Exact API image not available in SDK inventory')
         if any(line.split()[:1] == [serial] for line in call([adb, 'devices']).stdout.splitlines()):
             raise RuntimeError('Requested emulator serial already occupied')
-        call([avdm, 'create', 'avd', '-n', name, '-k', evidence['image']], input='no\n')
-        created = True
+        r = call([avdm, 'create', 'avd', '-n', name, '-k', evidence['image'], '-p', avd_home / (name + '.avd')], input='no\n', check=False)
+        (out/'avd-create.log').write_text(r.stdout+'\n'+r.stderr, encoding='utf-8')
+        created = (avd_home / (name + '.ini')).is_file()
+        if r.returncode or not created:
+            raise RuntimeError('AVD creation did not produce registry entry')
+        listed = call([emulator, '-list-avds'], check=False)
+        (out/'avd-list.log').write_text(listed.stdout+'\n'+listed.stderr, encoding='utf-8')
+        if listed.returncode or name not in listed.stdout.splitlines():
+            raise RuntimeError('Emulator cannot see created AVD registry entry')
         with (out/'emulator.log').open('wb') as log:
             proc = sp.Popen([str(emulator), '-avd', name, '-port', '5580', '-no-window', '-no-audio',
                              '-no-snapshot', '-no-boot-anim', '-memory', '4096', '-gpu', 'swiftshader_indirect',
-                             '-accel', 'on' if os.access('/dev/kvm', os.R_OK | os.W_OK) else 'off'], stdout=log, stderr=sp.STDOUT)
+                             '-accel', 'on' if os.access('/dev/kvm', os.R_OK | os.W_OK) else 'off'], stdout=log, stderr=sp.STDOUT, env=env)
             deadline = time.monotonic() + 900
             while time.monotonic() < deadline:
-                if proc.poll() is not None: raise RuntimeError('AVD process exited')
+                if proc.poll() is not None: raise RuntimeError(f'AVD process exited ({proc.returncode})')
                 try:
                     if call([adb, '-s', serial, 'shell', 'getprop', 'sys.boot_completed'], timeout=15, check=False).stdout.strip() == '1': break
                 except sp.TimeoutExpired: pass
@@ -88,6 +99,13 @@ def run(api, sdk, apk, test_apk, out):
             evidence['result'] = 'pass' if all(x == 'pass' for x in evidence['checks'].values()) else 'needs_rework'
     except (RuntimeError, OSError, sp.SubprocessError) as exc:
         evidence['reason'] = str(exc)[:1000]
+        if isinstance(exc, sp.CalledProcessError):
+            (out/'command-error.log').write_text(str(exc.stdout or '')+'\n'+str(exc.stderr or ''), encoding='utf-8')
+        for filename in ('avd-create.log', 'avd-list.log', 'emulator.log', 'command-error.log'):
+            path = out / filename
+            if path.is_file():
+                # Surface the bounded diagnostic tail directly in CI; retain the full artifact.
+                print(filename + ':', path.read_text(encoding='utf-8', errors='replace')[-3000:])
     finally:
         if proc is not None and proc.poll() is None:
             try: call([adb, '-s', serial, 'emu', 'kill'], timeout=15, check=False)
@@ -98,6 +116,9 @@ def run(api, sdk, apk, test_apk, out):
         if created:
             try: call([avdm, 'delete', 'avd', '-n', name], check=False)
             except (OSError, sp.SubprocessError): pass
+        # Do not archive disposable virtual disk images or registry paths.
+        import shutil
+        shutil.rmtree(avd_home, ignore_errors=True)
         (out/'result.json').write_text(json.dumps(evidence, indent=2)+'\n', encoding='utf-8')
     print(json.dumps(evidence, indent=2))
     return 0 if evidence['result'] == 'pass' else 2

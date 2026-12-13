@@ -46,3 +46,8 @@ class PipelineTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as td:
             root=Path(td); (root/'file').write_text('one'); (root/'SOURCE-SHA256.json').write_text(json.dumps({'file':'0'*64,'../outside':'0'*64}))
             self.assertEqual(verify(root),(2,['../outside','file']))
+
+    def test_exact_16k_image_scope(self):
+        listing = 'system-images;android-37.2;google_apis_ps16k;x86_64 | 7 | Google APIs 16 KB\n' + 'system-images;android-37.2-beta3;google_apis_ps16k;x86_64 | 3 | beta\n'
+        self.assertEqual(images(listing, '37.2'), ['system-images;android-37.2;google_apis_ps16k;x86_64'])
+        self.assertEqual(images(listing, '37.1'), [])
