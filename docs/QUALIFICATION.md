@@ -98,3 +98,7 @@ The existing host source-integrity stage now validates a bounded, unambiguous ma
 ## Android Audit Findings Replay v0.1.0 — source preview
 
 Verified the original archives from canonical run 49165007318 and reproduced all 96 recorded audit-only findings across the three exact emulator scopes. Each snapshot pair was byte-identical. See [the replay scope](../source-previews/android-audit-findings-replay/v0.1.0/EVIDENCE.md).
+
+## Acceptance Evidence Binding v0.1.0 — source preview
+
+The offline binder reconciles exact-build local evidence against the real catalogue's 24 cases and 62 required stage slots. It verifies the supporting file bytes without treating unrelated CI outcomes as case evidence. See [the replay scope](../source-previews/acceptance-evidence-binding/v0.1.0/EVIDENCE.md).

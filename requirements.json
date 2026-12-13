@@ -113,7 +113,9 @@
       "paths": [
         "acceptance.py",
         "docs/ACCEPTANCE.md",
-        "docs/QUALIFICATION.md"
+        "docs/QUALIFICATION.md",
+        "tools/bind_acceptance_evidence.py",
+        "docs/ACCEPTANCE-EVIDENCE-BINDING.md"
       ]
     },
     {

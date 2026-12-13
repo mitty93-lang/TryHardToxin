@@ -90,7 +90,7 @@ Canonical additive specification for TryHardToxin. This records the full connect
 
 **Current planning status:** partial.
 
-**Traceability:** [acceptance.py](../acceptance.py) · [docs/ACCEPTANCE.md](../docs/ACCEPTANCE.md) · [docs/QUALIFICATION.md](../docs/QUALIFICATION.md)
+**Traceability:** [Acceptance Evidence Binding](ACCEPTANCE-EVIDENCE-BINDING.md) · [acceptance.py](../acceptance.py) · [docs/ACCEPTANCE.md](../docs/ACCEPTANCE.md) · [docs/QUALIFICATION.md](../docs/QUALIFICATION.md)
 
 ## THT-R10 — Real virtual qualification
 
