@@ -3,7 +3,7 @@
 import argparse, datetime as dt, hashlib, json, os, re, shutil, subprocess, sys, time, urllib.request, urllib.parse, zipfile, webbrowser
 from pathlib import Path
 from html.parser import HTMLParser
-VERSION='0.2.0'
+VERSION='0.3.0'
 ROOT=Path(__file__).resolve().parent
 SOURCES={
  'aosp':'https://source.android.com/docs/security/bulletin/asb-overview',
@@ -262,13 +262,27 @@ def guide(a,manufacturer):
  if manufacturer in OEM: webbrowser.open(OEM[manufacturer])
 
 def main():
- ap=argparse.ArgumentParser(description=__doc__); ap.add_argument('action',choices=['audit','sync','harden','maintain','ota','rollback','screen','finish']); ap.add_argument('--adb'); ap.add_argument('--serial'); ap.add_argument('--out',type=Path,default=ROOT/'reports'); ap.add_argument('--months',type=int,default=12); ap.add_argument('--ota-file',type=Path); ap.add_argument('--sha256'); ap.add_argument('--journal',type=Path); ap.add_argument('--screen',choices=SCREENS,default='security'); ap.add_argument('--offline',action='store_true'); ap.add_argument('--emulator-audit',action='store_true',help='Read-only emulator qualification'); args=ap.parse_args()
+ ap=argparse.ArgumentParser(description=__doc__); ap.add_argument('action',choices=['auto','audit','sync','harden','maintain','ota','rollback','screen','finish'],nargs='?',default='auto'); ap.add_argument('--adb'); ap.add_argument('--serial'); ap.add_argument('--out',type=Path,default=ROOT/'reports'); ap.add_argument('--months',type=int,default=12); ap.add_argument('--ota-file',type=Path); ap.add_argument('--sha256'); ap.add_argument('--journal',type=Path); ap.add_argument('--screen',choices=SCREENS,default='security'); ap.add_argument('--offline',action='store_true'); ap.add_argument('--emulator-audit',action='store_true',help='Read-only emulator qualification'); args=ap.parse_args()
  if args.emulator_audit and args.action!='audit': raise Stop('Emulator mode is audit-only')
  if not 1<=args.months<=120: raise Stop('Months must be 1–120')
  cache=args.out/'intelligence'; run=args.out/dt.datetime.now(dt.timezone.utc).strftime('%Y%m%dT%H%M%S%fZ'); run.mkdir(parents=True,exist_ok=True)
  if args.action=='sync':
   intel=sync(cache,args.months); print(cache/'index.json'); return 0 if all(x['status']=='ok' for x in intel['sources'].values()) and not any('error' in b for b in intel['bulletins']) else 2
  a=Adb(adb_path(args.adb)); a.select(args.serial,emulator=args.emulator_audit)
+ if args.action=='auto':
+  # Launch authorizes only the documented, non-destructive settings transaction.
+  import autonomous
+  intel=None
+  if not args.offline:
+   try: intel=sync(cache,args.months)
+   except (OSError,ValueError) as e: print('Intelligence unavailable:',e,file=sys.stderr)
+  elif (cache/'index.json').exists():
+   try: intel=read(cache/'index.json')
+   except (OSError,ValueError): pass
+  result=autonomous.cycle(a,run,intel)
+  print('Autonomous result:',result['status'],'| Reports:',run)
+  print('OEM/store update availability and unresolved threats remain separately reported.')
+  return 0 if result['controls_verified'] else 2
  if args.action=='screen': return 0 if a.screen(SCREENS[args.screen]) else 2
  if args.action=='finish':
   print('On the phone: revoke USB debugging authorizations, turn off USB debugging, disable wireless debugging and select charging-only USB.'); return 0 if a.screen(SCREENS['developer']) else 2

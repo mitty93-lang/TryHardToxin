@@ -1,20 +1,10 @@
-# Qualification ledger — 0.2.0 source preview
+# Qualification ledger — 0.3.0 source preview
 
-## Executed
+## Executed locally
+- Host: 41/41 Python stateful tests; previous 28 + 13 autonomous regression tests.
+- Mobile policy engine: 11/11 JVM synthetic tests using the actual shared Java logic and a fake Android adapter.
+- Previous published revision 8373b731: host CI Windows, Linux, macOS passed; mobile CI failed because sdkmanager was not found on PATH (run 49070272332).
+- Current CI explicitly provisions Android SDK tools before APK compilation and Android 17 QPR2 instrumentation. This change is not yet qualified by an actual emulator.
 
-- Round 1: 15/15 stateful synthetic-device tests passed.
-- Round 2: 28/28 tests passed (13 additional regression tests); 0 failures.
-- Python bytecode compilation: passed.
-- Test runner exercises normal audit, hardening, conditional rollback, ambiguous/offline/unauthorized/wireless connections, existing device management, low battery, wrong OTA model/fingerprint, checksum mismatch, downgrade/wipe, canceled OTA, recovery failure, mismatched post-update build, offline feed failures, CVE candidate mapping, report manifest, and invalid metadata.
-
-See `test-run.log` for actual output. Fixtures simulate device output; they are not real Samsung or Android execution.
-
-## Not executed / release gates
-
-- SDK retrieval attempt: `curl` could not resolve `dl.google.com` (see `sdk-access.log`). No Android SDK or emulator was present in the build runtime. JDK present; no Android SDK/Gradle. APK compile, signing, installation and instrumentation not executed here.
-- Android 17 QPR2 (API 37.2): reproducible AVD runner and CI workflow included. Actual system image boot and app launch unverified.
-- Samsung Galaxy A / One UI: real device/OEM updater, boot-chain behavior, app-store workflows, managed-owner policy and cross-carrier tests are unverified. Use Samsung Remote Test Lab and authorized physical devices; do not treat generic AOSP as One UI.
-- Windows PowerShell / macOS runtime not executed in this Linux environment. CI matrix defines these checks.
-- Public release signing, mirrors, and distribution integrity not qualified.
-
-This is a source preview, not a production-certified release.
+## Release criteria
+- Actual Android SDK compile, emulator boot, Android framework policy verification, Samsung One UI hardware, production APK signing, and anonymous mirrors remain unverified. Neither synthetic tests nor a policy setting proves absence of an implant. No claim of universal APT neutralization.

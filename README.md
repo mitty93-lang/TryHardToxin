@@ -4,12 +4,12 @@
   <p><strong>Update. Harden. Verify.</strong></p>
   <p>Open-source Android security maintenance by Synthicsoft Labs LLC.</p>
   <p><a href="#quick-start">Get started</a> · <a href="#android-app">Android app</a> · <a href="docs/SECURITY.md">Security model</a> · <a href="docs/QUALIFICATION.md">Test evidence</a> · <a href="site/index.html">Project presentation</a></p>
-  <p><img alt="License MIT" src="https://img.shields.io/badge/license-MIT-006c65"> <img alt="Version 0.2.0" src="https://img.shields.io/badge/version-0.2.0-172b32"> <img alt="Source preview" src="https://img.shields.io/badge/qualification-source%20preview-e6a23c"></p>
+  <p><img alt="License MIT" src="https://img.shields.io/badge/license-MIT-006c65"> <img alt="Version 0.3.0" src="https://img.shields.io/badge/version-0.3.0-172b32"> <img alt="Source preview" src="https://img.shields.io/badge/qualification-source%20preview-e6a23c"></p>
 </div>
 
 ## Your phone. Your security.
 
-TryHardToxin brings Android update pathways, security configuration, threat intelligence and evidence collection into a single maintenance workflow. Use a USB companion on Windows, Linux or macOS, or the native Android dashboard without a PC. No root, application account, API key, paid tier or background telemetry.
+TryHardToxin runs a launch-triggered defensive maintenance transaction, verifies each supported change, and records unresolved attack surfaces separately. Use a USB companion on Windows, Linux or macOS, or the native Android dashboard without a PC. No root, application account, API key, paid tier or background telemetry.
 
 | Capability | USB companion | Native Android |
 |---|---|---|
@@ -29,20 +29,16 @@ TryHardToxin brings Android update pathways, security configuration, threat inte
 3. From the extracted folder, run:
 
 ```powershell
-.\Run-TryHardToxin.ps1 -Action audit
-.\Run-TryHardToxin.ps1 -Action maintain
-.\Run-TryHardToxin.ps1 -Action finish
+.\Run-TryHardToxin.ps1
 ```
 
 Or on any Python-compatible host:
 
 ```sh
-python tryhardtoxin.py audit
-python tryhardtoxin.py maintain
-python tryhardtoxin.py finish
+python tryhardtoxin.py
 ```
 
-Follow the visible OEM update screens and reboot when required. `maintain` obtains public security intelligence, gathers evidence, guides update screens and offers reversible changes. Review reports for unknown or potential patch gaps. `finish` opens debugging settings; revoke authorizations and disable debugging on the phone. It is not silently disabled by the tool.
+The default `auto` command applies four verified, reversible settings without per-step prompts after authorized USB setup. It refuses ambiguous devices, unverified boot state and existing management. It records unresolved firmware, app and integrity findings; it does not silently install firmware. For manual OEM update workflows, use `maintain` or `ota`. `maintain` obtains public security intelligence, gathers evidence, guides update screens and offers reversible changes. Review reports for unknown or potential patch gaps. `finish` opens debugging settings; revoke authorizations and disable debugging on the phone. It is not silently disabled by the tool.
 
 Other commands:
 
@@ -64,7 +60,7 @@ gradle -p android assembleDebug
 adb install android/app/build/outputs/apk/debug/app-debug.apk
 ```
 
-The debug APK is for testing only. Public distribution requires a verified release build signed with a maintained publisher key. There is no signed installable production APK in this source preview. The consumer app works independently of a computer once installed. An existing authorized device-owner deployment may enable automatic OTA policy; the app does not attempt to provision an owner or bypass Android security. It deliberately preserves preexisting administrator policies.
+The debug APK is for testing only. Public distribution requires a verified release build signed with a maintained publisher key. There is no signed installable production APK in this source preview. The consumer app works independently of a computer once installed. On first launch and periodically via JobScheduler, an existing authorized device-owner deployment applies automatic OTA policy if unset, enforces app verification, restricts untrusted installers where supported, and disables debugging features. The owner is provisioned separately, not acquired by the app. Personal mode performs local audit. Pause stops future cycles without removing existing protection; the app does not attempt to provision an owner or bypass Android security. It deliberately preserves preexisting administrator policies.
 
 ## Threat-informed engineering
 

@@ -1,4 +1,4 @@
-param([ValidateSet('audit','maintain','harden','sync','ota','rollback','finish','screen')][string]$Action='audit', [Parameter(ValueFromRemainingArguments=$true)][string[]]$Extra)
+param([ValidateSet('auto','audit','maintain','harden','sync','ota','rollback','finish','screen')][string]$Action='auto', [Parameter(ValueFromRemainingArguments=$true)][string[]]$Extra)
 $ErrorActionPreference='Stop'
 $root=$PSScriptRoot
 $python=Get-Command python3,python,py -ErrorAction SilentlyContinue | Select-Object -First 1

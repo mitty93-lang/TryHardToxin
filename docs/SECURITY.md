@@ -17,3 +17,6 @@ Reports contain potentially sensitive device and app details. Store locally with
 - Exploited vulnerabilities: official bulletin candidates cross-referenced with CISA KEV. CVE applicability requires OEM patch evidence; not a vulnerability scanner claiming exact exploitability.
 
 Report security issues privately to the repository owner using GitHub's private vulnerability reporting if enabled. Never publish credentials or raw device reports.
+
+## Autonomous revision
+The default companion cycle verifies identity, ownership and reported boot/encryption/SELinux state before each configuration write and checks it again afterward. A journal is persisted before writes and partial failures are reported. The native app runs a periodic local policy cycle on an already authorized device-owner deployment, preserves existing OTA policies, and checks policy readback. It can restrict debugging, unknown sources and require app verification. Personal devices are audited only; no automatic privilege acquisition. Pause cancels the scheduled job but deliberately leaves administrator protections enabled.
