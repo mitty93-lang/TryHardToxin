@@ -13,3 +13,12 @@
 - Previous run 49070901399: Windows, Linux and macOS host jobs passed; Android setup failed installing the obsolete SDK `tools` package. New workflow uses the preinstalled SDK command-line tools directly, then compiles and boots the target image.
 - Local stateful Python tests: 63 passed. Shared Java policy engine: 13 synthetic tests passed. CLI catalogue smoke test and Python compilation passed.
 - Actual Android framework execution and OEM hardware remain release gates. The new catalog does not establish a percentage of attacks prevented.
+
+## 0.4.1 — public defensive intelligence index
+- 72 Python tests passed (nine additional index tests, including malformed data, filtering revoked records, platform scope, deduplication and provenance). Java policy simulations: 13 passed. Public live feed retrieval has not been demonstrated in the local runtime; tests use synthetic fixtures.
+
+## 0.5.0 — catalog acceptance and instrumentation repair
+- 84 Python tests and 13 Java policy simulations passed locally.
+- Published 0.4.0 CI (49071590294) passed the three host operating systems; SDK provisioning succeeded. Mobile compilation failed specifically at the legacy android.test instrumentation API. This revision uses AndroidX test dependencies and a two-case instrumented smoke suite.
+- The catalog acceptance ledger describes 24 defensive outcomes. None are certified neutralized by the ledger or by synthetic checks. No actual Android emulator or OEM hardware qualification has completed locally.
+- The workflow stages a debug APK artifact separately before emulator boot. Debug artifacts are not production releases.

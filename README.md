@@ -4,7 +4,7 @@
   <p><strong>Update. Harden. Verify.</strong></p>
   <p>Open-source Android security maintenance by Synthicsoft Labs LLC.</p>
   <p><a href="#quick-start">Get started</a> · <a href="#android-app">Android app</a> · <a href="docs/SECURITY.md">Security model</a> · <a href="docs/QUALIFICATION.md">Test evidence</a> · <a href="site/index.html">Project presentation</a></p>
-  <p><img alt="License MIT" src="https://img.shields.io/badge/license-MIT-006c65"> <img alt="Version 0.4.0" src="https://img.shields.io/badge/version-0.4.0-172b32"> <img alt="Source preview" src="https://img.shields.io/badge/qualification-source%20preview-e6a23c"></p>
+  <p><img alt="License MIT" src="https://img.shields.io/badge/license-MIT-006c65"> <img alt="Version 0.5.0" src="https://img.shields.io/badge/version-0.5.0-172b32"> <img alt="Source preview" src="https://img.shields.io/badge/qualification-source%20preview-e6a23c"></p>
 </div>
 
 ## Your phone. Your security.
@@ -70,7 +70,7 @@ Sources: [Android Security Bulletins](https://source.android.com/docs/security/b
 
 ## Threat catalog and drift monitoring
 
-The 24-family defensive catalog links boot, kernel, vendor firmware, application, network, access and update risks to available evidence and supported responses. Each autonomous run emits `threat-coverage.json`; `python tryhardtoxin.py catalog` prints the baseline catalog offline. `drift.json` compares local observations across maintenance runs without silently accepting sensitive setting changes or patch/package regressions. A catalog entry or CVE candidate is not a verified fix. Managed deployments also restrict new user creation and user credential configuration; existing credentials are preserved and these restrictions can affect legitimate configuration workflows.
+The 24-family defensive catalog links boot, kernel, vendor firmware, application, network, access and update risks to available evidence and supported responses. Each autonomous run emits `threat-coverage.json` and `public-threat-index.json`, a deduplicated metadata index of official advisory CVEs, CISA KEV overlap and explicitly Android-scoped MITRE techniques and software. The feed metadata is inert and has no exploit procedures or binaries. `python tryhardtoxin.py catalog` prints the baseline catalog offline. `drift.json` compares local observations across maintenance runs without silently accepting sensitive setting changes or patch/package regressions. A catalog entry or CVE candidate is not a verified fix. Managed deployments also restrict new user creation and user credential configuration; existing credentials are preserved and these restrictions can affect legitimate configuration workflows.
 
 ## Qualification & release
 
@@ -82,3 +82,7 @@ The 24-family defensive catalog links boot, kernel, vendor firmware, application
 **Release channel: source preview.** OEM/carrier support governs the newest compatible firmware. No app can guarantee every known vulnerability is fixed or every attack prevented; unsupported devices need migration to supported hardware. Never unlock the bootloader, bypass update signatures, disable verified boot, force an incompatible update or erase data as part of this workflow.
 
 MIT licensed · Synthicsoft Labs LLC · [Official repository](https://github.com/mitty93-lang/TryHardToxin) · [Synthicsoft Labs](https://synthicsoftlabs.com/)
+
+## Catalog-driven acceptance (0.5.0)
+
+`python acceptance.py` produces the 24-family defensive acceptance specification. `python acceptance.py --triage "public advisory title"` provides an inert Naive Bayes triage suggestion; it is a tiny unvalidated model, not an exploit generator or CVE applicability decision. `python acceptance.py --ledger evidence.json --build SHA256` checks that every case has an unambiguous evidence record for the same build and each required environment. A complete ledger is not release approval: artifacts must be independently checked, and applicable OEM/hardware tests, signed release and independent security review remain required. No claim of universal threat neutralization. See [acceptance protocol](docs/ACCEPTANCE.md).

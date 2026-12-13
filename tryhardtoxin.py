@@ -3,7 +3,7 @@
 import argparse, datetime as dt, hashlib, json, os, re, shutil, subprocess, sys, time, urllib.request, urllib.parse, zipfile, webbrowser
 from pathlib import Path
 from html.parser import HTMLParser
-VERSION='0.4.0'
+VERSION='0.5.0'
 ROOT=Path(__file__).resolve().parent
 SOURCES={
  'aosp':'https://source.android.com/docs/security/bulletin/asb-overview',
@@ -94,7 +94,7 @@ def bulletin_links(url,html):
  return sorted(out.items(),reverse=True)
 
 def sync(folder,months):
- folder=Path(folder); folder.mkdir(parents=True,exist_ok=True); result={'time':now(),'sources':{},'bulletins':[],'kev':[],'mobile_techniques':[]}
+ folder=Path(folder); folder.mkdir(parents=True,exist_ok=True); result={'time':now(),'sources':{},'bulletins':[],'kev':[],'mobile_techniques':[],'mobile_records':[]}
  for name,url in SOURCES.items():
   try:
    data=get(url); (folder/(name+'.raw')).write_bytes(data); status={'status':'ok','url':url,'sha256':hashlib.sha256(data).hexdigest()}
@@ -112,11 +112,15 @@ def sync(folder,months):
     obj=json.loads(data); rows=obj['vulnerabilities']; result['kev']=[{'id':x['cveID'],'vendor':x.get('vendorProject'),'product':x.get('product'),'action':x.get('requiredAction')} for x in rows]; status['catalog_version']=obj.get('catalogVersion')
    elif name=='mitre':
     obj=json.loads(data); result['mobile_techniques']=[{'id':r.get('external_id'),'name':x.get('name'),'url':r.get('url')} for x in obj['objects'] if x.get('type')=='attack-pattern' and not x.get('revoked') and not x.get('x_mitre_deprecated') and 'Android' in x.get('x_mitre_platforms',[]) for r in x.get('external_references',[]) if r.get('source_name')=='mitre-mobile-attack']
+    from intel_index import mobile_records
+    result['mobile_records']=mobile_records(obj)
     if not result['mobile_techniques']: raise Stop('No Android techniques parsed')
    else:
     ids=sorted(set(re.findall(r'\bCVE-\d{4}-\d{4,}\b',data.decode('utf-8','replace')))); status['cve_count']=len(ids); status['review']='OEM release applicability requires manual verification'; status['cves']=ids
    result['sources'][name]=status
   except Exception as e: result['sources'][name]={'status':'error','url':url,'error':str(e)}
+ from intel_index import public_index
+ save(folder/'public-threat-index.json',public_index(result))
  save(folder/'index.json',result); return result
 
 def collect(a):

@@ -6,6 +6,7 @@ import re
 import tryhardtoxin as core
 import drift
 import threat_catalog
+from intel_index import public_index
 
 # A setting readback is not proof of actual enforcement by an OEM.
 TRUST = {'ro.boot.verifiedbootstate':'green','ro.boot.vbmeta.device_state':'locked',
@@ -63,6 +64,7 @@ def finalize(a, serial, run, before, intel, entries, errors):
          'privileged_apps_and_network':'Inventory only; no removal or network changes without verified ownership/context'},
         'intel_freshness':'fetched_or_cached' if intel else 'unavailable'}
     core.save(run/'threat-coverage.json',threat_catalog.evaluate(findings,entries if configured else [],intel))
+    core.save(run/'public-threat-index.json',public_index(intel))
     core.save(run/'autonomous-result.json',result)
     core.save(run/'manifest.sha256.json',{p.name:core.sha(p) for p in run.iterdir() if p.is_file() and p.name!='manifest.sha256.json'})
     return result

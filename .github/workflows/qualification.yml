@@ -14,7 +14,7 @@ jobs:
         with:
           python-version: '3.12'
       - run: python -m unittest discover -s tests -v
-      - run: python -m compileall -q tryhardtoxin.py autonomous.py drift.py threat_catalog.py tools tests
+      - run: python -m compileall -q tryhardtoxin.py autonomous.py drift.py threat_catalog.py intel_index.py acceptance.py tools tests
   mobile:
     runs-on: ubuntu-latest
     steps:
@@ -42,6 +42,11 @@ jobs:
           javac -d /tmp/toxin-java android/app/src/main/java/com/synthicsoft/tryhardtoxin/PolicyEngine.java tests/java/PolicyEngineTest.java
           java -cp /tmp/toxin-java com.synthicsoft.tryhardtoxin.PolicyEngineTest
       - run: gradle -p android assembleDebug assembleDebugAndroidTest
+      - uses: actions/upload-artifact@v4
+        with:
+          name: debug-apk-not-production
+          path: android/app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
       - name: Install and boot Android 17 QPR2 image
         run: |
           sdkmanager 'system-images;android-37.2;google_apis;x86_64'
@@ -52,8 +57,8 @@ jobs:
           adb -s emulator-5580 install android/app/build/outputs/apk/debug/app-debug.apk
           adb -s emulator-5580 install android/app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk
           set -o pipefail
-          adb -s emulator-5580 shell am instrument -w com.synthicsoft.tryhardtoxin.test/android.test.InstrumentationTestRunner | tee instrumentation.log
-          grep -F 'OK (1 test)' instrumentation.log
+          adb -s emulator-5580 shell am instrument -w com.synthicsoft.tryhardtoxin.test/androidx.test.runner.AndroidJUnitRunner | tee instrumentation.log
+          grep -E 'OK \(2 tests\)' instrumentation.log
           python tryhardtoxin.py audit --emulator-audit --serial emulator-5580 --offline --out avd-results
       - uses: actions/upload-artifact@v4
         if: always()
