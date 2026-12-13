@@ -50,3 +50,7 @@ The offline CLI replayed original Actions archives from runs 49116946957 and 491
 ## Host Qualification Evidence Verify v0.1.0 — source preview
 
 The verifier replayed the original Windows, macOS and Ubuntu host bundles from canonical Actions run 49126533657. All 15 log hashes matched and all recorded host stages passed. Its summary does not include diagnostic text. See [the replay scope](../source-previews/host-qualification-evidence/v0.1.0/EVIDENCE.md).
+
+## Qualification Delivery Audit v0.1.0 — source preview
+
+Offline reconciliation of canonical run 49131196624 verified the original aggregate archive and confirmed all nine job and ten required artifact records. All four recorded aggregate tracks matched. See [the replay scope](../source-previews/qualification-delivery-audit/v0.1.0/EVIDENCE.md).

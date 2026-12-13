@@ -1,0 +1,3 @@
+# Qualification delivery replay
+
+The CLI reconciled canonical [Actions run 49131196624](https://github.com/mitty93-lang/TryHardToxin/actions/runs/49131196624), commit `8c0a5bf82da18f0611cc411d7f47dc26924d1811`. All nine distinct job scope records succeeded, all ten required artifact records were in the listing and not marked expired, and the four aggregate track results matched their jobs. Summary artifact ID `16683152575` contained 299 original bytes verified against its official SHA-256 before opening `tracks.json`. The other nine artifact archives were not downloaded by this verifier. Neither the original aggregate ZIP nor Android binaries are included.
