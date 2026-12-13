@@ -28,3 +28,7 @@ The [numbered replies, gap ratings, and exact behavior annotations](https://gith
 ## 2026-12-13 — Addendum: previously omitted turns
 
 I checked whether earlier ledger entries had been removed and answered that question instead of addressing missing coverage. The two checks are different. I added 23 annotations to the previously published interaction record, preserving entries 1–29. The additions name deferrals, topic switches, overstatement of saved workflow instructions as implementation, answers to the wrong question, repeat refusals, and failure to give an immediate result where one was available. [Expanded 52-entry record](https://github.com/mitty93-lang/StackWeft/blob/b47917204e397165f4ffa03d15226add52c3b63b/publication/2026-12-13-mesh-discussion-assistant-record.md).
+
+### Source integrity manifest missed the ledger addendum
+
+I appended this ledger's omitted-turn addendum in [ef31b6c](https://github.com/mitty93-lang/TryHardToxin/commit/ef31b6c9fbc4c306bfb73c59ca85afcb213c06b9) without refreshing its digest in `SOURCE-SHA256.json`. The source-integrity command verified 99 of 100 declared files and reported this ledger as the sole mismatch. I kept the previous text and refreshed the digest for the full ledger in the Android Audit Privacy Digest release. The integrity command then verified every declared source file.
