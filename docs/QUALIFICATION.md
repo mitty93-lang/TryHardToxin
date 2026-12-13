@@ -37,3 +37,8 @@ The [requirements ledger](REQUIREMENTS.md) adds independently tracked acceptance
 Run 49076082907 passed host, JVM and Android APK compilation; three emulator jobs remained incomplete. See [incident diagnosis and corrective actions](CI-MAINTENANCE.md). Corrective source changes are not proof of successful emulator execution until the replacement run completes.
 
 Run 49076466641: all host, JVM, APK build, API 35 and API 36 emulator jobs passed. API 37.2 booted but failed runtime minor-version verification. The full SDK property correction is tracked in CI-MAINTENANCE.md; actual retest required.
+
+
+## Android Qualification Run Binding v0.1.0 — source preview
+
+The new offline CLI binds archived emulator qualification evidence to the intended canonical run and commit. Actual artifacts from run 49116946957 for APIs 35, 36 and 37.2 matched official metadata, byte sizes, SHA-256, exact Android results and common debug build digests. A mismatched run ID on the same archives was rejected. All nine historical CI jobs passed. Local host and clean extracted source checks ran 177 Python tests, including ten new cases. This records archived debug-emulator evidence only; it does not establish production APK signing or OEM hardware qualification. See [the preview receipt](../source-previews/android-qualification-run-binding/v0.1.0/receipt.json).

@@ -125,7 +125,9 @@
       "paths": [
         "tools/avd.py",
         "tools/ci_avd.py",
-        ".github/workflows/qualification.yml"
+        ".github/workflows/qualification.yml",
+        "tools/review_qualification_run_binding.py",
+        "docs/ANDROID-QUALIFICATION-RUN-BINDING.md"
       ]
     },
     {

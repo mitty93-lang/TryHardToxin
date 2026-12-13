@@ -16,7 +16,7 @@
 
 ## Start here
 
-**Latest source preview:** [Android Qualification Matrix Review v0.1.0](source-previews/android-qualification-matrix/v0.1.0/README.md) verifies that the exact three Android CI scopes report passing checks for the same debug build. **No production APK is published.**
+**Latest source preview:** [Android Qualification Run Binding v0.1.0](source-previews/android-qualification-run-binding/v0.1.0/README.md) verifies that all three locally saved emulator reports came from the intended TryHardToxin test run. **No production APK is published.**
 
 - [Download verified source previews](#published-source-previews) or follow the [quick start](#quick-start).
 - [Requirements and roadmap](docs/REQUIREMENTS.md) and [release and qualification status](#release-status).
@@ -218,6 +218,7 @@ These verified source ZIPs contain no APK or signing material. They do not chang
 
 | Cycle deliverable | What you can use | Download |
 | --- | --- | --- |
+| [Android Qualification Run Binding v0.1.0](https://github.com/mitty93-lang/TryHardToxin/blob/58c1c30e3a005f56aaf68636dddb1b6984a1525b/source-previews/android-qualification-run-binding/v0.1.0/README.md) | Verify saved emulator reports belong to the intended GitHub run and commit before combining them. | [Source ZIP](https://raw.githubusercontent.com/mitty93-lang/TryHardToxin/58c1c30e3a005f56aaf68636dddb1b6984a1525b/source-previews/android-qualification-run-binding/TryHardToxin-qualification-run-binding-v0.1.0-source-preview.zip) |
 | [Android Qualification Matrix Review v0.1.0](https://github.com/mitty93-lang/TryHardToxin/blob/c834f82452daa581ee936ea30b7213743ede5ad4/source-previews/android-qualification-matrix/v0.1.0/README.md) | Cross-check emulator test archives, exact Android versions and identical debug build digests. | [Source ZIP](https://raw.githubusercontent.com/mitty93-lang/TryHardToxin/c834f82452daa581ee936ea30b7213743ede5ad4/source-previews/android-qualification-matrix/TryHardToxin-qualification-matrix-v0.1.0-source-preview.zip) |
 | [Android Audit Delta v0.1.0](https://github.com/mitty93-lang/TryHardToxin/blob/7ef08908f83c8d5769c686e4b28dc66e163af785/source-previews/android-audit-delta/v0.1.0/README.md) | Compare reported before and after states without revealing raw settings or device identifiers. | [Source ZIP](https://raw.githubusercontent.com/mitty93-lang/TryHardToxin/7ef08908f83c8d5769c686e4b28dc66e163af785/source-previews/android-audit-delta/TryHardToxin-audit-delta-v0.1.0-source-preview.zip) |
 | [Source Preview Packager v0.1.0](https://github.com/mitty93-lang/TryHardToxin/blob/45a3d699f70674db37017fada305e7f6175ae073/source-previews/source-preview-packager/v0.1.0/README.md) | Rebuild a release ZIP from its verified source manifest without packaging unlisted files. | [Source ZIP](https://raw.githubusercontent.com/mitty93-lang/TryHardToxin/45a3d699f70674db37017fada305e7f6175ae073/source-previews/source-preview-packager/TryHardToxin-source-preview-packager-v0.1.0-source-preview.zip) |
