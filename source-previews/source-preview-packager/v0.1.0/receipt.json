@@ -1,0 +1,12 @@
+{
+  "artifact_commit": "45a3d699f70674db37017fada305e7f6175ae073",
+  "bytes": 164567,
+  "compression_runtime": "1.3.2",
+  "prior_archive_reproduced": true,
+  "production_apk": false,
+  "python_tests": 155,
+  "sha256": "93a607ff6dc22e9dac05af860cdfd704062bd88f156fa245093977bb9163f5e4",
+  "source_files": 111,
+  "source_zip": "source-previews/source-preview-packager/TryHardToxin-source-preview-packager-v0.1.0-source-preview.zip",
+  "verified_baseline_ci": 49111222020
+}
