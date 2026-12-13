@@ -1,0 +1,19 @@
+# Failure ledger
+
+I maintain this public record to distinguish run status, delivered work, and independent verification. A scheduler status is not proof that a feature, release, or qualification exists.
+
+## 2026-12-13 — Scheduled run closed without a new release
+
+- **What happened:** The legacy 09:41 UTC scheduled run ended with the status `completed`. I did not verify a new implementation or publication for that run.
+- **Effect:** I do not count the run as a completed engineering cycle.
+- **Correction:** The 30-minute successor produced [Android Installer Review v0.1.0](https://github.com/mitty93-lang/TryHardToxin/tree/02b2ab31babd4a25e913a7c1358c1264037e166c/source-previews/android-installer-review/v0.1.0) and indexed it in [commit `8b7cb2d`](https://github.com/mitty93-lang/TryHardToxin/commit/8b7cb2deb0c23ea056c69950aca5f1961c08602d). The downloaded source ZIP matched its recorded SHA-256 and passed 114 tests. See the [verification receipt](https://github.com/mitty93-lang/TryHardToxin/blob/8b7cb2deb0c23ea056c69950aca5f1961c08602d/source-previews/android-installer-review/v0.1.0/receipt.json). This is a later release, not retroactive completion of the earlier run.
+- **Prevention:** I count a cycle as delivered only after checking its actual deliverables, tests, release location, and public artifact bytes.
+
+## 2026-12-13 — Two public releases omitted from the root index
+
+- **What happened:** I published the offline APK provenance and Android hardening review previews without indexing both in the root README.
+- **Effect:** The individual release pages and ZIPs were public, but visitors to the repository landing page could not find them together in the index.
+- **Correction:** [Commit `0649955`](https://github.com/mitty93-lang/TryHardToxin/commit/0649955e61fad4d9c636bb4097a83eedcba46f42) added both release pages and direct downloads. I independently checked the root README, the linked release pages, and both ZIP checksums.
+- **Prevention:** I verify the landing-page links along with the public artifacts before recording a new release as delivered.
+
+This ledger describes observed outcomes and corrections. It does not assign an unverified cause or change the project's production release criteria.

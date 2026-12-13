@@ -9,7 +9,7 @@
     <a href="#release-status"><img alt="Version 0.5.1 source preview" src="https://img.shields.io/badge/0.5.1-source_preview-172b32?style=for-the-badge"></a>
     <a href="https://github.com/mitty93-lang/TryHardToxin/actions"><img alt="Live qualification workflow status" src="https://github.com/mitty93-lang/TryHardToxin/actions/workflows/qualification.yml/badge.svg?branch=main"></a>
   </p>
-  <p><a href="#quick-start">Quick start</a> · <a href="#what-it-addresses">Threat coverage</a> · <a href="#how-it-works">Architecture</a> · <a href="#android-app">Android app</a> · <a href="#release-status">Release status</a> · <a href="#contributing">Contribute</a></p>
+  <p><a href="#quick-start">Quick start</a> · <a href="#what-it-addresses">Threat coverage</a> · <a href="#how-it-works">Architecture</a> · <a href="#android-app">Android app</a> · <a href="#release-status">Release status</a> · <a href="#contributing">Contribute</a> · <a href="FAILURE-LEDGER.md">Failure ledger</a></p>
 </div>
 
 ---
