@@ -36,3 +36,7 @@ The [offline installer reviewer](INSTALLER-REVIEW.md) checks the installer of re
 ### Reported network settings
 
 The [offline network policy review](NETWORK-POLICY-REVIEW.md) checks explicitly chosen direct proxy and Private DNS settings against authorized Android audit data. It distinguishes missing and conflicting evidence without connecting to any reported endpoint. Global settings do not establish the actual route or whether interception is occurring.
+
+### WebView provider evidence
+
+The [offline WebView reviewer](WEBVIEW-PROVIDER-REVIEW.md) reconciles the active provider version from the service and the package inventory against locally trusted policy. It does not execute WebView, infer vulnerability or change the configured provider.

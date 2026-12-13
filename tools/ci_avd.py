@@ -179,6 +179,29 @@ def run(api, sdk, apk, test_apk, out):
                     evidence['checks']['network_policy_report'] = 'pass'
                 except (ValueError, TypeError, KeyError, AttributeError):
                     evidence['checks']['network_policy_report'] = 'needs_rework'
+            # Exercise reported WebView provider, version and preparation on
+            # actual AVD audit evidence. This is not a patch policy for devices.
+            if len(reports) != 1:
+                evidence['checks']['webview_provider_report'] = 'incomplete'
+            else:
+                web = call([sys.executable, ROOT/'tools'/'review_webview.py', reports[0].parent,
+                            '--allow-provider', 'com.google.android.webview=1',
+                            '--allow-provider', 'com.android.webview=1'], timeout=60, check=False)
+                (out/'webview-review.log').write_text(web.stdout+'\n'+web.stderr, encoding='utf-8')
+                try:
+                    report = json.loads(web.stdout)
+                    counts = report['counts']
+                    valid = (report['schema']==1 and report['scope']=='reported_android_webview_state'
+                             and set(counts)=={'matches','not_matching','unverified','conflicting'}
+                             and all(type(n) is int and n>=0 for n in counts.values())
+                             and sum(counts.values())==3)
+                    expected = 'matches_policy' if counts['matches']==3 else 'review'
+                    if not valid or report['result'] != expected or web.returncode != (1 if expected=='review' else 0):
+                        raise ValueError('inconsistent WebView provider report')
+                    evidence['webview_provider_review'] = report
+                    evidence['checks']['webview_provider_report'] = 'pass'
+                except (ValueError, TypeError, KeyError, AttributeError):
+                    evidence['checks']['webview_provider_report'] = 'needs_rework'
             evidence['result'] = 'pass' if all(x == 'pass' for x in evidence['checks'].values()) else 'needs_rework'
     except (RuntimeError, OSError, sp.SubprocessError) as exc:
         evidence['reason'] = str(exc)[:1000]
