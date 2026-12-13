@@ -1,0 +1,19 @@
+{
+  "actual_replay_sha256": "6c932fea9b15261c0dc6a7065883c2399dc30e2303d506c6ebffbd9ea3bca6e8",
+  "artifact_commit": "6268340179bbd6e642d1a69cb5cc861271cd8896",
+  "bytes": 277749,
+  "channel": "source-preview",
+  "compression_runtime": "1.3.2",
+  "expected_parent": "4a720c069364c537d196a34e9b1d29fd95d921e0",
+  "new_python_tests": 10,
+  "packaged_manifest_sha256": "41a2effd6e5866ba20b133704797b0c2ec7084cf20986fa735a1e1045b53863c",
+  "production_apk": false,
+  "python_tests": 290,
+  "sha256": "1941f5d57f3700ea4b32e51ff33a91089f17de721cc5185352577cb460c4507f",
+  "source_files": 200,
+  "source_zip": "source-previews/android-instrumentation-coverage/TryHardToxin-android-instrumentation-coverage-v0.1.0-source-preview.zip",
+  "verified_ci_run": 49155079085,
+  "verified_exact_emulator_scopes": 3,
+  "verified_total_recorded_executions": 6,
+  "version": "0.1.0"
+}
