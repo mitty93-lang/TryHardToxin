@@ -1,0 +1,26 @@
+----------------------------------------------------------------------
+Ran 63 tests in 1.741s
+
+OK
+Autonomous result: controls_verified | Reports: /tmp/tmppqxn1avm/20261213T052501002594Z
+OEM/store update availability and unresolved threats remain separately reported.
+Target: google/fixture/fixture:17/T/2:user/release-keys Patch: 2026-12-05
+Confirm you obtained the full stable OTA and SHA-256 from Google, for your exact model/carrier, and have backed up your data.
+Official update workflow. Complete each screen on the phone; then return to the host.
+In your app store: profile > Manage apps & device > Update all. Use trusted original stores for other apps.
+OEM firmware/service route: https://www.samsung.com/us/support/owners/app/smart-switch
+Target: google/fixture/fixture:17/T/2:user/release-keys Patch: 2026-12-05
+Confirm you obtained the full stable OTA and SHA-256 from Google, for your exact model/carrier, and have backed up your data.
+On the phone, choose Apply update from ADB (stock recovery). Do not disconnect.
+Target: google/fixture/fixture:17/T/2:user/release-keys Patch: 2026-12-05
+Confirm you obtained the full stable OTA and SHA-256 from Google, for your exact model/carrier, and have backed up your data.
+On the phone, choose Apply update from ADB (stock recovery). Do not disconnect.
+Check recovery says installation succeeded, then select Reboot system now.
+Target: google/fixture/fixture:17/T/2:user/release-keys Patch: 2026-12-05
+Confirm you obtained the full stable OTA and SHA-256 from Google, for your exact model/carrier, and have backed up your data.
+On the phone, choose Apply update from ADB (stock recovery). Do not disconnect.
+Check recovery says installation succeeded, then select Reboot system now.
+Device: Pixel fixture Patch: 2026-11-01
+Reports: /tmp/tmpjkbf8ffq/20261213T052501098231Z
+Review/unknown findings: 24
+Run finish after all checks to close USB debugging.

@@ -3,7 +3,7 @@
 import argparse, datetime as dt, hashlib, json, os, re, shutil, subprocess, sys, time, urllib.request, urllib.parse, zipfile, webbrowser
 from pathlib import Path
 from html.parser import HTMLParser
-VERSION='0.3.0'
+VERSION='0.4.0'
 ROOT=Path(__file__).resolve().parent
 SOURCES={
  'aosp':'https://source.android.com/docs/security/bulletin/asb-overview',
@@ -141,7 +141,7 @@ def assess(snapshot,intel):
   v=s.get('global:'+k); add(k,'review' if v not in ('null','',None,':0') else 'not_configured','Inspect unexpected network configuration: '+str(v))
  for k in ('enabled_accessibility_services','enabled_notification_listeners'):
   v=s.get('secure:'+k); add(k,'review' if v not in ('null','',None) else 'not_configured',str(v))
- for k in ('device_policy','users','overlays','unknown_sources','overlay_access','packages','apex','webview','owners','vpn','network','update_engine','security_providers'):
+ for k in ('device_policy','users','overlays','unknown_sources','overlay_access','packages','apex','webview','owners','vpn','network','update_engine','security_providers','all_packages'):
   add(k,'manual_review' if o[k]['status']=='ok' else 'unknown','Inspect corresponding inventory; presence alone is not compromise')
  spl=valid_date(p.get('ro.build.version.security_patch'))
  baseline=dt.date(2026,12,5)
@@ -262,10 +262,13 @@ def guide(a,manufacturer):
  if manufacturer in OEM: webbrowser.open(OEM[manufacturer])
 
 def main():
- ap=argparse.ArgumentParser(description=__doc__); ap.add_argument('action',choices=['auto','audit','sync','harden','maintain','ota','rollback','screen','finish'],nargs='?',default='auto'); ap.add_argument('--adb'); ap.add_argument('--serial'); ap.add_argument('--out',type=Path,default=ROOT/'reports'); ap.add_argument('--months',type=int,default=12); ap.add_argument('--ota-file',type=Path); ap.add_argument('--sha256'); ap.add_argument('--journal',type=Path); ap.add_argument('--screen',choices=SCREENS,default='security'); ap.add_argument('--offline',action='store_true'); ap.add_argument('--emulator-audit',action='store_true',help='Read-only emulator qualification'); args=ap.parse_args()
+ ap=argparse.ArgumentParser(description=__doc__); ap.add_argument('action',choices=['auto','audit','sync','harden','maintain','ota','rollback','screen','finish','catalog'],nargs='?',default='auto'); ap.add_argument('--adb'); ap.add_argument('--serial'); ap.add_argument('--out',type=Path,default=ROOT/'reports'); ap.add_argument('--months',type=int,default=12); ap.add_argument('--ota-file',type=Path); ap.add_argument('--sha256'); ap.add_argument('--journal',type=Path); ap.add_argument('--screen',choices=SCREENS,default='security'); ap.add_argument('--offline',action='store_true'); ap.add_argument('--emulator-audit',action='store_true',help='Read-only emulator qualification'); args=ap.parse_args()
  if args.emulator_audit and args.action!='audit': raise Stop('Emulator mode is audit-only')
  if not 1<=args.months<=120: raise Stop('Months must be 1–120')
  cache=args.out/'intelligence'; run=args.out/dt.datetime.now(dt.timezone.utc).strftime('%Y%m%dT%H%M%S%fZ'); run.mkdir(parents=True,exist_ok=True)
+ if args.action=='catalog':
+  import threat_catalog
+  print(json.dumps(threat_catalog.evaluate([],[]),indent=2)); return 0
  if args.action=='sync':
   intel=sync(cache,args.months); print(cache/'index.json'); return 0 if all(x['status']=='ok' for x in intel['sources'].values()) and not any('error' in b for b in intel['bulletins']) else 2
  a=Adb(adb_path(args.adb)); a.select(args.serial,emulator=args.emulator_audit)

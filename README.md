@@ -4,7 +4,7 @@
   <p><strong>Update. Harden. Verify.</strong></p>
   <p>Open-source Android security maintenance by Synthicsoft Labs LLC.</p>
   <p><a href="#quick-start">Get started</a> · <a href="#android-app">Android app</a> · <a href="docs/SECURITY.md">Security model</a> · <a href="docs/QUALIFICATION.md">Test evidence</a> · <a href="site/index.html">Project presentation</a></p>
-  <p><img alt="License MIT" src="https://img.shields.io/badge/license-MIT-006c65"> <img alt="Version 0.3.0" src="https://img.shields.io/badge/version-0.3.0-172b32"> <img alt="Source preview" src="https://img.shields.io/badge/qualification-source%20preview-e6a23c"></p>
+  <p><img alt="License MIT" src="https://img.shields.io/badge/license-MIT-006c65"> <img alt="Version 0.4.0" src="https://img.shields.io/badge/version-0.4.0-172b32"> <img alt="Source preview" src="https://img.shields.io/badge/qualification-source%20preview-e6a23c"></p>
 </div>
 
 ## Your phone. Your security.
@@ -67,6 +67,10 @@ The debug APK is for testing only. Public distribution requires a verified relea
 The companion checks reported verified boot state, build and patch identity, SELinux, encryption, debugging, update settings, accessibility and notification access, app overlays, unknown-source installers, app/ APEX inventories, device management, VPN, DNS and proxy. These correspond to prior defensive concerns about update interference, persistent privileged components, overlays, redirected network traffic and unauthorized remote access. The tool does not diagnose an implant from those indicators alone.
 
 Sources: [Android Security Bulletins](https://source.android.com/docs/security/bulletin/asb-overview), [Pixel updates](https://source.android.com/docs/security/bulletin/pixel), [Samsung Mobile Security](https://security.samsungmobile.com/securityUpdate.smsb), [Samsung update scope](https://security.samsungmobile.com/workScope.smsb), [CISA KEV](https://www.cisa.gov/known-exploited-vulnerabilities-catalog), [MITRE Mobile ATT&CK](https://attack.mitre.org/matrices/mobile/), [Android Enterprise update policy](https://developer.android.com/work/dpc/system-updates).
+
+## Threat catalog and drift monitoring
+
+The 24-family defensive catalog links boot, kernel, vendor firmware, application, network, access and update risks to available evidence and supported responses. Each autonomous run emits `threat-coverage.json`; `python tryhardtoxin.py catalog` prints the baseline catalog offline. `drift.json` compares local observations across maintenance runs without silently accepting sensitive setting changes or patch/package regressions. A catalog entry or CVE candidate is not a verified fix. Managed deployments also restrict new user creation and user credential configuration; existing credentials are preserved and these restrictions can affect legitimate configuration workflows.
 
 ## Qualification & release
 

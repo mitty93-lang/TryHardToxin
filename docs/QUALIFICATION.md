@@ -8,3 +8,8 @@
 
 ## Release criteria
 - Actual Android SDK compile, emulator boot, Android framework policy verification, Samsung One UI hardware, production APK signing, and anonymous mirrors remain unverified. Neither synthetic tests nor a policy setting proves absence of an implant. No claim of universal APT neutralization.
+
+## 0.4.0 — local qualification
+- Previous run 49070901399: Windows, Linux and macOS host jobs passed; Android setup failed installing the obsolete SDK `tools` package. New workflow uses the preinstalled SDK command-line tools directly, then compiles and boots the target image.
+- Local stateful Python tests: 63 passed. Shared Java policy engine: 13 synthetic tests passed. CLI catalogue smoke test and Python compilation passed.
+- Actual Android framework execution and OEM hardware remain release gates. The new catalog does not establish a percentage of attacks prevented.

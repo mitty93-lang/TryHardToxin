@@ -4,7 +4,7 @@ import java.util.List;
 
 /** Pure policy transaction; Android adapter and synthetic tests share this engine. */
 public final class PolicyEngine {
- public static final String[] RULES={"no_install_unknown_sources_globally","ensure_verify_apps","no_debugging_features"};
+ public static final String[] RULES={"no_install_unknown_sources_globally","ensure_verify_apps","no_debugging_features","no_add_user","no_config_credentials"};
  public interface Adapter {
   boolean owner(); boolean enabled(); boolean supports(String rule);
   boolean ownRestriction(String rule); boolean effectiveRestriction(String rule);

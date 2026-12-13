@@ -4,6 +4,8 @@ import datetime as dt
 from pathlib import Path
 import re
 import tryhardtoxin as core
+import drift
+import threat_catalog
 
 # A setting readback is not proof of actual enforcement by an OEM.
 TRUST = {'ro.boot.verifiedbootstate':'green','ro.boot.vbmeta.device_state':'locked',
@@ -31,6 +33,12 @@ def finalize(a, serial, run, before, intel, entries, errors):
         findings=core.assess(after,intel)
         if any(before['properties'].get(k)!=after['properties'].get(k) for k in IDENTITY):
             errors.append('Device identity changed during cycle')
+        for k,v in TRUST.items():
+            if after['properties'].get(k)!=v:
+                errors.append('Final trust observation differs: '+k)
+        if after['properties'].get('sys.boot_completed')!='1' or after['observations']['selinux']['output']!='Enforcing':
+            errors.append('Final boot or SELinux observation unverified')
+        gate(a,serial,{k:before['properties'].get(k) for k in IDENTITY})
         for ns,k,desired in core.RULES:
             if after['settings'].get(f'{ns}:{k}')!=desired:
                 errors.append('Final setting readback differs: '+k)
@@ -41,6 +49,12 @@ def finalize(a, serial, run, before, intel, entries, errors):
     core.save(run/'findings.json',{'findings':findings,'intel_sources':(intel or {}).get('sources',{}),
         'intel_timestamp':(intel or {}).get('time')})
     configured=not errors and len(entries)==len(core.RULES) and all(e['status'] in ('configured','unchanged') for e in entries)
+    if findings:
+        try:
+            change=drift.record(run.parent/'observations',serial,after,configured)
+            core.save(run/'drift.json',change)
+        except (OSError,ValueError,KeyError,TypeError) as e:
+            errors.append('Observation history unavailable: '+str(e)); configured=False
     result={'time':core.now(),'status':'controls_verified' if configured else 'incomplete',
         'controls_verified':configured,'errors':errors,'controls':entries,
         'unresolved':{'firmware':'OEM-signed update pathway required; no forced flash',
@@ -48,6 +62,7 @@ def finalize(a, serial, run, before, intel, entries, errors):
          'boot_chain':'Reported integrity only; not hardware attestation or proof of no compromise',
          'privileged_apps_and_network':'Inventory only; no removal or network changes without verified ownership/context'},
         'intel_freshness':'fetched_or_cached' if intel else 'unavailable'}
+    core.save(run/'threat-coverage.json',threat_catalog.evaluate(findings,entries if configured else [],intel))
     core.save(run/'autonomous-result.json',result)
     core.save(run/'manifest.sha256.json',{p.name:core.sha(p) for p in run.iterdir() if p.is_file() and p.name!='manifest.sha256.json'})
     return result
