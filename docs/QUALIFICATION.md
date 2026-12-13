@@ -86,3 +86,7 @@ Verified all four original debug qualification archives from canonical run 49152
 ## Android Instrumentation Coverage Verify v0.1.0 — source preview
 
 Verified original simulator evidence archives from canonical run 49155079085 and independently counted two SmokeTest executions on each exact emulator API 35, 36 and 37.2. This is six observed executions across API scopes, not six distinct test methods. See [the replay scope](../source-previews/android-instrumentation-coverage/v0.1.0/EVIDENCE.md).
+
+## Qualification Evidence Retention Review v0.1.0 — source preview
+
+Verified retention metadata for all ten original expected artifact records from run 49158320380. Seven-day and exact-expiry deadline replays produced the intended classifications without making claims about live availability or retrieving archive bytes. See [the replay scope](../source-previews/qualification-evidence-retention/v0.1.0/EVIDENCE.md).

@@ -238,7 +238,9 @@
         "tools/review_android_manifest_contract.py",
         "docs/ANDROID-MANIFEST-CONTRACT.md",
         "tools/review_android_admin_declarations.py",
-        "docs/ANDROID-ADMIN-DECLARATION-REVIEW.md"
+        "docs/ANDROID-ADMIN-DECLARATION-REVIEW.md",
+        "tools/review_qualification_retention.py",
+        "docs/QUALIFICATION-EVIDENCE-RETENTION.md"
       ]
     }
   ]
