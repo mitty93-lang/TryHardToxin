@@ -35,3 +35,5 @@ The [requirements ledger](REQUIREMENTS.md) adds independently tracked acceptance
 ## CI preventative maintenance
 
 Run 49076082907 passed host, JVM and Android APK compilation; three emulator jobs remained incomplete. See [incident diagnosis and corrective actions](CI-MAINTENANCE.md). Corrective source changes are not proof of successful emulator execution until the replacement run completes.
+
+Run 49076466641: all host, JVM, APK build, API 35 and API 36 emulator jobs passed. API 37.2 booted but failed runtime minor-version verification. The full SDK property correction is tracked in CI-MAINTENANCE.md; actual retest required.

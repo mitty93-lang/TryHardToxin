@@ -7,7 +7,7 @@ import unittest
 from pathlib import Path
 from tools.qualification import execute
 from tools.retry import retry
-from tools.ci_avd import images
+from tools.ci_avd import images, sdk_matches
 from tools.source_integrity import verify
 
 class PipelineTests(unittest.TestCase):
@@ -51,3 +51,12 @@ class PipelineTests(unittest.TestCase):
         listing = 'system-images;android-37.2;google_apis_ps16k;x86_64 | 7 | Google APIs 16 KB\n' + 'system-images;android-37.2-beta3;google_apis_ps16k;x86_64 | 3 | beta\n'
         self.assertEqual(images(listing, '37.2'), ['system-images;android-37.2;google_apis_ps16k;x86_64'])
         self.assertEqual(images(listing, '37.1'), [])
+
+    def test_runtime_sdk_full_version(self):
+        self.assertTrue(sdk_matches('37.2', '37', '37.2', ''))
+        self.assertTrue(sdk_matches('35', '35', '', ''))
+        self.assertTrue(sdk_matches('36', '36', '36.0', ''))
+        self.assertTrue(sdk_matches('37.2', '37', '', '2'))
+        for args in [('37.2','37','',''),('37.2','37','37.1',''),('37.2','36','37.2',''),('37.2','37','37.2','1'),('37.2','37','bad','2')]:
+            with self.subTest(args=args):
+                self.assertFalse(sdk_matches(*args))

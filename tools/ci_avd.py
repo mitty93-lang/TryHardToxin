@@ -22,6 +22,24 @@ def images(listing, api):
             for x in [f'system-images;android-{api};{tag};x86_64'] if x in candidates]
 
 
+def sdk_matches(requested, major, full, legacy_minor):
+    """Check observed runtime version, never infer it from the image package name."""
+    if not re.fullmatch(r'\d+(?:\.\d+)?', requested):
+        return False
+    parts = requested.split('.')
+    if major != parts[0]:
+        return False
+    if full:
+        if not re.fullmatch(r'\d+\.\d+', full) or full.split('.')[0] != major:
+            return False
+        if legacy_minor and legacy_minor != full.split('.')[1]:
+            return False
+        return len(parts) == 1 or full == requested
+    if len(parts) == 1:
+        return True
+    return legacy_minor == parts[1]
+
+
 def run(api, sdk, apk, test_apk, out):
     out.mkdir(parents=True, exist_ok=False)
     serial = 'emulator-5580'
@@ -76,10 +94,9 @@ def run(api, sdk, apk, test_apk, out):
             evidence['build_fingerprint'] = call([adb, '-s', serial, 'shell', 'getprop', 'ro.build.fingerprint']).stdout.strip()
             evidence['reported_sdk'] = call([adb, '-s', serial, 'shell', 'getprop', 'ro.build.version.sdk']).stdout.strip()
             evidence['reported_minor_sdk'] = call([adb, '-s', serial, 'shell', 'getprop', 'ro.build.version.sdk_minor']).stdout.strip()
-            if evidence['reported_sdk'] != api.split('.')[0]:
-                raise RuntimeError('Reported SDK differs from requested API family')
-            if '.' in api and evidence['reported_minor_sdk'] != api.split('.')[1]:
-                raise RuntimeError('Reported minor SDK differs from requested API scope')
+            evidence['reported_full_sdk'] = call([adb, '-s', serial, 'shell', 'getprop', 'ro.build.version.sdk_full']).stdout.strip()
+            if not sdk_matches(api, evidence['reported_sdk'], evidence['reported_full_sdk'], evidence['reported_minor_sdk']):
+                raise RuntimeError('Runtime SDK evidence differs from requested API scope')
             evidence['checks']['boot'] = 'pass'
             for artifact in (apk, test_apk):
                 r = call([adb, '-s', serial, 'install', artifact.resolve()], timeout=120)

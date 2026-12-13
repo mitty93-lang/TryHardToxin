@@ -10,3 +10,7 @@ Maintain an independent operational track alongside every defensive R&D cycle. R
 - Node 20 action deprecation is tracked for compatibility review; upgrade actions through tested, official releases, not arbitrary version bumps.
 
 Repairs require a subsequent actual CI run before closure. The maintenance track cannot certify product or release qualification.
+
+## Incident 49076466641 — exact runtime SDK verification
+
+The previous AVD registry repairs are verified on API 35 and 36. API 37.2 also successfully booted the official ps16k image; its job stopped before instrumentation because the obsolete minor-SDK property was empty. AOSP Android 37 reads the full SDK version from [ro.build.version.sdk_full](https://android.googlesource.com/platform/prebuilts/fullsdk/sources/+/refs/heads/androidx-main/android-37.0/android/os/Build.java). Query and validate the actual full runtime version, with legacy minor-property fallback only when the full property is absent. Contradictory, missing minor-scope or mismatched evidence remains incomplete. Added regression coverage for these cases. No changes to the live badge or success criteria. The new workflow must execute before this incident can be closed.
