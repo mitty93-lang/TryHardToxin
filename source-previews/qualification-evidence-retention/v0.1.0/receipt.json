@@ -1,0 +1,20 @@
+{
+  "actual_replay_sha256": "92f650c06387c7eb9cbbe591a9fbcb972077fa3c753d1456a51e6bb2fa21f47f",
+  "artifact_commit": "ef5c70d5dcf2344908ab157720f67575cd5d1897",
+  "bytes": 285162,
+  "channel": "source-preview",
+  "compression_runtime": "1.3.2",
+  "deadline_boundary_replay_sha256": "63dfeab23fea8b4ba821a62b6b7897bfceb5c99a0374ad2e001b6bbdb4158ff5",
+  "expected_parent": "f9a4a1c7f98fe7a4599aa355275c0f7d74a0ecb9",
+  "new_python_tests": 11,
+  "packaged_manifest_sha256": "279f66568b7de5601915c4b96fd65570ec3255c41a80b00f0267617f637bfa06",
+  "production_apk": false,
+  "python_tests": 301,
+  "recorded_earliest_expiry": "2027-03-13T20:14:49Z",
+  "sha256": "95f55d45f88c5f7defada06387ba539c66aa3c3025843ec9fed3f347ea07341e",
+  "source_files": 206,
+  "source_zip": "source-previews/qualification-evidence-retention/TryHardToxin-qualification-evidence-retention-v0.1.0-source-preview.zip",
+  "verified_ci_run": 49158320380,
+  "verified_required_retention_records": 10,
+  "version": "0.1.0"
+}
