@@ -1,0 +1,19 @@
+{
+  "actual_replay_sha256": "68d249396b41f9cbd85e1a4d6727a02af76a541aad65ba0fb3af954e3eaee6ea",
+  "artifact_commit": "90b13ec411218d76b50d07ad3455467e77523fe9",
+  "bytes": 298831,
+  "channel": "source-preview",
+  "compression_runtime": "1.3.2",
+  "expected_parent": "96d797ef8baed2b80efd324bf98840dfbca56dca",
+  "new_python_tests": 10,
+  "packaged_manifest_sha256": "589bfb916f7221737e284dc5e3e39eaa3824ca251164e3185143d3917210d5ec",
+  "production_apk": false,
+  "python_tests": 322,
+  "reproduced_findings": 96,
+  "sha256": "1c3703333997f746ee63cfd43457ba63312739718c68620e39b132760a592f5b",
+  "source_files": 217,
+  "source_zip": "source-previews/android-audit-findings-replay/TryHardToxin-android-audit-findings-replay-v0.1.0-source-preview.zip",
+  "verified_ci_run": 49165007318,
+  "verified_exact_audit_pairs": 3,
+  "version": "0.1.0"
+}
