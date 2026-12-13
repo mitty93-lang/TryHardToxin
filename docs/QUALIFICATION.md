@@ -54,3 +54,7 @@ The verifier replayed the original Windows, macOS and Ubuntu host bundles from c
 ## Qualification Delivery Audit v0.1.0 — source preview
 
 Offline reconciliation of canonical run 49131196624 verified the original aggregate archive and confirmed all nine job and ten required artifact records. All four recorded aggregate tracks matched. See [the replay scope](../source-previews/qualification-delivery-audit/v0.1.0/EVIDENCE.md).
+
+## Source Preview Change Audit v0.1.0 — source preview
+
+Verified the two prior source previews using their public original ZIP bytes and independent release checksums: 141 baseline files, 147 candidate files, six approved additions, four approved modifications and no removals. See [the replay scope](../source-previews/source-preview-change-audit/v0.1.0/EVIDENCE.md).

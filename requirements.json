@@ -147,7 +147,9 @@
         "tools/verify_host_qualification.py",
         "docs/HOST-QUALIFICATION-EVIDENCE.md",
         "tools/audit_qualification_delivery.py",
-        "docs/QUALIFICATION-DELIVERY-AUDIT.md"
+        "docs/QUALIFICATION-DELIVERY-AUDIT.md",
+        "tools/audit_source_preview_changes.py",
+        "docs/SOURCE-PREVIEW-CHANGE-AUDIT.md"
       ]
     },
     {

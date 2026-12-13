@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "added": [
+    "docs/QUALIFICATION-DELIVERY-AUDIT.md",
+    "source-previews/host-qualification-evidence/v0.1.0/receipt.json",
+    "source-previews/qualification-delivery-audit/v0.1.0/EVIDENCE.md",
+    "source-previews/qualification-delivery-audit/v0.1.0/README.md",
+    "tests/test_audit_qualification_delivery.py",
+    "tools/audit_qualification_delivery.py"
+  ],
+  "removed": [],
+  "modified": ["README.md", "docs/QUALIFICATION.md", "docs/REQUIREMENTS.md", "requirements.json"]
+}
