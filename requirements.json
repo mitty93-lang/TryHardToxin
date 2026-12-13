@@ -143,7 +143,9 @@
         "tools/qualification.py",
         "tools/retry.py",
         ".github/workflows/qualification.yml",
-        ".github/workflows/continuous-catalog.yml"
+        ".github/workflows/continuous-catalog.yml",
+        "tools/verify_host_qualification.py",
+        "docs/HOST-QUALIFICATION-EVIDENCE.md"
       ]
     },
     {

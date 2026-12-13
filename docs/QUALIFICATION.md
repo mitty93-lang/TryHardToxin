@@ -46,3 +46,7 @@ The new offline CLI binds archived emulator qualification evidence to the intend
 ## Android Qualification Trend v0.1.0 — source preview
 
 The offline CLI replayed original Actions archives from runs 49116946957 and 49123622104. For exact emulator APIs 35, 36 and 37.2, all 24 observed stage executions remained passing and 30 hardening observations retained their prior status. The emulator images and build fingerprints were unchanged; app and test APK digests changed. This is a recorded emulator comparison. See [replay evidence](../source-previews/android-qualification-trend/v0.1.0/EVIDENCE.md).
+
+## Host Qualification Evidence Verify v0.1.0 — source preview
+
+The verifier replayed the original Windows, macOS and Ubuntu host bundles from canonical Actions run 49126533657. All 15 log hashes matched and all recorded host stages passed. Its summary does not include diagnostic text. See [the replay scope](../source-previews/host-qualification-evidence/v0.1.0/EVIDENCE.md).
