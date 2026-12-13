@@ -1,0 +1,19 @@
+{
+  "actual_replay_sha256": "ce0fe853cafcc0eea1598f5b61d6e6ac20d13c963e8229772ed45b0c3452b1b7",
+  "artifact_commit": "7bf2dd203d80137e7422a5230bd3b609af3b2be7",
+  "bytes": 307014,
+  "channel": "source-preview",
+  "compression_runtime": "1.3.2",
+  "expected_parent": "21d995c9fa705fb70bd8460c6a82bc35e4a9ec1d",
+  "new_python_tests": 11,
+  "packaged_manifest_sha256": "142b948d047bf01dfc155a6be59f29fe353e7d7ffe12167ffda85b69594d5817",
+  "production_apk": false,
+  "python_tests": 333,
+  "sha256": "e55751a30a628011d404f4b0d1cee1a2f3b6b61c0c5adbc5574204f6e6c4b4de",
+  "source_files": 224,
+  "source_zip": "source-previews/acceptance-evidence-binding/TryHardToxin-acceptance-evidence-binding-v0.1.0-source-preview.zip",
+  "verified_case_count": 24,
+  "verified_reference_ci": 49168163653,
+  "verified_required_stage_slots": 62,
+  "version": "0.1.0"
+}
