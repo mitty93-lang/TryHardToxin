@@ -1,0 +1,28 @@
+{
+  "actual_replay_sha256": "f92108b8f39bb541bb1235b23eb3f303ae815d2bad4dc72a479f01a777e45906",
+  "artifact_commit": "9dfa35abc77f5a537158a8f77ed2d4fced6697d1",
+  "bytes": 314835,
+  "channel": "source-preview",
+  "compression_runtime": "1.3.2",
+  "expected_parent": "3f5667eaac3177a59da73dd23eaef3adfe1e8175",
+  "new_python_tests": 11,
+  "packaged_manifest_sha256": "66fc00d556e66ad697ca176ec34a58c48d69b4c9d70cb91b7b0e851d45456cd1",
+  "production_apk": false,
+  "python_tests": 344,
+  "repaired_existing_missing_links": 15,
+  "repaired_tracks": 4,
+  "sha256": "8b2fdcd8846de7f11aacb582c005a32e2b4beb391520bff51edbec91fd347980",
+  "source_files": 230,
+  "source_zip": "source-previews/requirements-documentation-parity/TryHardToxin-requirements-documentation-parity-v0.1.0-source-preview.zip",
+  "verified_doc_parity": {
+    "declared_trace_links": 89,
+    "differences": {},
+    "documentation_parity_valid": true,
+    "extra_sections": [],
+    "missing_sections": [],
+    "production_qualified": false,
+    "requirements": 17,
+    "scope": "requirements_documentation_parity"
+  },
+  "version": "0.1.0"
+}
