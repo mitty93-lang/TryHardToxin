@@ -232,7 +232,9 @@
         "tools/review_android_build_contract.py",
         "docs/ANDROID-BUILD-CONTRACT.md",
         "tools/review_android_manifest_contract.py",
-        "docs/ANDROID-MANIFEST-CONTRACT.md"
+        "docs/ANDROID-MANIFEST-CONTRACT.md",
+        "tools/review_android_admin_declarations.py",
+        "docs/ANDROID-ADMIN-DECLARATION-REVIEW.md"
       ]
     }
   ]

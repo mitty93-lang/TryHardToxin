@@ -74,3 +74,7 @@ The offline checker matched canonical root and app declarations for SDK API 35/2
 ## Android Manifest Contract Review v0.1.0 — source preview
 
 Verified the checked-in Android XML against the reviewed manifest policy: one requested permission, three components with explicit export declarations, two guarded binding permissions and two intent filters, and literal backup and cleartext settings. The source manifest, build and CI workflow were unchanged. See [the replay scope](../source-previews/android-manifest-contract/v0.1.0/EVIDENCE.md).
+
+## Android Device Admin Declaration Review v0.1.0 — source preview
+
+The exact checked-in manifest resolved a single administrator XML definition. The receiver binding and action matched the reviewed policy, and the default resource declared zero administrator policy grants. See [the replay scope](../source-previews/android-admin-declaration-review/v0.1.0/EVIDENCE.md).
