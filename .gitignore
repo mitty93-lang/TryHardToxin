@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+reports/
+avd-results/
+platform-tools/
+.gradle/
+**/build/
+local.properties
+*.jks
+*.keystore

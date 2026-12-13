@@ -1,0 +1,51 @@
+name: Qualification
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  host:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m unittest discover -s tests -v
+      - run: python -m compileall -q tryhardtoxin.py tools tests
+  mobile:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.11.1'
+      - run: sdkmanager 'platforms;android-35' 'build-tools;35.0.0' 'platform-tools' 'emulator'
+      - run: gradle -p android assembleDebug assembleDebugAndroidTest
+      - name: Install and boot Android 17 QPR2 image
+        run: |
+          sdkmanager 'system-images;android-37.2;google_apis;x86_64'
+          echo no | avdmanager create avd -n toxin-ci -k 'system-images;android-37.2;google_apis;x86_64'
+          emulator -avd toxin-ci -port 5580 -no-window -no-audio -no-snapshot -no-boot-anim -gpu swiftshader_indirect -accel off > emulator.log 2>&1 &
+          timeout 1200 bash -c 'until [ "$(adb -s emulator-5580 shell getprop sys.boot_completed 2>/dev/null | tr -d "\r")" = 1 ]; do sleep 10; done'
+      - run: |
+          adb -s emulator-5580 install android/app/build/outputs/apk/debug/app-debug.apk
+          adb -s emulator-5580 install android/app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk
+          adb -s emulator-5580 shell am instrument -w com.synthicsoft.tryhardtoxin.test/android.test.InstrumentationTestRunner | tee instrumentation.log
+          grep -F 'OK (1 test)' instrumentation.log
+          python tryhardtoxin.py audit --emulator-audit --serial emulator-5580 --offline --out avd-results
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: android-qualification-evidence
+          path: |
+            android/app/build/outputs/apk/
+            emulator.log
+            instrumentation.log
+            avd-results/

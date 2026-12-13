@@ -1,0 +1,19 @@
+# Security and trust boundaries
+
+Only operate on devices you own or administer with authorization. The companion requires an explicitly authorized local USB connection and refuses ambiguous device selection, network ADB endpoints, or emulator writes. The native app uses documented Android APIs and user-visible settings. There is no hidden root, exploit, bootloader unlock, administrator enrollment, credential collection, forced uninstallation, traffic interception or certificate injection.
+
+Official stable OTA availability is scoped to exact device, SKU, region, carrier and OEM support. For Pixel full OTA, the user independently sources the published checksum; the tool verifies metadata, checks battery and boot state, invokes stock recovery, and compares the post-reboot fingerprint, patch and boot state. Signature enforcement remains with stock recovery. It cannot prove a compromised device is reporting truthfully. There is no automatic retry or forced rollback of firmware. A failed update requires OEM recovery/support.
+
+Four host-side settings are attempted only on an unmanaged authorized phone, with a pre-change journal and readback. Configured values are not necessarily enforced by every OEM. Rollback is conditional on current value matching the intended change. Do not restore weaker security settings casually. Personal Android apps cannot modify these privileged settings directly; owner update policy is opt-in and existing policies are preserved.
+
+Reports contain potentially sensitive device and app details. Store locally with restricted access; redact before sharing. No automatic uploads. ADB debugging expands the attack surface: close it after maintenance.
+
+## Threat-to-control mapping
+- Update interference: patch/build comparison, update settings, OEM guidance, recovery checks.
+- Boot persistence: AVB/boot lock, build type, verity, SELinux observations; OEM service if trust cannot be established.
+- Privileged application persistence: owner/user/app/accessibility/notification/overlay inventory and user review.
+- Network redirection: proxy, Private DNS, VPN, connectivity review.
+- Unauthorized remote access: USB authorization and wireless debugging review; finish workflow.
+- Exploited vulnerabilities: official bulletin candidates cross-referenced with CISA KEV. CVE applicability requires OEM patch evidence; not a vulnerability scanner claiming exact exploitability.
+
+Report security issues privately to the repository owner using GitHub's private vulnerability reporting if enabled. Never publish credentials or raw device reports.

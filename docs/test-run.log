@@ -1,0 +1,53 @@
+test_audit (test_core.Tests.test_audit) ... ok
+test_battery (test_core.Tests.test_battery) ... ok
+test_cancel (test_core.Tests.test_cancel) ... ok
+test_denied (test_core.Tests.test_denied) ... ok
+test_full_guided (test_core.Tests.test_full_guided) ... ok
+test_harden_rollback (test_core.Tests.test_harden_rollback) ... ok
+test_links (test_core.Tests.test_links) ... ok
+test_managed (test_core.Tests.test_managed) ... ok
+test_multiple (test_core.Tests.test_multiple) ... ok
+test_ota_fail (test_core.Tests.test_ota_fail) ... ok
+test_ota_mismatch (test_core.Tests.test_ota_mismatch) ... ok
+test_ota_rejections (test_core.Tests.test_ota_rejections) ... ok
+test_ota_success (test_core.Tests.test_ota_success) ... ok
+test_samsung (test_core.Tests.test_samsung) ... ok
+test_states (test_core.Tests.test_states) ... ok
+test_cli_audit_report (test_regression.Regression.test_cli_audit_report) ... ok
+test_feed_cve_mapping (test_regression.Regression.test_feed_cve_mapping) ... ok
+test_hardening_idempotent (test_regression.Regression.test_hardening_idempotent) ... ok
+test_invalid_dates (test_regression.Regression.test_invalid_dates) ... ok
+test_metadata_duplicate_key (test_regression.Regression.test_metadata_duplicate_key) ... ok
+test_missing_metadata (test_regression.Regression.test_missing_metadata) ... ok
+test_no_emulator_write (test_regression.Regression.test_no_emulator_write) ... ok
+test_offline_feeds (test_regression.Regression.test_offline_feeds) ... ok
+test_rollback_conflict (test_regression.Regression.test_rollback_conflict) ... ok
+test_rollback_wrong_device (test_regression.Regression.test_rollback_wrong_device) ... ok
+test_stale_rollback_journal (test_regression.Regression.test_stale_rollback_journal) ... ok
+test_unknown_patch (test_regression.Regression.test_unknown_patch) ... ok
+test_wireless_rejected (test_regression.Regression.test_wireless_rejected) ... ok
+
+----------------------------------------------------------------------
+Ran 28 tests in 0.985s
+
+OK
+Target: google/fixture/fixture:17/T/2:user/release-keys Patch: 2026-12-05
+Confirm you obtained the full stable OTA and SHA-256 from Google, for your exact model/carrier, and have backed up your data.
+Official update workflow. Complete each screen on the phone; then return to the host.
+In your app store: profile > Manage apps & device > Update all. Use trusted original stores for other apps.
+OEM firmware/service route: https://www.samsung.com/us/support/owners/app/smart-switch
+Target: google/fixture/fixture:17/T/2:user/release-keys Patch: 2026-12-05
+Confirm you obtained the full stable OTA and SHA-256 from Google, for your exact model/carrier, and have backed up your data.
+On the phone, choose Apply update from ADB (stock recovery). Do not disconnect.
+Target: google/fixture/fixture:17/T/2:user/release-keys Patch: 2026-12-05
+Confirm you obtained the full stable OTA and SHA-256 from Google, for your exact model/carrier, and have backed up your data.
+On the phone, choose Apply update from ADB (stock recovery). Do not disconnect.
+Check recovery says installation succeeded, then select Reboot system now.
+Target: google/fixture/fixture:17/T/2:user/release-keys Patch: 2026-12-05
+Confirm you obtained the full stable OTA and SHA-256 from Google, for your exact model/carrier, and have backed up your data.
+On the phone, choose Apply update from ADB (stock recovery). Do not disconnect.
+Check recovery says installation succeeded, then select Reboot system now.
+Device: Pixel fixture Patch: 2026-11-01
+Reports: /tmp/tmph1__g1_k/20261213T050846044165Z
+Review/unknown findings: 23
+Run finish after all checks to close USB debugging.
