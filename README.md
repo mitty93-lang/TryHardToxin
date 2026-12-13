@@ -16,7 +16,7 @@
 
 ## Start here
 
-**Latest source preview:** [Source Preview Packager v0.1.0](source-previews/source-preview-packager/v0.1.0/README.md) rebuilds verifiable source ZIPs from the published file manifest. **No production APK is published.**
+**Latest source preview:** [Android Audit Delta v0.1.0](source-previews/android-audit-delta/v0.1.0/README.md) compares reported hardening controls before and after an authorized Android audit. **No production APK is published.**
 
 - [Download verified source previews](#published-source-previews) or follow the [quick start](#quick-start).
 - [Requirements and roadmap](docs/REQUIREMENTS.md) and [release and qualification status](#release-status).
@@ -218,6 +218,7 @@ These verified source ZIPs contain no APK or signing material. They do not chang
 
 | Cycle deliverable | What you can use | Download |
 | --- | --- | --- |
+| [Android Audit Delta v0.1.0](https://github.com/mitty93-lang/TryHardToxin/blob/7ef08908f83c8d5769c686e4b28dc66e163af785/source-previews/android-audit-delta/v0.1.0/README.md) | Compare reported before and after states without revealing raw settings or device identifiers. | [Source ZIP](https://raw.githubusercontent.com/mitty93-lang/TryHardToxin/7ef08908f83c8d5769c686e4b28dc66e163af785/source-previews/android-audit-delta/TryHardToxin-audit-delta-v0.1.0-source-preview.zip) |
 | [Source Preview Packager v0.1.0](https://github.com/mitty93-lang/TryHardToxin/blob/45a3d699f70674db37017fada305e7f6175ae073/source-previews/source-preview-packager/v0.1.0/README.md) | Rebuild a release ZIP from its verified source manifest without packaging unlisted files. | [Source ZIP](https://raw.githubusercontent.com/mitty93-lang/TryHardToxin/45a3d699f70674db37017fada305e7f6175ae073/source-previews/source-preview-packager/TryHardToxin-source-preview-packager-v0.1.0-source-preview.zip) |
 | [Android Audit Privacy Digest v0.1.0](https://github.com/mitty93-lang/TryHardToxin/blob/1b9af5f16e4e34b8ac9e1eb2ba9b0e32cd5e2b9a/source-previews/android-audit-privacy-digest/v0.1.0/README.md) | Share audit finding counts without sending device identifiers or raw logs. | [Source ZIP](https://raw.githubusercontent.com/mitty93-lang/TryHardToxin/1b9af5f16e4e34b8ac9e1eb2ba9b0e32cd5e2b9a/source-previews/android-audit-privacy-digest/TryHardToxin-audit-privacy-digest-v0.1.0-source-preview.zip) |
 | [Android Evidence Bundle Verification v0.1.0](https://github.com/mitty93-lang/TryHardToxin/blob/804faed2ea744b6285ce6f04c4932e34242982f5/source-previews/android-evidence-bundle/v0.1.0/README.md) | Verify Android evidence ZIP bytes against a trusted fingerprint and check the complete audit-file receipt. | [Source ZIP](https://raw.githubusercontent.com/mitty93-lang/TryHardToxin/804faed2ea744b6285ce6f04c4932e34242982f5/source-previews/android-evidence-bundle/TryHardToxin-evidence-bundle-verifier-v0.1.0-source-preview.zip) |

@@ -1,0 +1,15 @@
+{
+  "actual_android_ci_artifact_ids": [
+    16676792612,
+    16676996965,
+    16676986936
+  ],
+  "artifact_commit": "7ef08908f83c8d5769c686e4b28dc66e163af785",
+  "bytes": 170352,
+  "production_apk": false,
+  "python_tests": 161,
+  "sha256": "87cccd16e375a45ed28af5dbe3f94087d500c52181a3137dcf2898eee10e4705",
+  "source_files": 117,
+  "source_zip": "source-previews/android-audit-delta/TryHardToxin-audit-delta-v0.1.0-source-preview.zip",
+  "verified_baseline_ci": 49115284314
+}
