@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "compile_sdk": 35,
+  "min_sdk": 26,
+  "target_sdk": 35,
+  "java_source": 17,
+  "java_target": 17,
+  "android_gradle_plugin": "8.9.2",
+  "instrumentation": {
+    "androidx.test:core": "1.6.1",
+    "androidx.test.ext:junit": "1.2.1",
+    "androidx.test:runner": "1.6.2"
+  }
+}

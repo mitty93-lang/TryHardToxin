@@ -228,7 +228,9 @@
         "tools/ci_avd.py",
         "tests/test_pipeline.py",
         ".github/workflows/qualification.yml",
-        ".github/workflows/continuous-catalog.yml"
+        ".github/workflows/continuous-catalog.yml",
+        "tools/review_android_build_contract.py",
+        "docs/ANDROID-BUILD-CONTRACT.md"
       ]
     }
   ]

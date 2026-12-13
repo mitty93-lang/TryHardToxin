@@ -66,3 +66,7 @@ The offline CLI summarized the three API 35, 36 and 37.2 audit ZIPs from canonic
 ## Source Preview Receipt Verify v0.1.0 — source preview
 
 Verified the receipts, checksum rows, original archive bytes, three inner manifests and all 461 declared source files across three earlier public previews. See [the replay scope](../source-previews/source-preview-receipt-verify/v0.1.0/EVIDENCE.md).
+
+## Android Build Contract Review v0.1.0 — source preview
+
+The offline checker matched canonical root and app declarations for SDK API 35/26/35, Java 17 source and target, AGP 8.9.2 and three directly declared instrumentation pins. It checks declaration drift without changing build files or CI. See [the replay scope](../source-previews/android-build-contract/v0.1.0/EVIDENCE.md).
