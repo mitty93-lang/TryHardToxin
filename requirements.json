@@ -245,7 +245,9 @@
         "docs/ANDROID-ADMIN-DECLARATION-REVIEW.md",
         "tools/review_qualification_retention.py",
         "docs/QUALIFICATION-EVIDENCE-RETENTION.md",
-        "docs/SOURCE-INTEGRITY-HARDENING.md"
+        "docs/SOURCE-INTEGRITY-HARDENING.md",
+        "tools/check_requirements_parity.py",
+        "docs/REQUIREMENTS-DOCUMENTATION-PARITY.md"
       ]
     }
   ]

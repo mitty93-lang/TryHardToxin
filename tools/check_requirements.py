@@ -39,6 +39,13 @@ def verify(root=ROOT):
     return {"requirements": len(rows), "errors": errors, "traceability_valid": not errors, "production_qualified": False}
 
 if __name__ == "__main__":
+    from check_requirements_parity import verify_docs
+
     result = verify()
+    docs = verify_docs(ROOT)
+    result["documentation_parity"] = docs
+    result["traceability_valid"] = result["traceability_valid"] and docs["documentation_parity_valid"]
+    if not docs["documentation_parity_valid"]:
+        result["errors"].append("Markdown/JSON requirements parity failed")
     print(json.dumps(result, indent=2))
     raise SystemExit(0 if result["traceability_valid"] else 2)

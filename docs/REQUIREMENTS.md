@@ -90,7 +90,7 @@ Canonical additive specification for TryHardToxin. This records the full connect
 
 **Current planning status:** partial.
 
-**Traceability:** [Acceptance Evidence Binding](ACCEPTANCE-EVIDENCE-BINDING.md) · [acceptance.py](../acceptance.py) · [docs/ACCEPTANCE.md](../docs/ACCEPTANCE.md) · [docs/QUALIFICATION.md](../docs/QUALIFICATION.md)
+**Traceability:** [Acceptance Evidence Binding](ACCEPTANCE-EVIDENCE-BINDING.md) · [acceptance.py](../acceptance.py) · [docs/ACCEPTANCE.md](../docs/ACCEPTANCE.md) · [docs/QUALIFICATION.md](../docs/QUALIFICATION.md) · [tools/bind_acceptance_evidence.py](../tools/bind_acceptance_evidence.py)
 
 ## THT-R10 — Real virtual qualification
 
@@ -100,7 +100,7 @@ Canonical additive specification for TryHardToxin. This records the full connect
 
 **Current planning status:** open.
 
-**Traceability:** [Android Audit Findings Replay](ANDROID-AUDIT-FINDINGS-REPLAY.md) · [Android Instrumentation Coverage Verify](ANDROID-INSTRUMENTATION-COVERAGE.md) · [Emulator APK Evidence Match](EMULATOR-APK-EVIDENCE-MATCH.md) · [Private-Safe Audit Batch](PRIVATE-SAFE-AUDIT-BATCH.md) · [Qualification Trend](ANDROID-QUALIFICATION-TREND.md) · [Qualification Run Binding](ANDROID-QUALIFICATION-RUN-BINDING.md) · [tools/avd.py](../tools/avd.py) · [tools/ci_avd.py](../tools/ci_avd.py) · [.github/workflows/qualification.yml](../.github/workflows/qualification.yml)
+**Traceability:** [Android Audit Findings Replay](ANDROID-AUDIT-FINDINGS-REPLAY.md) · [Android Instrumentation Coverage Verify](ANDROID-INSTRUMENTATION-COVERAGE.md) · [Emulator APK Evidence Match](EMULATOR-APK-EVIDENCE-MATCH.md) · [Private-Safe Audit Batch](PRIVATE-SAFE-AUDIT-BATCH.md) · [Qualification Trend](ANDROID-QUALIFICATION-TREND.md) · [Qualification Run Binding](ANDROID-QUALIFICATION-RUN-BINDING.md) · [tools/avd.py](../tools/avd.py) · [tools/ci_avd.py](../tools/ci_avd.py) · [.github/workflows/qualification.yml](../.github/workflows/qualification.yml) · [tools/review_qualification_run_binding.py](../tools/review_qualification_run_binding.py) · [tools/review_qualification_trend.py](../tools/review_qualification_trend.py) · [tools/audit_privacy_batch.py](../tools/audit_privacy_batch.py) · [tools/verify_emulator_apk_evidence.py](../tools/verify_emulator_apk_evidence.py) · [tools/verify_android_instrumentation_coverage.py](../tools/verify_android_instrumentation_coverage.py) · [tools/replay_android_audit_findings.py](../tools/replay_android_audit_findings.py)
 
 ## THT-R11 — Continuous R&D and recovery
 
@@ -110,7 +110,7 @@ Canonical additive specification for TryHardToxin. This records the full connect
 
 **Current planning status:** partial.
 
-**Traceability:** [Source Preview Receipt Verify](SOURCE-PREVIEW-RECEIPT-VERIFY.md) · [Source Preview Change Audit](SOURCE-PREVIEW-CHANGE-AUDIT.md) · [Qualification Delivery Audit](QUALIFICATION-DELIVERY-AUDIT.md) · [Host Qualification Evidence](HOST-QUALIFICATION-EVIDENCE.md) · [docs/ENGINEERING.md](../docs/ENGINEERING.md) · [tools/qualification.py](../tools/qualification.py) · [tools/retry.py](../tools/retry.py) · [.github/workflows/qualification.yml](../.github/workflows/qualification.yml) · [.github/workflows/continuous-catalog.yml](../.github/workflows/continuous-catalog.yml)
+**Traceability:** [Source Preview Receipt Verify](SOURCE-PREVIEW-RECEIPT-VERIFY.md) · [Source Preview Change Audit](SOURCE-PREVIEW-CHANGE-AUDIT.md) · [Qualification Delivery Audit](QUALIFICATION-DELIVERY-AUDIT.md) · [Host Qualification Evidence](HOST-QUALIFICATION-EVIDENCE.md) · [docs/ENGINEERING.md](../docs/ENGINEERING.md) · [tools/qualification.py](../tools/qualification.py) · [tools/retry.py](../tools/retry.py) · [.github/workflows/qualification.yml](../.github/workflows/qualification.yml) · [.github/workflows/continuous-catalog.yml](../.github/workflows/continuous-catalog.yml) · [tools/verify_host_qualification.py](../tools/verify_host_qualification.py) · [tools/audit_qualification_delivery.py](../tools/audit_qualification_delivery.py) · [tools/audit_source_preview_changes.py](../tools/audit_source_preview_changes.py) · [tools/verify_source_preview_receipt.py](../tools/verify_source_preview_receipt.py)
 
 ## THT-R12 — Production assurance
 
@@ -170,7 +170,7 @@ Canonical additive specification for TryHardToxin. This records the full connect
 
 **Current planning status:** partial.
 
-**Traceability:** [Source Integrity Hardening](SOURCE-INTEGRITY-HARDENING.md) · [Qualification Evidence Retention Review](QUALIFICATION-EVIDENCE-RETENTION.md) · [Android Device Admin Declaration Review](ANDROID-ADMIN-DECLARATION-REVIEW.md) · [Android Manifest Contract Review](ANDROID-MANIFEST-CONTRACT.md) · [Android Build Contract Review](ANDROID-BUILD-CONTRACT.md) · [docs/CI-MAINTENANCE.md](../docs/CI-MAINTENANCE.md) · [tools/ci_avd.py](../tools/ci_avd.py) · [tests/test_pipeline.py](../tests/test_pipeline.py) · [.github/workflows/qualification.yml](../.github/workflows/qualification.yml) · [.github/workflows/continuous-catalog.yml](../.github/workflows/continuous-catalog.yml)
+**Traceability:** [Source Integrity Hardening](SOURCE-INTEGRITY-HARDENING.md) · [Qualification Evidence Retention Review](QUALIFICATION-EVIDENCE-RETENTION.md) · [Android Device Admin Declaration Review](ANDROID-ADMIN-DECLARATION-REVIEW.md) · [Android Manifest Contract Review](ANDROID-MANIFEST-CONTRACT.md) · [Android Build Contract Review](ANDROID-BUILD-CONTRACT.md) · [docs/CI-MAINTENANCE.md](../docs/CI-MAINTENANCE.md) · [tools/ci_avd.py](../tools/ci_avd.py) · [tests/test_pipeline.py](../tests/test_pipeline.py) · [.github/workflows/qualification.yml](../.github/workflows/qualification.yml) · [.github/workflows/continuous-catalog.yml](../.github/workflows/continuous-catalog.yml) · [tools/review_android_build_contract.py](../tools/review_android_build_contract.py) · [tools/review_android_manifest_contract.py](../tools/review_android_manifest_contract.py) · [tools/review_android_admin_declarations.py](../tools/review_android_admin_declarations.py) · [tools/review_qualification_retention.py](../tools/review_qualification_retention.py) · [tools/check_requirements_parity.py](../tools/check_requirements_parity.py) · [docs/REQUIREMENTS-DOCUMENTATION-PARITY.md](../docs/REQUIREMENTS-DOCUMENTATION-PARITY.md)
 
 ## Continuity
 
