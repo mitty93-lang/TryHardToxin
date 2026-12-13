@@ -23,3 +23,6 @@ The default companion cycle verifies identity, ownership and reported boot/encry
 
 ## Defensive catalog and persistent drift
 The 0.4.0 catalog maps 24 threat families to observations, partial verified setting readbacks, and defensive responses. Data from intelligence feeds is never executed. Missing evidence is unverified, not a pass; neutralization is never inferred from a setting, inventory, or CVE match. The local observation reference is held on security-sensitive network/access changes, visibility loss, and patch or package regressions. It is not a clean attestation. On already authorized device-owner deployments, the controller additionally restricts new user creation and user credential configuration. This can affect legitimate user-installed certificates and secondary profiles; administrators retain policy control and existing credentials are not removed. Recovery and user app removal are not blocked.
+
+## Recovery and engineering continuity
+The engineering pipeline can continue independent tasks after an incomplete transaction. Physical-device writes remain gated by authorization, identity, integrity, supported update provenance and verified readback. Automated build retries never wrap firmware writes. Recovery preserves stronger protections, journals and existing device data.

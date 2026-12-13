@@ -3,7 +3,7 @@
 import argparse, datetime as dt, hashlib, json, os, re, shutil, subprocess, sys, time, urllib.request, urllib.parse, zipfile, webbrowser
 from pathlib import Path
 from html.parser import HTMLParser
-VERSION='0.5.0'
+VERSION='0.5.1'
 ROOT=Path(__file__).resolve().parent
 SOURCES={
  'aosp':'https://source.android.com/docs/security/bulletin/asb-overview',

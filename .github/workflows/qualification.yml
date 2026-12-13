@@ -5,18 +5,44 @@ permissions:
 jobs:
   host:
     strategy:
+      fail-fast: false
       matrix:
         os: [ubuntu-latest, windows-latest, macos-latest]
     runs-on: ${{ matrix.os }}
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: python -m unittest discover -s tests -v
-      - run: python -m compileall -q tryhardtoxin.py autonomous.py drift.py threat_catalog.py intel_index.py acceptance.py tools tests
-  mobile:
+      - run: python tools/qualification.py --out qualification-results
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: host-evidence-${{ matrix.os }}
+          path: qualification-results/
+  jvm:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - run: |
+          mkdir -p qualification-results /tmp/toxin-java
+          set -o pipefail
+          javac -d /tmp/toxin-java android/app/src/main/java/com/synthicsoft/tryhardtoxin/PolicyEngine.java tests/java/PolicyEngineTest.java 2>&1 | tee qualification-results/javac.log
+          java -cp /tmp/toxin-java com.synthicsoft.tryhardtoxin.PolicyEngineTest | tee qualification-results/jvm.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: jvm-evidence
+          path: qualification-results/
+  mobile_build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-java@v4
@@ -26,46 +52,86 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.11.1'
-      - name: Locate installed Android SDK command-line tools
-        shell: bash
+      - name: Provision SDK with recovery retries
         run: |
-          set -eu
           sdk="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-/usr/local/lib/android/sdk}}"
-          bin="$sdk/cmdline-tools/latest/bin"
-          test -x "$bin/sdkmanager" && test -x "$bin/avdmanager"
-          echo "ANDROID_HOME=$sdk" >> "$GITHUB_ENV"
-          echo "$bin" >> "$GITHUB_PATH"
-          echo "$sdk/platform-tools" >> "$GITHUB_PATH"
-      - run: sdkmanager 'platforms;android-35' 'build-tools;35.0.0' 'platform-tools' 'emulator'
-      - run: |
-          mkdir -p /tmp/toxin-java
-          javac -d /tmp/toxin-java android/app/src/main/java/com/synthicsoft/tryhardtoxin/PolicyEngine.java tests/java/PolicyEngineTest.java
-          java -cp /tmp/toxin-java com.synthicsoft.tryhardtoxin.PolicyEngineTest
-      - run: gradle -p android assembleDebug assembleDebugAndroidTest
-      - uses: actions/upload-artifact@v4
-        with:
-          name: debug-apk-not-production
-          path: android/app/build/outputs/apk/debug/app-debug.apk
-          if-no-files-found: error
-      - name: Install and boot Android 17 QPR2 image
-        run: |
-          sdkmanager 'system-images;android-37.2;google_apis;x86_64'
-          echo no | avdmanager create avd -n toxin-ci -k 'system-images;android-37.2;google_apis;x86_64'
-          "$ANDROID_HOME/emulator/emulator" -avd toxin-ci -port 5580 -no-window -no-audio -no-snapshot -no-boot-anim -gpu swiftshader_indirect -accel off > emulator.log 2>&1 &
-          timeout 1200 bash -c 'until [ "$(adb -s emulator-5580 shell getprop sys.boot_completed 2>/dev/null | tr -d "\r")" = 1 ]; do sleep 10; done'
-      - run: |
-          adb -s emulator-5580 install android/app/build/outputs/apk/debug/app-debug.apk
-          adb -s emulator-5580 install android/app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk
-          set -o pipefail
-          adb -s emulator-5580 shell am instrument -w com.synthicsoft.tryhardtoxin.test/androidx.test.runner.AndroidJUnitRunner | tee instrumentation.log
-          grep -E 'OK \(2 tests\)' instrumentation.log
-          python tryhardtoxin.py audit --emulator-audit --serial emulator-5580 --offline --out avd-results
+          python tools/retry.py -- "$sdk/cmdline-tools/latest/bin/sdkmanager" 'platforms;android-35' 'build-tools;35.0.0' 'platform-tools'
+      - name: Compile APK and instrumentation APK
+        run: python tools/retry.py --attempts 2 -- gradle -p android assembleDebug assembleDebugAndroidTest
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: android-qualification-evidence
+          name: debug-apk-not-production
+          path: android/app/build/outputs/apk/debug/app-debug.apk
+      - uses: actions/upload-artifact@v4
+        with:
+          name: emulator-apks
           path: |
-            android/app/build/outputs/apk/
-            emulator.log
-            instrumentation.log
-            avd-results/
+            android/app/build/outputs/apk/debug/app-debug.apk
+            android/app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: android-build-evidence
+          path: android/app/build/reports/
+  emulator:
+    needs: mobile_build
+    strategy:
+      fail-fast: false
+      matrix:
+        api: ['35', '36', '37.2']
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: emulator-apks
+          path: build-apks
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Provision emulator tools
+        run: |
+          sdk="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-/usr/local/lib/android/sdk}}"
+          python tools/retry.py -- "$sdk/cmdline-tools/latest/bin/sdkmanager" 'platform-tools' 'emulator'
+      - name: Enable hardware acceleration when available
+        run: |
+          if [ -e /dev/kvm ]; then sudo chmod g+rw /dev/kvm; sudo chgrp "$(id -gn)" /dev/kvm; fi
+      - name: Run exact-API disposable emulator
+        env:
+          TARGET_API: ${{ matrix.api }}
+        run: |
+          sdk="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-/usr/local/lib/android/sdk}}"
+          python -m tools.ci_avd --api "$TARGET_API" --sdk "$sdk" --apk build-apks/debug/app-debug.apk --test-apk build-apks/androidTest/debug/app-debug-androidTest.apk --out avd-results
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: emulator-evidence-${{ matrix.api }}
+          path: avd-results/
+  aggregate:
+    if: always()
+    needs: [host, jvm, mobile_build, emulator]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Record independent track outcomes
+        env:
+          HOST_RESULT: ${{ needs.host.result }}
+          JVM_RESULT: ${{ needs.jvm.result }}
+          BUILD_RESULT: ${{ needs.mobile_build.result }}
+          EMULATOR_RESULT: ${{ needs.emulator.result }}
+        run: |
+          mkdir -p qualification-summary
+          python - <<'PY'
+          import json, os, pathlib
+          results={k:os.environ[k+'_RESULT'] for k in ('HOST','JVM','BUILD','EMULATOR')}
+          report={'tracks':results,'engineering_checks_passed':all(v=='success' for v in results.values()),'production_qualified':False,'next':'review incomplete tracks; retain completed evidence'}
+          pathlib.Path('qualification-summary/tracks.json').write_text(json.dumps(report,indent=2)+'\n')
+          print(json.dumps(report,indent=2))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: qualification-summary
+          path: qualification-summary/

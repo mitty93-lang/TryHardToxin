@@ -22,3 +22,8 @@
 - Published 0.4.0 CI (49071590294) passed the three host operating systems; SDK provisioning succeeded. Mobile compilation failed specifically at the legacy android.test instrumentation API. This revision uses AndroidX test dependencies and a two-case instrumented smoke suite.
 - The catalog acceptance ledger describes 24 defensive outcomes. None are certified neutralized by the ledger or by synthetic checks. No actual Android emulator or OEM hardware qualification has completed locally.
 - The workflow stages a debug APK artifact separately before emulator boot. Debug artifacts are not production releases.
+
+## v0.5.1 continuity revision
+Previous CI run 49071892230: Windows, Linux and macOS host jobs passed; Android debug and instrumentation APKs compiled and were archived. The requested API 37.2 image package was not available under the specified SDK package ID. The new workflow discovers official same-API image variants and runs API 35, 36 and 37.2 independently; the JVM and APK tracks are separate. Local results are recorded in the v0.5.1 logs.
+
+- Local regression result: 90 Python tests and 13 JVM simulations. Independent stage continuation, timeout/missing-command isolation, retry limits, exact emulator-image discovery, and manifest mismatch checks were exercised.

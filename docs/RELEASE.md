@@ -7,3 +7,5 @@
 5. Repeat qualification for each release. Reject a release where a required test fails or has not been run. No production-readiness claim until actual device and release-signing gates pass.
 
 Canonical destination: https://github.com/mitty93-lang/TryHardToxin
+
+Engineering continuity: follow [the continuous engineering protocol](ENGINEERING.md). An incomplete release criterion creates a tracked engineering requirement; it does not cancel independent tests, source-preview publication, or evidence collection. Only repeatable build infrastructure is automatically retried. Production signing and release approval remain separate from debug build availability.

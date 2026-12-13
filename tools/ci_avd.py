@@ -1,0 +1,111 @@
+#!/usr/bin/env python3
+"""Disposable CI emulator qualification; exact API scope, no physical-device writes."""
+import argparse
+import hashlib
+import json
+import os
+from pathlib import Path
+import re
+import subprocess as sp
+import sys
+import time
+from tools.retry import retry
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+def images(listing, api):
+    # Discover package IDs from official SDK inventory, never interpolate arbitrary commands.
+    if not re.fullmatch(r'\d+(?:\.\d+)?', api): raise ValueError('invalid API')
+    candidates = set(re.findall(r'(?m)^\s*(system-images;android-[^;\s|]+;[^;\s|]+;x86_64)\s*\|', listing))
+    return [x for tag in ('google_apis', 'google_apis_playstore', 'default')
+            for x in [f'system-images;android-{api};{tag};x86_64'] if x in candidates]
+
+
+def run(api, sdk, apk, test_apk, out):
+    out.mkdir(parents=True, exist_ok=False)
+    serial = 'emulator-5580'
+    name = 'toxin_ci_' + api.replace('.', '_')
+    sdk = sdk.resolve()
+    manager = sdk/'cmdline-tools/latest/bin/sdkmanager'
+    avdm = manager.with_name('avdmanager')
+    adb = sdk/'platform-tools/adb'
+    emulator = sdk/'emulator/emulator'
+    evidence = {'requested_api': api, 'result': 'incomplete', 'image': None, 'checks': {},
+                'apk_sha256': None, 'test_apk_sha256': None}
+    proc = None
+    created = False
+    def call(argv, timeout=90, check=True, **kw):
+        return sp.run([str(x) for x in argv], text=True, capture_output=True, timeout=timeout, check=check, **kw)
+    try:
+        evidence['apk_sha256'] = hashlib.sha256(apk.read_bytes()).hexdigest()
+        evidence['test_apk_sha256'] = hashlib.sha256(test_apk.read_bytes()).hexdigest()
+        listing = call([manager, '--list'], timeout=180).stdout
+        (out/'sdk-inventory.log').write_text(listing, encoding='utf-8')
+        for image in images(listing, api):
+            if retry([str(manager), image], attempts=2, timeout=900) == 0:
+                evidence['image'] = image; break
+        if not evidence['image']: raise RuntimeError('Exact API image not available in SDK inventory')
+        if any(line.split()[:1] == [serial] for line in call([adb, 'devices']).stdout.splitlines()):
+            raise RuntimeError('Requested emulator serial already occupied')
+        call([avdm, 'create', 'avd', '-n', name, '-k', evidence['image']], input='no\n')
+        created = True
+        with (out/'emulator.log').open('wb') as log:
+            proc = sp.Popen([str(emulator), '-avd', name, '-port', '5580', '-no-window', '-no-audio',
+                             '-no-snapshot', '-no-boot-anim', '-memory', '4096', '-gpu', 'swiftshader_indirect',
+                             '-accel', 'on' if os.access('/dev/kvm', os.R_OK | os.W_OK) else 'off'], stdout=log, stderr=sp.STDOUT)
+            deadline = time.monotonic() + 900
+            while time.monotonic() < deadline:
+                if proc.poll() is not None: raise RuntimeError('AVD process exited')
+                try:
+                    if call([adb, '-s', serial, 'shell', 'getprop', 'sys.boot_completed'], timeout=15, check=False).stdout.strip() == '1': break
+                except sp.TimeoutExpired: pass
+                time.sleep(5)
+            else: raise RuntimeError('AVD boot did not complete')
+            evidence['build_fingerprint'] = call([adb, '-s', serial, 'shell', 'getprop', 'ro.build.fingerprint']).stdout.strip()
+            evidence['reported_sdk'] = call([adb, '-s', serial, 'shell', 'getprop', 'ro.build.version.sdk']).stdout.strip()
+            evidence['reported_minor_sdk'] = call([adb, '-s', serial, 'shell', 'getprop', 'ro.build.version.sdk_minor']).stdout.strip()
+            if evidence['reported_sdk'] != api.split('.')[0]:
+                raise RuntimeError('Reported SDK differs from requested API family')
+            if '.' in api and evidence['reported_minor_sdk'] != api.split('.')[1]:
+                raise RuntimeError('Reported minor SDK differs from requested API scope')
+            evidence['checks']['boot'] = 'pass'
+            for artifact in (apk, test_apk):
+                r = call([adb, '-s', serial, 'install', artifact.resolve()], timeout=120)
+                if 'Success' not in r.stdout: raise RuntimeError('APK install not verified')
+            evidence['checks']['install'] = 'pass'
+            try:
+                r = call([adb, '-s', serial, 'shell', 'am', 'instrument', '-w', 'com.synthicsoft.tryhardtoxin.test/androidx.test.runner.AndroidJUnitRunner'], timeout=180, check=False)
+                (out/'instrumentation.log').write_text(r.stdout+'\n'+r.stderr, encoding='utf-8')
+                evidence['checks']['instrumentation'] = 'pass' if r.returncode == 0 and re.search(r'OK \(2 tests\)', r.stdout) and 'FAILURES!!!' not in r.stdout else 'needs_rework'
+            except (OSError, sp.SubprocessError) as exc:
+                (out/'instrumentation.log').write_text(type(exc).__name__, encoding='utf-8')
+                evidence['checks']['instrumentation'] = 'incomplete'
+            # Independent audit still runs if the instrumentation assertions did not pass.
+            r = call([sys.executable, ROOT/'tryhardtoxin.py', 'audit', '--emulator-audit', '--serial', serial, '--adb', adb, '--offline', '--out', out/'audit'], timeout=600, check=False)
+            (out/'audit.log').write_text(r.stdout+'\n'+r.stderr, encoding='utf-8')
+            evidence['checks']['audit'] = 'pass' if r.returncode == 0 else 'needs_rework'
+            evidence['result'] = 'pass' if all(x == 'pass' for x in evidence['checks'].values()) else 'needs_rework'
+    except (RuntimeError, OSError, sp.SubprocessError) as exc:
+        evidence['reason'] = str(exc)[:1000]
+    finally:
+        if proc is not None and proc.poll() is None:
+            try: call([adb, '-s', serial, 'emu', 'kill'], timeout=15, check=False)
+            except (OSError, sp.SubprocessError): pass
+            try: proc.wait(timeout=15)
+            except sp.TimeoutExpired:
+                proc.kill(); proc.wait(timeout=15)
+        if created:
+            try: call([avdm, 'delete', 'avd', '-n', name], check=False)
+            except (OSError, sp.SubprocessError): pass
+        (out/'result.json').write_text(json.dumps(evidence, indent=2)+'\n', encoding='utf-8')
+    print(json.dumps(evidence, indent=2))
+    return 0 if evidence['result'] == 'pass' else 2
+
+
+if __name__ == '__main__':
+    p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument('--api', required=True); p.add_argument('--sdk', type=Path, required=True)
+    p.add_argument('--apk', type=Path, required=True); p.add_argument('--test-apk', type=Path, required=True)
+    p.add_argument('--out', type=Path, required=True); a=p.parse_args()
+    raise SystemExit(run(a.api, a.sdk, a.apk, a.test_apk, a.out.resolve()))

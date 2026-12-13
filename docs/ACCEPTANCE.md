@@ -9,3 +9,5 @@ For each supported build, device/SKU/carrier and OS scope, obtain the catalog sp
 5. Run the ledger checker. Missing, conflicting, invalid, or wrong-build records block case completeness. Independently review evidence, residual risks, regression results and signed release provenance before production approval.
 
 Public threat metadata and Naive Bayes suggestions may prioritize additional cases. The classifier cannot create executable actions, predict all attacks, prove applicability or mark mitigation complete. Catalog coverage is not an attacker-success probability. Undisclosed vulnerabilities cannot be exhaustively enumerated.
+
+Independent case and environment work continues when other cases need rework. Retain the original evidence and rerun the affected scope after the corrective change. Never substitute a passing synthetic or different Android API result for a required emulator or hardware result. See [engineering continuity](ENGINEERING.md).

@@ -4,7 +4,7 @@
   <p><strong>Update. Harden. Verify.</strong></p>
   <p>Open-source Android security maintenance by Synthicsoft Labs LLC.</p>
   <p><a href="#quick-start">Get started</a> · <a href="#android-app">Android app</a> · <a href="docs/SECURITY.md">Security model</a> · <a href="docs/QUALIFICATION.md">Test evidence</a> · <a href="site/index.html">Project presentation</a></p>
-  <p><img alt="License MIT" src="https://img.shields.io/badge/license-MIT-006c65"> <img alt="Version 0.5.0" src="https://img.shields.io/badge/version-0.5.0-172b32"> <img alt="Source preview" src="https://img.shields.io/badge/qualification-source%20preview-e6a23c"></p>
+  <p><img alt="License MIT" src="https://img.shields.io/badge/license-MIT-006c65"> <img alt="Version 0.5.1" src="https://img.shields.io/badge/version-0.5.1-172b32"> <img alt="Source preview" src="https://img.shields.io/badge/qualification-source%20preview-e6a23c"></p>
 </div>
 
 ## Your phone. Your security.
@@ -83,6 +83,10 @@ The 24-family defensive catalog links boot, kernel, vendor firmware, application
 
 MIT licensed · Synthicsoft Labs LLC · [Official repository](https://github.com/mitty93-lang/TryHardToxin) · [Synthicsoft Labs](https://synthicsoftlabs.com/)
 
-## Catalog-driven acceptance (0.5.0)
+## Catalog-driven acceptance (0.5.1)
 
 `python acceptance.py` produces the 24-family defensive acceptance specification. `python acceptance.py --triage "public advisory title"` provides an inert Naive Bayes triage suggestion; it is a tiny unvalidated model, not an exploit generator or CVE applicability decision. `python acceptance.py --ledger evidence.json --build SHA256` checks that every case has an unambiguous evidence record for the same build and each required environment. A complete ledger is not release approval: artifacts must be independently checked, and applicable OEM/hardware tests, signed release and independent security review remain required. No claim of universal threat neutralization. See [acceptance protocol](docs/ACCEPTANCE.md).
+
+## Continuous qualification
+
+The [engineering protocol](docs/ENGINEERING.md) defines independent qualification tracks, repeatable infrastructure recovery, retained evidence, and catalog-driven iteration. Run `python tools/qualification.py` to execute all independent host checks. CI builds a test APK separately from emulator qualification and runs exact Android API 35, 36 and 37.2 tracks without canceling sibling jobs. The qualification summary records each track independently.

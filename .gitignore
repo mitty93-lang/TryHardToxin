@@ -8,3 +8,6 @@ platform-tools/
 local.properties
 *.jks
 *.keystore
+qualification-results/
+build-apks/
+qualification-summary/
