@@ -94,3 +94,7 @@ Verified retention metadata for all ten original expected artifact records from 
 ## Source Integrity Hardening v0.1.0 — source preview
 
 The existing host source-integrity stage now validates a bounded, unambiguous manifest and checks portable regular source files for exact SHA-256. Local canonical and clean ZIP replays matched. See [the replay scope](../source-previews/source-integrity-hardening/v0.1.0/EVIDENCE.md).
+
+## Android Audit Findings Replay v0.1.0 — source preview
+
+Verified the original archives from canonical run 49165007318 and reproduced all 96 recorded audit-only findings across the three exact emulator scopes. Each snapshot pair was byte-identical. See [the replay scope](../source-previews/android-audit-findings-replay/v0.1.0/EVIDENCE.md).
