@@ -16,7 +16,7 @@
 
 ## Start here
 
-**Latest source preview:** [Android WebView Provider Review v0.1.0](source-previews/android-webview-review/v0.1.0/README.md) compares recorded WebView provider and version evidence with your own update policy. **No production APK is published.**
+**Latest source preview:** [Android Partition Patch Policy Review v0.1.0](source-previews/android-patch-layer-review/v0.1.0/README.md) compares reported system, vendor, and boot patch dates with separate minimums. **No production APK is published.**
 
 - [Download verified source previews](#published-source-previews) or follow the [quick start](#quick-start).
 - [Requirements and roadmap](docs/REQUIREMENTS.md) and [release and qualification status](#release-status).
@@ -218,6 +218,7 @@ These verified source ZIPs contain no APK or signing material. They do not chang
 
 | Cycle deliverable | What you can use | Download |
 | --- | --- | --- |
+| [Android Partition Patch Policy Review v0.1.0](https://github.com/mitty93-lang/TryHardToxin/blob/066c923710091a9acb6ad0a2402ba82d57bea261/source-previews/android-patch-layer-review/v0.1.0/README.md) | Check reported Android patch dates against independent system, vendor, and boot policy floors. | [Source ZIP](https://raw.githubusercontent.com/mitty93-lang/TryHardToxin/066c923710091a9acb6ad0a2402ba82d57bea261/source-previews/android-patch-layer-review/TryHardToxin-patch-layer-review-v0.1.0-source-preview.zip) |
 | [Android WebView Provider Review v0.1.0](https://github.com/mitty93-lang/TryHardToxin/blob/dcb2e27451497b6243d77af7a3cbe1c68eecefb0/source-previews/android-webview-review/v0.1.0/README.md) | Verify reported active WebView provider, integer version floor, and preparation state from an authorized Android audit. | [Source ZIP](https://raw.githubusercontent.com/mitty93-lang/TryHardToxin/dcb2e27451497b6243d77af7a3cbe1c68eecefb0/source-previews/android-webview-review/TryHardToxin-webview-provider-review-v0.1.0-source-preview.zip) |
 | [Android Network Policy Review v0.1.0](https://github.com/mitty93-lang/TryHardToxin/blob/ae548628364d2f8dbdde1f3af5db55f1a7e926ca/source-previews/android-network-policy/v0.1.0/README.md) | Compare authorized Android audit exports with explicit global proxy and Private DNS expectations. | [Source ZIP](https://raw.githubusercontent.com/mitty93-lang/TryHardToxin/ae548628364d2f8dbdde1f3af5db55f1a7e926ca/source-previews/android-network-policy/TryHardToxin-network-policy-review-v0.1.0-source-preview.zip) |
 | [Android installer review v0.1.0](https://github.com/mitty93-lang/TryHardToxin/blob/02b2ab31babd4a25e913a7c1358c1264037e166c/source-previews/android-installer-review/v0.1.0/README.md) | Review the installer of record for third-party apps in authorized Android audits, with private aggregate counts by default. | [Source ZIP](https://raw.githubusercontent.com/mitty93-lang/TryHardToxin/02b2ab31babd4a25e913a7c1358c1264037e166c/source-previews/android-installer-review/TryHardToxin-installer-review-v0.1.0-source-preview.zip) |

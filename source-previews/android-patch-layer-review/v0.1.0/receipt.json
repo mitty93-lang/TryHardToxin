@@ -1,0 +1,14 @@
+{
+  "actual_android_export_replays": [
+    "35",
+    "36",
+    "37.2"
+  ],
+  "artifact_commit": "066c923710091a9acb6ad0a2402ba82d57bea261",
+  "production_apk": false,
+  "python_tests": 136,
+  "sha256": "66447a864a5e4dc677fa0dd4886513537452da1d4f2e9985e4d61e54f82118df",
+  "source_files": 93,
+  "source_zip": "source-previews/android-patch-layer-review/TryHardToxin-patch-layer-review-v0.1.0-source-preview.zip",
+  "verified_baseline_ci": 49102638255
+}
