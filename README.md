@@ -236,6 +236,10 @@ Run the local qualification suite before submitting changes:
 python tools/qualification.py
 ```
 
+## Cumulative project roadmap
+
+The [complete requirements ledger](docs/REQUIREMENTS.md) preserves all connected development tracks: both application editions, compatible updates across every software layer, advanced defensive mitigation and remediation, an expanding threat catalog, real Android and OEM qualification, continuous R&D, signed installable releases, distributed public availability, and professional public documentation. These are development objectives with separately recorded evidence, not a declaration that every feature is complete. New work adds to the existing roadmap.
+
 ## Project resources
 
 | Resource | Purpose |

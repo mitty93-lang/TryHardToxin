@@ -1,1 +1,21 @@
-{"schema":1,"canonical":"https://github.com/mitty93-lang/TryHardToxin","release_channel":"source-preview","verified_mirrors":[],"production_apk":null,"requirements":["publisher authorized upload","public anonymous download","stable URL","independent SHA-256 verification","APK publisher certificate verification"]}
+{
+  "schema": 1,
+  "canonical": "https://github.com/mitty93-lang/TryHardToxin",
+  "release_channel": "source-preview",
+  "verified_mirrors": [],
+  "production_apk": null,
+  "requirements": [
+    "publisher authorized upload",
+    "public anonymous download",
+    "stable URL",
+    "independent SHA-256 verification",
+    "APK publisher certificate verification"
+  ],
+  "distribution_objective": {
+    "target_verified_hosts": 150,
+    "public_access": "Free anonymous download without application account, setup or API key; prefer no publisher signup where supported.",
+    "linkage": "Canonical project, verified mirrors, reciprocal links where permitted.",
+    "durability": "Periodic verification; no unsubstantiated permanence claims.",
+    "requirement": "THT-R14"
+  }
+}

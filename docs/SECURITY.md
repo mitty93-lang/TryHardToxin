@@ -26,3 +26,5 @@ The 0.4.0 catalog maps 24 threat families to observations, partial verified sett
 
 ## Recovery and engineering continuity
 The engineering pipeline can continue independent tasks after an incomplete transaction. Physical-device writes remain gated by authorization, identity, integrity, supported update provenance and verified readback. Automated build retries never wrap firmware writes. Recovery preserves stronger protections, journals and existing device data.
+
+Advanced defense, patching, mitigation and remediation are retained as separate engineering objectives in the [cumulative ledger](REQUIREMENTS.md). Automatic maintenance must not confuse the scope of a verified control with the whole threat family, or weaken the existing authorization and integrity model in pursuit of more coverage.

@@ -27,3 +27,7 @@
 Previous CI run 49071892230: Windows, Linux and macOS host jobs passed; Android debug and instrumentation APKs compiled and were archived. The requested API 37.2 image package was not available under the specified SDK package ID. The new workflow discovers official same-API image variants and runs API 35, 36 and 37.2 independently; the JVM and APK tracks are separate. Local results are recorded in the v0.5.1 logs.
 
 - Local regression result: 90 Python tests and 13 JVM simulations. Independent stage continuation, timeout/missing-command isolation, retry limits, exact emulator-image discovery, and manifest mismatch checks were exercised.
+
+## Cumulative product qualification
+
+The [requirements ledger](REQUIREMENTS.md) adds independently tracked acceptance criteria for each original and subsequent project objective. The traceability check validates scope and referenced files; it does not prove implementation, hardware qualification or production readiness. Preserve all earlier results and link future build-specific evidence to affected requirement IDs.

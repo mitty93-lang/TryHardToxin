@@ -1,0 +1,207 @@
+{
+  "schema": 1,
+  "revision": "2026-12-13-cumulative-1",
+  "policy": "Append new requirements with stable IDs. Do not drop earlier requirements, open gaps or evidence. Explicit owner-approved supersession must retain original ID, history and rationale. Status is a planning observation, not release certification.",
+  "status_definitions": {
+    "partial": "Some corresponding source or infrastructure exists; full acceptance not established.",
+    "open": "Required outcome remains unqualified.",
+    "qualified": "Only after build-specific independently verified acceptance evidence."
+  },
+  "tracks": [
+    {
+      "id": "THT-R01",
+      "title": "Mission and accessibility",
+      "requirement": "Free, open-source, professionally engineered Android defense. No application subscription, account, API key, hidden telemetry or paid protection tier. Preserve the TryHardToxin name and Synthicsoft Labs attribution.",
+      "acceptance": "Verify license, dependencies, installation and accessible local-first use.",
+      "status": "partial",
+      "paths": [
+        "README.md",
+        "LICENSE",
+        "docs/SECURITY.md"
+      ]
+    },
+    {
+      "id": "THT-R02",
+      "title": "USB companion",
+      "requirement": "Install, connect an authorized Android device and launch on Windows and Python-capable Linux/macOS hosts; support PowerShell or Python entry points. Automate supported maintenance end to end.",
+      "acceptance": "Real USB tests on each claimed host; identity, authorization, supported updates, recovery and verification.",
+      "status": "partial",
+      "paths": [
+        "tryhardtoxin.py",
+        "autonomous.py",
+        "Run-TryHardToxin.ps1"
+      ]
+    },
+    {
+      "id": "THT-R03",
+      "title": "Standalone Android",
+      "requirement": "Native installable app without a PC during normal operation. Target an install-and-launch user experience, including periodic authorized maintenance; honor platform permissions and management authority.",
+      "acceptance": "Build, sign, install, launch and verify supported controls in personal and managed modes.",
+      "status": "partial",
+      "paths": [
+        "android/app/build.gradle",
+        "android/app/src/main/java/com/synthicsoft/tryhardtoxin/MainActivity.java",
+        "android/app/src/main/java/com/synthicsoft/tryhardtoxin/Guardian.java"
+      ]
+    },
+    {
+      "id": "THT-R04",
+      "title": "Full update lifecycle",
+      "requirement": "Pursue newest compatible authentic OS, OEM firmware, bootloader, modem, vendor/chipset, Mainline, WebView, system and user app updates. Automate supported OEM/installer pathways; verify signatures, exact compatibility and installed state.",
+      "acceptance": "Demonstrate eligible updates, mismatch rejection, data preservation, interruption recovery, post-update verification and legitimate functionality.",
+      "status": "partial",
+      "paths": [
+        "tryhardtoxin.py",
+        "autonomous.py",
+        "docs/SECURITY.md"
+      ]
+    },
+    {
+      "id": "THT-R05",
+      "title": "Advanced threat defense",
+      "requirement": "Address sophisticated persistent threats, APT and state-sponsored threat families, surveillance and spyware, malware, rootkits, bootkits, privileged abuse, network interception and known exploited vulnerabilities through prevention, patching, detection, hardening, mitigation, remediation and recovery.",
+      "acceptance": "Demonstrate effective controls and legitimate functionality for each applicable case, including independent hardware/OEM evidence where necessary.",
+      "status": "partial",
+      "paths": [
+        "threat_catalog.py",
+        "acceptance.py",
+        "autonomous.py",
+        "android/app/src/main/java/com/synthicsoft/tryhardtoxin/PolicyEngine.java"
+      ]
+    },
+    {
+      "id": "THT-R06",
+      "title": "Prior reported TTPs",
+      "requirement": "Preserve prior reported defensive concerns about persistent components, update interference, overlays, privileged access, proxy/DNS manipulation and remote access. Treat them as hypotheses and preserve source provenance.",
+      "acceptance": "Trace each reported concern to relevant catalog cases and qualified defensive outcomes; do not infer attribution or compromise from an indicator alone.",
+      "status": "partial",
+      "paths": [
+        "threat_catalog.py",
+        "drift.py",
+        "docs/SECURITY.md"
+      ]
+    },
+    {
+      "id": "THT-R07",
+      "title": "Expanding threat catalog",
+      "requirement": "Ingest and normalize public Android/OEM/chipset advisories, CISA KEV, CVEs, MITRE Mobile ATT&CK, public malware/tool metadata and defensive research, including variants and emerging threats. Expand coverage across the Android attack surface using defensive categories, deduplication and applicability evidence.",
+      "acceptance": "Maintain stable family IDs, traceable source records, exact affected scopes, mitigation requirements and coverage-gap history. Keep metadata inert; no exploit generation or payload execution.",
+      "status": "partial",
+      "paths": [
+        "threat_catalog.py",
+        "intel_index.py",
+        ".github/workflows/continuous-catalog.yml"
+      ]
+    },
+    {
+      "id": "THT-R08",
+      "title": "Statistical expansion",
+      "requirement": "Use Naive Bayes and related methods for defensive triage, grouping, gap discovery and prioritization; classification never authorizes an action or constitutes a verified fix.",
+      "acceptance": "Evaluate classification quality on labeled public metadata and track unknown/ambiguous cases; verify real controls independently.",
+      "status": "partial",
+      "paths": [
+        "acceptance.py",
+        "tests/test_acceptance.py"
+      ]
+    },
+    {
+      "id": "THT-R09",
+      "title": "Catalog-driven acceptance",
+      "requirement": "Use every applicable catalog case to guide implementation, benign representative defensive tests, mitigation verification and rework. Aim for very broad coverage, including the stated 95–99% ambition; do not convert catalog completion into a probability of attacker failure or guarantee.",
+      "acceptance": "For each case, exact build and target scope, demonstrate observable defensive outcomes, authentic evidence, compatibility and recovery. Track missing and conflicting evidence without awarding credit.",
+      "status": "partial",
+      "paths": [
+        "acceptance.py",
+        "docs/ACCEPTANCE.md",
+        "docs/QUALIFICATION.md"
+      ]
+    },
+    {
+      "id": "THT-R10",
+      "title": "Real virtual qualification",
+      "requirement": "Acquire official Android emulator images and test actual framework behavior, with Android 17 / One UI 9 and Galaxy A-series as priority targets where available. Keep AOSP/Google emulator results distinct from Samsung hardware/One UI. Exercise real install, launch, policy behavior and maintenance in disposable authorized environments.",
+      "acceptance": "Retain actual logs, image/API identifiers, artifact hashes, observed outcomes and regression results; qualify applicable Samsung devices separately.",
+      "status": "open",
+      "paths": [
+        "tools/avd.py",
+        "tools/ci_avd.py",
+        ".github/workflows/qualification.yml"
+      ]
+    },
+    {
+      "id": "THT-R11",
+      "title": "Continuous R&D and recovery",
+      "requirement": "Research, develop, test, analyze, optimize, retest, validate, publish and repeat. Continue independent tracks after failures; use bounded infrastructure retries and alternative supported pathways; retain evidence and turn deficiencies into corrective work. Preserve device-write safety and release gates.",
+      "acceptance": "CI runs independently; demonstrate retained outcomes, retries, recovery and non-regression. Recurring R&D must read all cumulative requirements and carry forward every open track.",
+      "status": "partial",
+      "paths": [
+        "docs/ENGINEERING.md",
+        "tools/qualification.py",
+        "tools/retry.py",
+        ".github/workflows/qualification.yml",
+        ".github/workflows/continuous-catalog.yml"
+      ]
+    },
+    {
+      "id": "THT-R12",
+      "title": "Production assurance",
+      "requirement": "Deliver actual working end-to-end software with rigorous security assurance. No placebo, mock enforcement, placeholders, fabricated evidence or demo-only paths as deliverables. Unit fixtures are supplementary only. Replace incomplete functional paths and perform robust polish, performance, usability and compatibility testing.",
+      "acceptance": "Verify exact compiled artifact, actual installation and launch, effective controls, recovery and regression on relevant targets. Independent review and applicable formal certification required before claiming military certification.",
+      "status": "open",
+      "paths": [
+        "docs/ENGINEERING.md",
+        "docs/ACCEPTANCE.md",
+        "docs/RELEASE.md"
+      ]
+    },
+    {
+      "id": "THT-R13",
+      "title": "Compiled releases",
+      "requirement": "Deliver ready-to-install compiled mobile APKs and convenient PC packages, not just source. Maintain production signing identity, versioning, authentic updates, integrity manifests, documented install/upgrade and recovery routes; preserve previous qualified release.",
+      "acceptance": "Build and sign release artifact; verify publisher certificate, SHA-256 and actual installed release on applicable targets; independently retrieve published bytes.",
+      "status": "open",
+      "paths": [
+        "android/app/build.gradle",
+        "tools/verify_release.py",
+        "docs/RELEASE.md"
+      ]
+    },
+    {
+      "id": "THT-R14",
+      "title": "Distributed availability",
+      "requirement": "Aim for approximately 150 distinct free, durable, public download hosts where permitted, prioritizing no user signup, account, setup or API key. Prefer no publisher signup where supported. Build an interconnected, discoverable canonical mirror directory linking back to the original project and verified artifacts. No spam or unapproved uploads; distinguish durable availability goals from proven permanence.",
+      "acceptance": "Verify provider terms, authorized upload, anonymous retrieval, independent artifact hash/signature, stable links and periodic health. Count only verified mirrors and keep links discoverable without misrepresenting hosting.",
+      "status": "open",
+      "paths": [
+        "site/mirrors.json",
+        "site/index.html",
+        "docs/RELEASE.md"
+      ]
+    },
+    {
+      "id": "THT-R15",
+      "title": "Public presentation and support",
+      "requirement": "Maintain polished, professional, informative README and presentation with mission, origin, inspiration, audience, scope, features, architecture, use cases, edition comparisons, prerequisites, installation, status, privacy, FAQ, attribution and contribution paths. Incorporate community feedback and accessibility improvements.",
+      "acceptance": "Verify links, commands and capability statements against source and evidence; inspect presentation and README on supported devices; update public docs with releases without deleting prior requirements.",
+      "status": "partial",
+      "paths": [
+        "README.md",
+        "site/index.html",
+        "site/mark.svg"
+      ]
+    },
+    {
+      "id": "THT-R16",
+      "title": "Additive continuity and scope preservation",
+      "requirement": "Every user instruction is cumulative unless explicitly superseded. New guidance extends a connected work track, not the entire project replacement. Preserve prior implementation, open gaps, requirements, regression tests, evidence, public documentation and distribution plans. Record deliberate changes and reasons; avoid redundant or destructive rewrites.",
+      "acceptance": "Stable requirement IDs and independent status, regression and evidence trails; validate traceability on every qualification run. Review the entire ledger before each R&D iteration.",
+      "status": "partial",
+      "paths": [
+        "docs/ENGINEERING.md",
+        "tools/qualification.py",
+        "docs/REQUIREMENTS.md",
+        "requirements.json"
+      ]
+    }
+  ]
+}

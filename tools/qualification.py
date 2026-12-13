@@ -51,6 +51,7 @@ def main():
               ('compile', [py, '-m', 'compileall', '-q', 'tryhardtoxin.py', 'autonomous.py',
                            'drift.py', 'threat_catalog.py', 'intel_index.py', 'acceptance.py', 'tools', 'tests'], 120),
               ('catalog', [py, 'acceptance.py'], 60),
+              ('requirements-traceability', [py, 'tools/check_requirements.py'], 60),
               ('source-integrity', [py, 'tools/source_integrity.py'], 60)]
     result = execute(stages, a.out)
     for row in result['stages']:
