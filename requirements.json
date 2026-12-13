@@ -127,7 +127,9 @@
         "tools/ci_avd.py",
         ".github/workflows/qualification.yml",
         "tools/review_qualification_run_binding.py",
-        "docs/ANDROID-QUALIFICATION-RUN-BINDING.md"
+        "docs/ANDROID-QUALIFICATION-RUN-BINDING.md",
+        "tools/review_qualification_trend.py",
+        "docs/ANDROID-QUALIFICATION-TREND.md"
       ]
     },
     {
