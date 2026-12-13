@@ -1,0 +1,18 @@
+{
+  "artifact_commit": "26267a4f3a1b8ac8fe67d1d631a82c9135cd55c9",
+  "bytes": 325122,
+  "channel": "source-preview",
+  "compression_runtime": "1.3.2",
+  "expected_parent": "0718d5c9f68cce6894113c640c486edd152b898a",
+  "new_python_tests": 10,
+  "packaged_manifest_sha256": "2016a6de465a790e88c4883f48a92907900b8f2463d4fcaf99c77c3dbac2f0a0",
+  "production_apk": false,
+  "python_tests": 364,
+  "sha256": "aa5a317c52ab2cfdc415f8ceb58bec5a10bf37e9fab08f2523a56cc218b61f51",
+  "source_files": 240,
+  "source_zip": "source-previews/host-checkpoint-evidence-verify/TryHardToxin-host-checkpoint-evidence-verify-v0.1.0-source-preview.zip",
+  "verified_checkpoint_ci": 49177643438,
+  "verified_legacy_ci": 49126533657,
+  "verified_log_hashes": 20,
+  "version": "0.1.0"
+}
