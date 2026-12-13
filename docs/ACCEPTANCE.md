@@ -15,3 +15,5 @@ Independent case and environment work continues when other cases need rework. Re
 Production evidence rule: fixtures and simulated adapters supplement regression testing only. Actual platform execution and applicable physical-device evidence are mandatory for real-world protection claims. Validate the exact shipped artifact, including installation, launch, effective control behavior, recovery, and evidence provenance. Replace placeholder controls rather than treating an example output or synthetic pass as proof. See [binding production engineering standard](ENGINEERING.md#binding-production-engineering-standard).
 
 Track acceptance against both the defensive case catalog and [cumulative product requirements](REQUIREMENTS.md). Every applicable case and every product track retains its own scope, acceptance criteria and unresolved evidence. Catalog and product traceability are complementary, not interchangeable.
+
+Use the [offline hardening review](HARDENING-REVIEW.md) after an authorized audit or maintenance run. An ordinary matching report qualifies only the recorded postconditions, not platform enforcement.

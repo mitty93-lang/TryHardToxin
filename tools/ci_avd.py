@@ -113,6 +113,26 @@ def run(api, sdk, apk, test_apk, out):
             r = call([sys.executable, ROOT/'tryhardtoxin.py', 'audit', '--emulator-audit', '--serial', serial, '--adb', adb, '--offline', '--out', out/'audit'], timeout=600, check=False)
             (out/'audit.log').write_text(r.stdout+'\n'+r.stderr, encoding='utf-8')
             evidence['checks']['audit'] = 'pass' if r.returncode == 0 else 'needs_rework'
+            # Verify the postcondition reporter on genuine, read-only audit output.
+            # Legitimate emulator settings can require review; this job never mutates
+            # them or claims they match a production hardening policy.
+            reports = sorted((out/'audit').glob('*/manifest.sha256.json'))
+            if len(reports) != 1:
+                evidence['checks']['postcondition_report'] = 'incomplete'
+            else:
+                review = call([sys.executable, ROOT/'tools'/'check_hardening.py', reports[0].parent, '--include-trust'],
+                              timeout=60, check=False)
+                (out/'postcondition-review.log').write_text(review.stdout+'\n'+review.stderr, encoding='utf-8')
+                try:
+                    result = json.loads(review.stdout)
+                    checks = result['counts']
+                    if (result['schema'] != 1 or sum(checks.values()) != 10 or review.returncode not in (0, 1)
+                            or result['outcome'] != ('matches' if review.returncode == 0 else 'review')):
+                        raise ValueError('inconsistent review result')
+                    evidence['postcondition_review'] = result
+                    evidence['checks']['postcondition_report'] = 'pass'
+                except (ValueError, TypeError, KeyError, AttributeError):
+                    evidence['checks']['postcondition_report'] = 'needs_rework'
             evidence['result'] = 'pass' if all(x == 'pass' for x in evidence['checks'].values()) else 'needs_rework'
     except (RuntimeError, OSError, sp.SubprocessError) as exc:
         evidence['reason'] = str(exc)[:1000]
