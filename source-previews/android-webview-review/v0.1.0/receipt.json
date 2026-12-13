@@ -1,0 +1,25 @@
+{
+  "id": "THT-WEBVIEW-PROVIDER",
+  "version": "0.1.0",
+  "license": "MIT",
+  "artifact_commit": "dcb2e27451497b6243d77af7a3cbe1c68eecefb0",
+  "source_zip": "https://raw.githubusercontent.com/mitty93-lang/TryHardToxin/dcb2e27451497b6243d77af7a3cbe1c68eecefb0/source-previews/android-webview-review/TryHardToxin-webview-provider-review-v0.1.0-source-preview.zip",
+  "source_sha256": "1c1b52b23c02e5fe7ef7eff05be882ee3582cf91e16cc73921ccff7415f70007",
+  "source_git_blob": "b79ccded9298fed8ab7a3caa1b67e047899043b0",
+  "tests": {
+    "python": 129,
+    "source_files": 87,
+    "requirements": 17,
+    "reproducible_zip": true
+  },
+  "real_android_evidence": {
+    "source_run_id": 49100034116,
+    "api_scopes": [
+      "35",
+      "36",
+      "37.2"
+    ],
+    "result": "With one illustrative operator floor, API 35 returned provider version below floor and APIs 36 and 37.2 matched all three checks."
+  },
+  "scope": "offline comparison of authorized WebView evidence only, no phone writes or production APK"
+}
