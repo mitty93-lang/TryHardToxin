@@ -1,0 +1,5 @@
+# Verification evidence
+
+Independently downloaded the previous [public Android Audit Privacy Digest ZIP](https://raw.githubusercontent.com/mitty93-lang/TryHardToxin/1b9af5f16e4e34b8ac9e1eb2ba9b0e32cd5e2b9a/source-previews/android-audit-privacy-digest/TryHardToxin-audit-privacy-digest-v0.1.0-source-preview.zip) and checked its trusted release digest. After extracting the preview, the new CLI rebuilt the exact 158,184 bytes and passed a full byte comparison. Both copies had SHA-256 `fc97f17312be53d381a535c3fdb93b421d18ff80b8bcdc3a2bc00a2961f30820`. Runtime: zlib 1.3.2. The previous release's [qualification run](https://github.com/mitty93-lang/TryHardToxin/actions/runs/49111222020) passed all nine jobs.
+
+The new source preview was built twice with the same tool and checked for byte identity. Regression tests cover unexpected local files, exact hashes, duplicate keys, cross-platform path ambiguity, symbolic links, missing files and preservation of a preexisting output. This is source packaging verification, not production APK qualification.
