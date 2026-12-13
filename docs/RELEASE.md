@@ -9,3 +9,5 @@
 Canonical destination: https://github.com/mitty93-lang/TryHardToxin
 
 Engineering continuity: follow [the continuous engineering protocol](ENGINEERING.md). An incomplete release criterion creates a tracked engineering requirement; it does not cancel independent tests, source-preview publication, or evidence collection. Only repeatable build infrastructure is automatically retried. Production signing and release approval remain separate from debug build availability.
+
+Binding production standard: publish actual compiled, signed, installable and independently verified software only after end-to-end qualification of the exact distributed artifact. Mock enforcement, placeholder features, cosmetic success indicators and simulated evidence are not production deliverables. Continue R&D until deficiencies are corrected; see [engineering standard](ENGINEERING.md#binding-production-engineering-standard). Scope security assurance claims to demonstrated outcomes.

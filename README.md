@@ -90,3 +90,7 @@ MIT licensed · Synthicsoft Labs LLC · [Official repository](https://github.com
 ## Continuous qualification
 
 The [engineering protocol](docs/ENGINEERING.md) defines independent qualification tracks, repeatable infrastructure recovery, retained evidence, and catalog-driven iteration. Run `python tools/qualification.py` to execute all independent host checks. CI builds a test APK separately from emulator qualification and runs exact Android API 35, 36 and 37.2 tracks without canceling sibling jobs. The qualification summary records each track independently.
+
+## Production engineering commitment
+
+Working end-to-end protection, not placeholder or mock functionality. The [binding engineering standard](docs/ENGINEERING.md#binding-production-engineering-standard) requires real platform qualification, applicable OEM hardware evidence, and verified signed installable releases. Development fixtures provide supplementary regression checks only.

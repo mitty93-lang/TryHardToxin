@@ -28,3 +28,11 @@ The workflow uses a dedicated debug APK artifact for emulation and records Andro
 - Full qualification runs on changes and once daily, independently of the hourly feed refresh. Each run records exact build and platform scope.
 - Recurring R&D reviews the catalog, prioritizes applicability and control gaps, uses statistical classification for defensive triage, implements and tests improvements, and records provenance, verified outcomes and remaining work. Expand from authoritative advisories, published defensive research and benign representative scenarios, not generated exploits.
 - Distribute only qualified signed builds via the existing release process. Development cadence is independent of production release approval. Preserve the latest qualified build until its replacement is verified.
+
+## Binding production engineering standard
+
+Production deliverables must implement genuine end-to-end behavior on the qualified target. Placeholders, mocked enforcement, cosmetic success indicators, demo-only paths, and fabricated evidence are not deliverables. Identify and replace any such paths with real supported functionality. Unit fixtures remain supplementary regression aids only; they cannot satisfy platform, hardware, mitigation, or production-release evidence.
+
+For every claimed capability, record actual execution on the applicable Android framework and, where necessary, authorized OEM hardware, including the exact build, OS/device scope, expected behavior, observed behavior, and evidence hash. Verify install, launch, protection, recovery, compatibility and regression behavior for the exact compiled artifact. Production artifacts must be signed, installable, independently verified, and traceable to the source revision. Preserve the most recent qualified release while the next candidate is improved.
+
+Treat all incomplete evidence and implementation gaps as prioritized corrective engineering work; continue independent tracks and retest. Never label a source preview, debug build, unit test or synthetic simulation as a production release or verified real-world mitigation. Security assurance claims must match demonstrated scope; formal military certification requires applicable independent assessment.
