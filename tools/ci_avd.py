@@ -157,6 +157,28 @@ def run(api, sdk, apk, test_apk, out):
                     evidence['checks']['installer_report'] = 'pass'
                 except (ValueError, TypeError, KeyError, AttributeError):
                     evidence['checks']['installer_report'] = 'needs_rework'
+            # Verify a redacted policy report on the genuine audit. CI's
+            # example expectations do not configure or enforce network policy.
+            if len(reports) != 1:
+                evidence['checks']['network_policy_report'] = 'incomplete'
+            else:
+                net = call([sys.executable, ROOT/'tools'/'review_network_policy.py', reports[0].parent,
+                            '--expect-proxy', 'none', '--expect-private-dns', 'opportunistic'], timeout=60, check=False)
+                (out/'network-policy-review.log').write_text(net.stdout+'\n'+net.stderr, encoding='utf-8')
+                try:
+                    report = json.loads(net.stdout)
+                    counts = report['counts']
+                    shape = (report['schema']==1 and report['scope']=='reported_global_network_settings'
+                             and set(counts)=={'matches','not_matching','unverified','conflicting'}
+                             and all(type(n) is int and n>=0 for n in counts.values())
+                             and sum(counts.values())==2)
+                    expected = 'matches_policy' if counts['matches']==2 else 'review'
+                    if not shape or report['result'] != expected or net.returncode != (1 if expected=='review' else 0):
+                        raise ValueError('inconsistent network policy report')
+                    evidence['network_policy_review'] = report
+                    evidence['checks']['network_policy_report'] = 'pass'
+                except (ValueError, TypeError, KeyError, AttributeError):
+                    evidence['checks']['network_policy_report'] = 'needs_rework'
             evidence['result'] = 'pass' if all(x == 'pass' for x in evidence['checks'].values()) else 'needs_rework'
     except (RuntimeError, OSError, sp.SubprocessError) as exc:
         evidence['reason'] = str(exc)[:1000]

@@ -32,3 +32,7 @@ Advanced defense, patching, mitigation and remediation are retained as separate 
 ### Installer evidence
 
 The [offline installer reviewer](INSTALLER-REVIEW.md) checks the installer of record on an authorized audit against a supplied exact allowlist. It distinguishes unreported installers from known mismatches without disclosing app names by default. It does not establish signing, historical installation origin or compromise.
+
+### Reported network settings
+
+The [offline network policy review](NETWORK-POLICY-REVIEW.md) checks explicitly chosen direct proxy and Private DNS settings against authorized Android audit data. It distinguishes missing and conflicting evidence without connecting to any reported endpoint. Global settings do not establish the actual route or whether interception is occurring.
