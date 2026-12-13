@@ -1,0 +1,14 @@
+{
+  "actual_android_ci_artifact_ids": [
+    16674142931,
+    16674536348,
+    16673773846
+  ],
+  "artifact_commit": "1b9af5f16e4e34b8ac9e1eb2ba9b0e32cd5e2b9a",
+  "production_apk": false,
+  "python_tests": 149,
+  "sha256": "fc97f17312be53d381a535c3fdb93b421d18ff80b8bcdc3a2bc00a2961f30820",
+  "source_files": 105,
+  "source_zip": "source-previews/android-audit-privacy-digest/TryHardToxin-audit-privacy-digest-v0.1.0-source-preview.zip",
+  "verified_baseline_ci": 49109172596
+}
