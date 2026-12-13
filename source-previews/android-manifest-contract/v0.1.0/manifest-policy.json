@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "app": {
+    "allowBackup": "false",
+    "usesCleartextTraffic": "false",
+    "debuggable": null,
+    "permission": null,
+    "networkSecurityConfig": null,
+    "fullBackupContent": null,
+    "dataExtractionRules": null
+  },
+  "permissions": {
+    "uses-permission:android.permission.RECEIVE_BOOT_COMPLETED": {
+      "name": "android.permission.RECEIVE_BOOT_COMPLETED"
+    }
+  },
+  "components": {
+    "activity:.MainActivity": {
+      "attributes": {
+        "exported": "true", "permission": null, "readPermission": null, "writePermission": null,
+        "enabled": null, "grantUriPermissions": null, "authorities": null, "targetActivity": null, "directBootAware": null
+      },
+      "intent-filter": [{"attributes": {}, "action": [{"name": "android.intent.action.MAIN"}],
+        "category": [{"name": "android.intent.category.LAUNCHER"}], "data": []}],
+      "meta-data": [], "grant-uri-permission": [], "path-permission": []
+    },
+    "service:.GuardianJob": {
+      "attributes": {
+        "exported": "true", "permission": "android.permission.BIND_JOB_SERVICE", "readPermission": null, "writePermission": null,
+        "enabled": null, "grantUriPermissions": null, "authorities": null, "targetActivity": null, "directBootAware": null
+      },
+      "intent-filter": [], "meta-data": [], "grant-uri-permission": [], "path-permission": []
+    },
+    "receiver:.Admin": {
+      "attributes": {
+        "exported": "true", "permission": "android.permission.BIND_DEVICE_ADMIN", "readPermission": null, "writePermission": null,
+        "enabled": null, "grantUriPermissions": null, "authorities": null, "targetActivity": null, "directBootAware": null
+      },
+      "intent-filter": [{"attributes": {}, "action": [{"name": "android.app.action.DEVICE_ADMIN_ENABLED"}],
+        "category": [], "data": []}],
+      "meta-data": [{"name": "android.app.device_admin", "resource": "@xml/admin"}],
+      "grant-uri-permission": [], "path-permission": []
+    }
+  }
+}

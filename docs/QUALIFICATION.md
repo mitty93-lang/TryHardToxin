@@ -70,3 +70,7 @@ Verified the receipts, checksum rows, original archive bytes, three inner manife
 ## Android Build Contract Review v0.1.0 — source preview
 
 The offline checker matched canonical root and app declarations for SDK API 35/26/35, Java 17 source and target, AGP 8.9.2 and three directly declared instrumentation pins. It checks declaration drift without changing build files or CI. See [the replay scope](../source-previews/android-build-contract/v0.1.0/EVIDENCE.md).
+
+## Android Manifest Contract Review v0.1.0 — source preview
+
+Verified the checked-in Android XML against the reviewed manifest policy: one requested permission, three components with explicit export declarations, two guarded binding permissions and two intent filters, and literal backup and cleartext settings. The source manifest, build and CI workflow were unchanged. See [the replay scope](../source-previews/android-manifest-contract/v0.1.0/EVIDENCE.md).

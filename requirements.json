@@ -230,7 +230,9 @@
         ".github/workflows/qualification.yml",
         ".github/workflows/continuous-catalog.yml",
         "tools/review_android_build_contract.py",
-        "docs/ANDROID-BUILD-CONTRACT.md"
+        "docs/ANDROID-BUILD-CONTRACT.md",
+        "tools/review_android_manifest_contract.py",
+        "docs/ANDROID-MANIFEST-CONTRACT.md"
       ]
     }
   ]
