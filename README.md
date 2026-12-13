@@ -204,6 +204,15 @@ The [engineering standard](docs/ENGINEERING.md), [acceptance protocol](docs/ACCE
 
 The recorded run is a historical snapshot, not a live guarantee. Consult [GitHub Actions](https://github.com/mitty93-lang/TryHardToxin/actions) and the [qualification ledger](docs/QUALIFICATION.md) for further results.
 
+### Published source previews
+
+These verified source ZIPs contain no APK or signing material. They do not change the production release status above.
+
+| Cycle deliverable | What you can use | Download |
+| --- | --- | --- |
+| [Android hardening review](https://github.com/mitty93-lang/TryHardToxin/blob/4e68b3d7e7480c020781b7aab8298a0c40fe1ada/source-previews/android-hardening-review/README.md) | Check authorized Android audit exports against the four hardening settings and distinguish mismatch from missing evidence. | [Source ZIP](https://raw.githubusercontent.com/mitty93-lang/TryHardToxin/4e68b3d7e7480c020781b7aab8298a0c40fe1ada/source-previews/android-hardening-review/TryHardToxin-hardening-review-source-preview.zip) |
+| [Offline APK provenance](https://github.com/mitty93-lang/TryHardToxin/blob/7ed252911b10c456393379575933611a8b5c10e4/source-previews/apk-provenance/README.md) | Check a local APK against an independently trusted SHA-256 digest and exact signing-certificate set without installing it. | [Source ZIP](https://raw.githubusercontent.com/mitty93-lang/TryHardToxin/7ed252911b10c456393379575933611a8b5c10e4/source-previews/apk-provenance/TryHardToxin-apk-provenance-source-preview.zip) |
+
 ### Production engineering commitment
 
 Deliver genuine, working end-to-end software. Replace incomplete functionality, verify the exact compiled artifact on applicable platforms, preserve evidence and distribute signed installable releases only after qualification. Regression fixtures supplement real-world testing; they do not replace it.
