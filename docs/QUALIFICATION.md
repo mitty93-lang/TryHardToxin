@@ -246,3 +246,7 @@ Export verified modern ZIP checksums for a second offline directory or archive m
 ## Qualification Retry Review v0.1.0
 
 Compare two attempt-specific GitHub job exports for one exact qualification run. See the [command](../source-previews/qualification-retry-review/v0.1.0/README.md).
+
+## Qualification Runner Evidence v0.1.0
+
+Review exact saved CI job metadata without copying logs or guessing why a job was cancelled. See the [command](../source-previews/qualification-runner-evidence/v0.1.0/README.md).
