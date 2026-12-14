@@ -146,3 +146,7 @@ One local reference resolved and one framework reference was reported separately
 ## Workflow Step Parity v0.1.0 — source preview
 
 Two terminal-success canonical qualification runs matched all nine jobs and 82 step records. See [the replay](../source-previews/workflow-step-parity/v0.1.0/EVIDENCE.md).
+
+## Verified Source Unpack v0.1.0 — source preview
+
+The enhanced receipt command unpacked 280 verified files from the preceding public ZIP, then the normal source-integrity tool rechecked every file. See [the replay](../source-previews/verified-source-unpack/v0.1.0/EVIDENCE.md).

@@ -10,7 +10,7 @@ import unittest
 from zipfile import ZipFile
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
-from verify_source_preview_receipt import verify
+from verify_source_preview_receipt import MaterializationError, verify
 
 HEAD = "a"*40
 
@@ -107,3 +107,38 @@ class ReceiptVerifier(unittest.TestCase):
         self.assertEqual(result.returncode, 2)
         self.assertEqual(result.stdout, b"")
         self.assertNotIn(str(self.archive).encode(), result.stderr)
+
+
+class ReceiptMaterialization(unittest.TestCase):
+    setUp = ReceiptVerifier.setUp
+    write_receipt = ReceiptVerifier.write_receipt
+    def test_extract_only_verified_files(self):
+        target=self.archive.parent/'verified'
+        report=verify(self.receipt,self.write_receipt(),HEAD,self.sums,self.archive,extract_to=target)
+        self.assertEqual(report['outcome'],'verified')
+        self.assertEqual({p.name for p in target.iterdir()},{'proof.txt','SOURCE-SHA256.json'})
+        self.assertEqual((target/'proof.txt').read_bytes(),b'example')
+
+    def test_existing_destination_preserved(self):
+        target=self.archive.parent/'occupied'
+        target.mkdir()
+        marker=target/'keep'
+        marker.write_bytes(b'kept')
+        with self.assertRaises(MaterializationError):
+            verify(self.receipt,self.write_receipt(),HEAD,self.sums,self.archive,extract_to=target)
+        self.assertEqual(marker.read_bytes(),b'kept')
+
+    def test_invalid_receipt_never_creates_destination(self):
+        target=self.archive.parent/'not-created'
+        self.write_receipt()
+        with self.assertRaises(ValueError):
+            verify(self.receipt,'0'*64,HEAD,self.sums,self.archive,extract_to=target)
+        self.assertFalse(target.exists())
+
+    def test_namespace_conflict_rejected_before_destination(self):
+        from verify_source_preview_receipt import materialize
+        for names in ({'A/a.txt','a/b.txt'},{'a','a/b.txt'}):
+            target=self.archive.parent/'ambiguous'
+            with self.assertRaises(ValueError):
+                materialize(b'',names,target)
+            self.assertFalse(target.exists())

@@ -18,7 +18,7 @@
 
 **Latest source preview:** [Workflow Step Parity v0.1.0](source-previews/workflow-step-parity/v0.1.0/README.md) compares saved CI job names, numbered steps and their outcomes. **No production APK is published.**
 
-- [Download verified source previews](#published-source-previews) or follow the [quick start](#quick-start).
+- [Download and verify source ZIPs](docs/RELEASE.md#download-and-verify-source), browse [all source previews](#published-source-previews), or follow the [quick start](#quick-start).
 - [Requirements and roadmap](docs/REQUIREMENTS.md) and [release and qualification status](#release-status).
 - [Public failure ledger](FAILURE-LEDGER.md).
 

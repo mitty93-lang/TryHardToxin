@@ -15,3 +15,13 @@ Binding production standard: publish actual compiled, signed, installable and in
 ## Cumulative distribution objective
 
 Maintain both compiled PC and signed native Android delivery tracks. The target is approximately 150 independently verified, permitted public distribution locations, favoring free, durable, anonymous access and no publisher signup where available. Maintain a canonical directory and reciprocal links where hosts permit them. The registry records actual verified artifacts; an empty registry is not a distribution success. Never upload without provider authorization or represent temporary hosting as guaranteed permanence. See [requirements THT-R13 and THT-R14](REQUIREMENTS.md).
+
+## Download and verify source
+
+From [Published source previews](../README.md#published-source-previews), download the ZIP and receipt for the same entry. Do not rename the ZIP. Download its `SHA256SUMS` file from the corresponding preview folder. The commit identifier is in the ZIP link. Obtain the receipt SHA-256 from a separately trusted checkout or independently authenticated record, not from an untrusted mirror. The verifier itself belongs in the trusted checkout.
+
+```text
+python tools/verify_source_preview_receipt.py --receipt receipt.json --receipt-sha256 TRUSTED_RECEIPT_SHA256 --expected-commit PINNED_ARTIFACT_COMMIT --checksums SHA256SUMS --archive ORIGINAL_SOURCE_PREVIEW.zip --extract-to verified-source
+```
+
+On success, the archive lands in the new `verified-source` directory. To check it again after moving or copying files, run `python tools/source_integrity.py` from that directory. Leave out `--extract-to` if you need verification without writing. These source packages do not install Android software and contain no production APK.

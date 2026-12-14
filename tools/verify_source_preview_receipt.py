@@ -9,6 +9,7 @@ import io
 import json
 from pathlib import Path
 import re
+import shutil
 import sys
 import zipfile
 import zlib
@@ -33,7 +34,34 @@ def read_regular(path, cap):
     return raw
 
 
-def verify(receipt_path, receipt_sha, expected_commit, sums_path, zip_path):
+class MaterializationError(ValueError):
+    pass
+
+
+def materialize(archive, declared, destination):
+    """Extract verified bytes into a new directory; never applies stored file modes."""
+    files = {name.casefold() for name in declared}
+    directories = {}
+    for name in declared:
+        for parent in Path(name).parents:
+            if parent == Path("."):
+                continue
+            key = parent.as_posix().casefold()
+            if key in files or key in directories and directories[key] != parent.as_posix():
+                raise ValueError("archive has ambiguous file or directory names")
+            directories[key] = parent.as_posix()
+    if destination.name in ("", ".", "..") or destination.parent.is_symlink():
+        raise ValueError("select a new directory under an ordinary user-controlled parent")
+    destination.mkdir(exist_ok=False)
+    with zipfile.ZipFile(io.BytesIO(archive)) as z:
+        for name in sorted(declared):
+            output = destination / name
+            output.parent.mkdir(parents=True, exist_ok=True)
+            with output.open("xb") as handle, z.open(name) as member:
+                shutil.copyfileobj(member, handle, length=65536)
+
+
+def verify(receipt_path, receipt_sha, expected_commit, sums_path, zip_path, *, extract_to=None):
     if not HEX.fullmatch(receipt_sha) or not HEAD_RE.fullmatch(expected_commit):
         raise ValueError("trusted receipt hash or expected commit invalid")
     raw = read_regular(receipt_path, MAX_RECEIPT)
@@ -67,6 +95,11 @@ def verify(receipt_path, receipt_sha, expected_commit, sums_path, zip_path):
     with zipfile.ZipFile(io.BytesIO(archive)) as z:
         if not hmac.compare_digest(hashlib.sha256(z.read(MANIFEST)).hexdigest(), manifest_sha):
             raise ValueError("packaged manifest digest differs")
+    if extract_to is not None:
+        try:
+            materialize(archive, {*payloads, MANIFEST}, extract_to)
+        except (OSError, ValueError, zipfile.BadZipFile) as exc:
+            raise MaterializationError("Verified ZIP could not be unpacked. Use a new directory you control. An I/O failure can leave partial output.") from exc
     return {"schema": 1, "scope": "distributed_source_preview",
             "outcome": "verified", "artifact_commit": expected_commit, "version": version,
             "source_files_verified": count, "archive_bytes": full_size,
@@ -81,12 +114,16 @@ def main(argv=None):
     p.add_argument("--expected-commit", required=True)
     p.add_argument("--checksums", required=True, type=Path)
     p.add_argument("--archive", required=True, type=Path)
+    p.add_argument("--extract-to", type=Path, help="optional new directory for verified source bytes")
     a = p.parse_args(argv)
     try:
-        report = verify(a.receipt, a.receipt_sha256, a.expected_commit, a.checksums, a.archive)
+        report = verify(a.receipt, a.receipt_sha256, a.expected_commit, a.checksums, a.archive, extract_to=a.extract_to)
+    except MaterializationError as exc:
+        print(str(exc), file=sys.stderr)
+        return 2
     except (OSError, ValueError, KeyError, RuntimeError, EOFError, RecursionError, zipfile.BadZipFile,
             zlib.error, NotImplementedError):
-        print("Source preview receipt could not be verified. Check the trusted receipt, checksum row and original ZIP.", file=sys.stderr)
+        print("Source preview receipt could not be verified. Check the trusted inputs and select a new extraction directory.", file=sys.stderr)
         return 2
     print(json.dumps(report, indent=2))
     return 0
