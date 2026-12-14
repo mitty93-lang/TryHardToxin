@@ -138,3 +138,7 @@ Three saved Ubuntu, Windows and macOS archives from run 49177643438 contained th
 ## Source ZIP Layout v0.1.0 — source preview
 
 Verified both portable packaging modes against pinned real archives. See [the replay](../source-previews/source-zip-layout/v0.1.0/EVIDENCE.md).
+
+## Android Manifest Resource Links v0.1.0 — source preview
+
+One local reference resolved and one framework reference was reported separately from the canonical source. See [the replay](../source-previews/android-manifest-resource-links/v0.1.0/EVIDENCE.md).
