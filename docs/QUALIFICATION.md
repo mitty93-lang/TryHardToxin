@@ -226,3 +226,7 @@ Verified the known source digest across five actual saved host stage logs and re
 ## Host Evidence Packager v0.1.0 — source preview
 
 Repacked and verified five actual anchored logs twice with identical archive bytes. See [evidence](../source-previews/host-evidence-packager/v0.1.0/EVIDENCE.md).
+
+## Host Evidence Comparison v0.1.0
+
+Compare two trusted saved host qualification archives without exposing log text. See the [command](../source-previews/host-evidence-compare/v0.1.0/README.md).
