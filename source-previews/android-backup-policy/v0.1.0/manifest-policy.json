@@ -1,0 +1,101 @@
+{
+  "app": {
+    "allowBackup": "false",
+    "dataExtractionRules": "@xml/backup_rules",
+    "debuggable": null,
+    "fullBackupContent": "@xml/backup_rules_legacy",
+    "networkSecurityConfig": null,
+    "permission": null,
+    "usesCleartextTraffic": "false"
+  },
+  "components": {
+    "activity:.MainActivity": {
+      "attributes": {
+        "authorities": null,
+        "directBootAware": null,
+        "enabled": null,
+        "exported": "true",
+        "grantUriPermissions": null,
+        "permission": null,
+        "readPermission": null,
+        "targetActivity": null,
+        "writePermission": null
+      },
+      "grant-uri-permission": [],
+      "intent-filter": [
+        {
+          "action": [
+            {
+              "name": "android.intent.action.MAIN"
+            }
+          ],
+          "attributes": {},
+          "category": [
+            {
+              "name": "android.intent.category.LAUNCHER"
+            }
+          ],
+          "data": []
+        }
+      ],
+      "meta-data": [],
+      "path-permission": []
+    },
+    "receiver:.Admin": {
+      "attributes": {
+        "authorities": null,
+        "directBootAware": null,
+        "enabled": null,
+        "exported": "true",
+        "grantUriPermissions": null,
+        "permission": "android.permission.BIND_DEVICE_ADMIN",
+        "readPermission": null,
+        "targetActivity": null,
+        "writePermission": null
+      },
+      "grant-uri-permission": [],
+      "intent-filter": [
+        {
+          "action": [
+            {
+              "name": "android.app.action.DEVICE_ADMIN_ENABLED"
+            }
+          ],
+          "attributes": {},
+          "category": [],
+          "data": []
+        }
+      ],
+      "meta-data": [
+        {
+          "name": "android.app.device_admin",
+          "resource": "@xml/admin"
+        }
+      ],
+      "path-permission": []
+    },
+    "service:.GuardianJob": {
+      "attributes": {
+        "authorities": null,
+        "directBootAware": null,
+        "enabled": null,
+        "exported": "true",
+        "grantUriPermissions": null,
+        "permission": "android.permission.BIND_JOB_SERVICE",
+        "readPermission": null,
+        "targetActivity": null,
+        "writePermission": null
+      },
+      "grant-uri-permission": [],
+      "intent-filter": [],
+      "meta-data": [],
+      "path-permission": []
+    }
+  },
+  "permissions": {
+    "uses-permission:android.permission.RECEIVE_BOOT_COMPLETED": {
+      "name": "android.permission.RECEIVE_BOOT_COMPLETED"
+    }
+  },
+  "schema": 1
+}

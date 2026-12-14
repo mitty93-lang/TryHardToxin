@@ -250,3 +250,7 @@ Compare two attempt-specific GitHub job exports for one exact qualification run.
 ## Qualification Runner Evidence v0.1.0
 
 Review exact saved CI job metadata without copying logs or guessing why a job was cancelled. See the [command](../source-previews/qualification-runner-evidence/v0.1.0/README.md).
+
+## Android Backup Policy v0.1.0
+
+Explicit legacy, cloud and Android device-transfer exclusions strengthen the manifest backup opt-out. See the [policy and offline verification](../source-previews/android-backup-policy/v0.1.0/README.md).

@@ -12,7 +12,7 @@ sys.path.insert(0, str(ROOT / "tools"))
 from review_android_manifest_contract import compare, inspect
 
 ACTUAL = (ROOT / "android/app/src/main/AndroidManifest.xml").read_bytes()
-BASE = ROOT / "source-previews/android-manifest-contract/v0.1.0/manifest-policy.json"
+BASE = ROOT / "source-previews/android-backup-policy/v0.1.0/manifest-policy.json"
 POLICY = json.loads(BASE.read_text())
 
 
@@ -33,6 +33,10 @@ class Contract(unittest.TestCase):
     def test_backup_drift(self):
         result = self.review(ACTUAL.replace(b'allowBackup="false"', b'allowBackup="true"'))
         self.assertEqual(result["differences"]["app"]["changed"], ["allowBackup"])
+
+    def test_transfer_policy_reference_drift(self):
+        result = self.review(ACTUAL.replace(b'@xml/backup_rules"', b'@xml/other_rules"'))
+        self.assertEqual(result["differences"]["app"]["changed"], ["dataExtractionRules"])
 
     def test_remove_binding_permission(self):
         result = self.review(ACTUAL.replace(b' android:permission="android.permission.BIND_JOB_SERVICE"', b""))
