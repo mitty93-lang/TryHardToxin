@@ -18,3 +18,5 @@ python tools/verify_host_qualification.py host-evidence-ubuntu-latest.zip \
 This historical checksum is for the Ubuntu host evidence from [run 49126533657](https://github.com/mitty93-lang/TryHardToxin/actions/runs/49126533657). Exit 0 means all five recorded stages passed, exit 1 means evidence verified but requires review, and exit 2 means the evidence could not be verified. This is host-stage evidence, separate from emulator, device and production APK qualification.
 
 To require a saved host run to bind the independently trusted source manifest, add `--expect-manifest-sha256`. See [Host Manifest Evidence](../source-previews/host-manifest-evidence/v0.1.0/README.md).
+
+Use the [Host Evidence Packager](../source-previews/host-evidence-packager/v0.1.0/README.md) to prepare a deterministic source qualification evidence ZIP.

@@ -222,3 +222,7 @@ Verified failed preflight, all five anchored host stages and a final strict sour
 ## Host Manifest Evidence v0.1.0 — source preview
 
 Verified the known source digest across five actual saved host stage logs and rejected a different expected digest. See [evidence](../source-previews/host-manifest-evidence/v0.1.0/EVIDENCE.md).
+
+## Host Evidence Packager v0.1.0 — source preview
+
+Repacked and verified five actual anchored logs twice with identical archive bytes. See [evidence](../source-previews/host-evidence-packager/v0.1.0/EVIDENCE.md).
