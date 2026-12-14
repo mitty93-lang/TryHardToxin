@@ -6,7 +6,7 @@
   <p>Built by Synthicsoft Labs LLC · Free to use · Local-first · No application subscription or API key</p>
   <p>
     <a href="LICENSE"><img alt="MIT license" src="https://img.shields.io/badge/license-MIT-006c65?style=for-the-badge"></a>
-    <a href="#release-status"><img alt="Version 0.5.1 source preview" src="https://img.shields.io/badge/0.5.1-source_preview-172b32?style=for-the-badge"></a>
+    <a href="#release-status"><img alt="Engineering source previews" src="https://img.shields.io/badge/source-engineering_preview-172b32?style=for-the-badge"></a>
     <a href="https://github.com/mitty93-lang/TryHardToxin/actions"><img alt="Live qualification workflow status" src="https://github.com/mitty93-lang/TryHardToxin/actions/workflows/qualification.yml/badge.svg?branch=main"></a>
   </p>
   <p><a href="#quick-start">Quick start</a> · <a href="#what-it-addresses">Threat coverage</a> · <a href="#how-it-works">Architecture</a> · <a href="#android-app">Android app</a> · <a href="#release-status">Release status</a> · <a href="#contributing">Contribute</a> · <a href="FAILURE-LEDGER.md">Failure ledger</a></p>
@@ -18,7 +18,7 @@
 
 **Latest source preview:** [Verified Source Unpack v0.1.0](source-previews/verified-source-unpack/v0.1.0/README.md) verifies and unpacks a source ZIP into a new folder. **No production APK is published.**
 
-- [Download and verify source ZIPs](docs/RELEASE.md#download-and-verify-source), browse [all source previews](#published-source-previews), or follow the [quick start](#quick-start).
+- [Source ZIPs, checksums and receipts](docs/SOURCE-PREVIEW-DOWNLOADS.md) · [Verification instructions](docs/RELEASE.md#download-and-verify-source) · [Quick start](#quick-start).
 - [Requirements and roadmap](docs/REQUIREMENTS.md) and [release and qualification status](#release-status).
 - [Public failure ledger](FAILURE-LEDGER.md).
 
@@ -31,7 +31,7 @@ TryHardToxin is a free, open-source initiative to make advanced Android security
 There are two complementary applications: a USB-connected PC companion for Windows, Linux and macOS, and a native Android app intended to work without a computer. The companion currently automates a narrowly scoped security-configuration transaction on authorized devices; the mobile app audits personal devices and applies supported policies on already authorized Android Enterprise device-owner deployments.
 
 > [!NOTE]
-> **Current release channel: engineering source preview (v0.5.1).** The project builds a debug APK, and host and JVM checks have passed. Production signing, full emulator qualification and applicable OEM hardware qualification are still engineering work. See [release status](#release-status) before installing anything.
+> **Current channel: engineering source previews.** Downloadable previews are source ZIPs, not APKs. Exact CI results are build-specific. For example, [run 49222204887](https://github.com/mitty93-lang/TryHardToxin/actions/runs/49222204887) passed the host, JVM, debug build and API 35/36/37.2 emulator checks. Samsung hardware qualification and a production-signed APK release are not established.
 
 ## Why TryHardToxin exists
 
@@ -210,7 +210,7 @@ The [engineering standard](docs/ENGINEERING.md), [acceptance protocol](docs/ACCE
 | Samsung One UI and applicable physical-device qualification | Not established in the published evidence |
 | Production APK signing and public production release | Not established |
 
-The recorded run is a historical snapshot, not a live guarantee. Consult [GitHub Actions](https://github.com/mitty93-lang/TryHardToxin/actions) and the [qualification ledger](docs/QUALIFICATION.md) for further results.
+The table is an earlier historical snapshot. Later exact emulator evidence is reported separately in the qualification ledger and Actions. Consult [GitHub Actions](https://github.com/mitty93-lang/TryHardToxin/actions) and the [qualification ledger](docs/QUALIFICATION.md) for further results.
 
 ### Published source previews
 

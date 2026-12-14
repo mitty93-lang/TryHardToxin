@@ -150,3 +150,7 @@ Two terminal-success canonical qualification runs matched all nine jobs and 82 s
 ## Verified Source Unpack v0.1.0 — source preview
 
 The enhanced receipt command unpacked 280 verified files from the preceding public ZIP, then the normal source-integrity tool rechecked every file. See [the replay](../source-previews/verified-source-unpack/v0.1.0/EVIDENCE.md).
+
+## Source Download Index v0.1.0 — source preview
+
+Generated a linked download page from 28 prior receipts and updated the public release channel wording. See [the replay](../source-previews/source-download-index/v0.1.0/EVIDENCE.md).

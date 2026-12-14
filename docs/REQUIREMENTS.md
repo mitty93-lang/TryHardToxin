@@ -150,7 +150,7 @@ Canonical additive specification for TryHardToxin. This records the full connect
 
 **Current planning status:** partial.
 
-**Traceability:** [README.md](../README.md) · [site/index.html](../site/index.html) · [site/mark.svg](../site/mark.svg) · [tools/check_preview_download_links.py](../tools/check_preview_download_links.py)
+**Traceability:** [README.md](../README.md) · [site/index.html](../site/index.html) · [site/mark.svg](../site/mark.svg) · [tools/check_preview_download_links.py](../tools/check_preview_download_links.py) · [tools/render_source_downloads.py](../tools/render_source_downloads.py) · [Source preview downloads](SOURCE-PREVIEW-DOWNLOADS.md)
 
 ## THT-R16 — Additive continuity and scope preservation
 

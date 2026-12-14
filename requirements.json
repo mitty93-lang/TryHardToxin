@@ -212,7 +212,9 @@
         "README.md",
         "site/index.html",
         "site/mark.svg",
-        "tools/check_preview_download_links.py"
+        "tools/check_preview_download_links.py",
+        "tools/render_source_downloads.py",
+        "docs/SOURCE-PREVIEW-DOWNLOADS.md"
       ]
     },
     {
