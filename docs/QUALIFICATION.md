@@ -178,3 +178,7 @@ Replayed nine unchanged before/after policy states across three prior canonical 
 ## Saved Patch Policy v0.1.0 — source preview
 
 Reproduced the previous explicit-date review from an independently identified policy file. See [evidence](../source-previews/saved-patch-policy/v0.1.0/EVIDENCE.md).
+
+## Archived Control Comparison v0.1.0 — source preview
+
+Replayed three authenticated canonical emulator archives in shareable counts-only mode. See [evidence](../source-previews/archived-control-comparison/v0.1.0/EVIDENCE.md).

@@ -1,0 +1,3 @@
+# Archived Control Comparison qualification
+
+Replayed three authenticated [canonical emulator audits from run 49165007318](https://github.com/mitty93-lang/TryHardToxin/actions/runs/49165007318). Each reported one unchanged match, one unchanged mismatch, two controls without sufficient comparable evidence, and no improvements or regressions. The counts-only output includes no device identifiers or individual controls. The three added CLI tests check equivalent counts, the outer ZIP digest and the inner before-snapshot binding. The full suite also verifies existing archived patch-review functionality after moving the shared verified reader.

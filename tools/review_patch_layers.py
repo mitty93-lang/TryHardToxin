@@ -4,15 +4,14 @@
 # Adam Joseph Rivers, CEO & Founder, Synthicsoft Labs LLC
 import argparse
 import hashlib
-import io
 import json
 from pathlib import Path
 import sys
 import zipfile
 import zlib
 
-from check_hardening import HEX, MAX_BYTES, load_bytes, read_object, reported_day
-from verify_evidence_bundle import MAX_ARCHIVE, RECEIPT, review_archive
+from check_hardening import HEX, load_bytes, read_object, reported_day
+from verify_evidence_bundle import load_single_audit_snapshots
 
 LAYERS = {
     "system": ("ro.build.version.security_patch",),
@@ -43,31 +42,6 @@ def evaluate(properties, floors, as_of):
     counts = {name: sum(row["state"] == name for row in controls) for name in states}
     return {"schema": 1, "as_of": as_of.isoformat(), "counts": counts, "controls": controls,
             "outcome": "matches" if counts["matches"] == len(controls) else "review"}
-
-
-def load_zip(path, expected, *, compare=False):
-    review_archive(path, expected)
-    with path.open("rb") as stream:
-        raw = stream.read(MAX_ARCHIVE + 1)
-    if len(raw) > MAX_ARCHIVE or hashlib.sha256(raw).hexdigest() != expected:
-        raise ValueError("archive no longer matches the trusted digest")
-    with zipfile.ZipFile(io.BytesIO(raw)) as archive:
-        manifest_names = [name for name in archive.namelist()
-                          if name.startswith("audit/") and name.endswith("/" + RECEIPT)]
-        if len(manifest_names) != 1:
-            raise ValueError("select an archive containing exactly one completed audit")
-        folder = manifest_names[0].rsplit("/", 1)[0]
-        output = {}
-        for name in ("after.json", "before.json") if compare else ("after.json",):
-            member = archive.getinfo(f"{folder}/{name}")
-            if member.file_size > MAX_BYTES:
-                raise ValueError("saved audit exceeds byte limit")
-            with archive.open(member) as stream:
-                data = stream.read(MAX_BYTES + 1)
-            if len(data) > MAX_BYTES:
-                raise ValueError("saved audit exceeds byte limit")
-            output[name] = data
-        return output
 
 
 def load_folder(path, compare):
@@ -141,7 +115,7 @@ def main(argv=None):
     except (OSError, ValueError, RecursionError) as exc:
         parser.error(str(exc))
     try:
-        snapshots = (load_zip(args.report, args.archive_sha256, compare=args.compare_before)
+        snapshots = (load_single_audit_snapshots(args.report, args.archive_sha256, compare=args.compare_before)
                      if args.archive_sha256 is not None else load_folder(args.report, args.compare_before))
         result = evaluate(properties(snapshots["after.json"]), floors, as_of)
         if args.compare_before:

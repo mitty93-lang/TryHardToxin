@@ -4,6 +4,7 @@
 # Adam Joseph Rivers, CEO & Founder, Synthicsoft Labs LLC
 import argparse
 import hashlib
+import io
 import hmac
 import json
 from pathlib import Path
@@ -13,7 +14,7 @@ import sys
 import zipfile
 import zlib
 
-from check_hardening import HEX, read_object
+from check_hardening import HEX, MAX_BYTES, read_object
 
 MAX_ARCHIVE = 128 * 1024 * 1024
 MAX_MEMBER = 32 * 1024 * 1024
@@ -110,6 +111,31 @@ def review_archive(path, expected):
     return {"schema": 1, "outcome": "verified", "sha256": expected,
             "audit_folders": len(prefixes), "audit_files_verified": audit_files,
             "top_level_files_checked": sum("/" not in name for name in by_name)}
+
+
+def load_single_audit_snapshots(path, expected, *, compare=False):
+    review_archive(path, expected)
+    with path.open("rb") as stream:
+        raw = stream.read(MAX_ARCHIVE + 1)
+    if len(raw) > MAX_ARCHIVE or hashlib.sha256(raw).hexdigest() != expected:
+        raise ValueError("archive no longer matches the trusted digest")
+    with zipfile.ZipFile(io.BytesIO(raw)) as archive:
+        manifest_names = [name for name in archive.namelist()
+                          if name.startswith("audit/") and name.endswith("/" + RECEIPT)]
+        if len(manifest_names) != 1:
+            raise ValueError("select an archive containing exactly one completed audit")
+        folder = manifest_names[0].rsplit("/", 1)[0]
+        output = {}
+        for name in ("after.json", "before.json") if compare else ("after.json",):
+            member = archive.getinfo(f"{folder}/{name}")
+            if member.file_size > MAX_BYTES:
+                raise ValueError("saved audit exceeds byte limit")
+            with archive.open(member) as stream:
+                data = stream.read(MAX_BYTES + 1)
+            if len(data) > MAX_BYTES:
+                raise ValueError("saved audit exceeds byte limit")
+            output[name] = data
+        return output
 
 
 def main(argv=None):
