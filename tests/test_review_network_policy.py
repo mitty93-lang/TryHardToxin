@@ -69,3 +69,37 @@ class TestNetworkPolicy(unittest.TestCase):
             mismatch=subprocess.run(cmd,capture_output=True,text=True)
             self.assertEqual(mismatch.returncode,2)
             self.assertIn("does not match",mismatch.stderr)
+
+
+class ArchivedNetworkPolicy(unittest.TestCase):
+    def invoke(self, invalid=None):
+        import zipfile
+        with tempfile.TemporaryDirectory() as t:
+            p=Path(t)/'audit.zip'
+            old=dict(BASE,private_dns_mode='off')
+            files={'before.json':json.dumps(snap(old)).encode(),
+                   'after.json':json.dumps(snap(BASE)).encode(),'findings.json':b'{}'}
+            checks={n:hashlib.sha256(raw).hexdigest() for n,raw in files.items()}
+            if invalid=='before':
+                checks['before.json']='0'*64
+            with zipfile.ZipFile(p,'w') as z:
+                for n,raw in files.items():
+                    z.writestr('audit/fixture/'+n,raw)
+                z.writestr('audit/fixture/manifest.sha256.json',json.dumps(checks))
+            sha='0'*64 if invalid=='zip' else hashlib.sha256(p.read_bytes()).hexdigest()
+            return subprocess.run([sys.executable,'-B',str(SCRIPT),str(p),'--archive-sha256',sha,
+                                   '--expect-proxy','none','--expect-private-dns','opportunistic','--compare-before'],
+                                  text=True,capture_output=True)
+
+    def test_review_both_pinned_snapshots(self):
+        r=self.invoke()
+        self.assertEqual(r.returncode,0,r.stderr)
+        self.assertEqual(json.loads(r.stdout)['transitions'][1],
+                         {'control':'private_dns','before':'not_matching','after':'matches'})
+        self.assertNotIn('private-build',r.stdout+r.stderr)
+
+    def test_reject_wrong_outer_digest(self):
+        self.assertEqual(self.invoke('zip').returncode,2)
+
+    def test_require_matching_internal_before_digest(self):
+        self.assertEqual(self.invoke('before').returncode,2)

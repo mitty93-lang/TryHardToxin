@@ -9,11 +9,15 @@ import json
 from pathlib import Path
 import re
 import sys
+import zipfile
+import zlib
 
 if __package__:
     from .check_hardening import HEX, load_bytes, read_object
+    from .verify_evidence_bundle import load_single_audit_snapshots
 else:
     from check_hardening import HEX, load_bytes, read_object
+    from verify_evidence_bundle import load_single_audit_snapshots
 
 LABEL = re.compile(r"[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?")
 PORT = re.compile(r"[0-9]{1,5}")
@@ -129,7 +133,9 @@ def review(snapshot, proxy, dns_mode, dns_name):
 
 def main(argv=None):
     p=argparse.ArgumentParser(description=__doc__)
-    p.add_argument("report_dir",type=Path)
+    p.add_argument("report_dir",type=Path,help="completed audit folder or trusted single-audit ZIP")
+    p.add_argument("--archive-sha256",help="independently trusted saved ZIP digest")
+    p.add_argument("--compare-before",action="store_true",help="compare before and after on the same declared policy")
     p.add_argument("--expect-proxy",required=True,metavar="none|HOST:PORT")
     p.add_argument("--expect-private-dns",required=True,choices=DNS_MODES)
     p.add_argument("--expect-private-dns-host",metavar="NAME")
@@ -139,16 +145,27 @@ def main(argv=None):
         if (a.expect_private_dns=="hostname")!=(a.expect_private_dns_host is not None):
             raise ValueError("strict Private DNS mode requires its expected hostname; other modes must omit it")
         dns=canonical_host(a.expect_private_dns_host,dns_only=True) if a.expect_private_dns_host is not None else None
-        m=read_object(load_bytes(a.report_dir/"manifest.sha256.json"))
-        digest=m.get("after.json")
-        if not isinstance(digest,str) or not HEX.fullmatch(digest):
-            raise ValueError("manifest is missing a valid after.json digest")
-        data=load_bytes(a.report_dir/"after.json")
-        if hashlib.sha256(data).hexdigest()!=digest:
-            raise ValueError("after.json does not match the local manifest")
-        result=review(read_object(data),proxy,a.expect_private_dns,dns)
-    except (OSError,ValueError,RecursionError) as exc:
-        print("Network policy review unavailable:",exc,file=sys.stderr)
+        if a.archive_sha256 is not None:
+            snapshots=load_single_audit_snapshots(a.report_dir,a.archive_sha256,compare=a.compare_before)
+        else:
+            m=read_object(load_bytes(a.report_dir/"manifest.sha256.json"))
+            snapshots={}
+            for name in ("after.json","before.json") if a.compare_before else ("after.json",):
+                digest=m.get(name)
+                if not isinstance(digest,str) or not HEX.fullmatch(digest):
+                    raise ValueError("manifest is missing a valid snapshot digest")
+                data=load_bytes(a.report_dir/name)
+                if hashlib.sha256(data).hexdigest()!=digest:
+                    raise ValueError("snapshot does not match the local manifest")
+                snapshots[name]=data
+        expected=(proxy,a.expect_private_dns,dns)
+        result=review(read_object(snapshots["after.json"]),*expected)
+        if a.compare_before:
+            old=review(read_object(snapshots["before.json"]),*expected)
+            result["transitions"]=[{"control":x["control"],"before":x["status"],"after":y["status"]}
+                                   for x,y in zip(old["controls"],result["controls"],strict=True)]
+    except (OSError,ValueError,RecursionError,KeyError,RuntimeError,EOFError,zipfile.BadZipFile,zlib.error,NotImplementedError) as exc:
+        print("Network policy review unavailable:",str(exc) if a.archive_sha256 is None else "verify the saved audit and its archive digest.",file=sys.stderr)
         return 2
     print(json.dumps(result,indent=2))
     return 0 if result["result"]=="matches_policy" else 1

@@ -190,3 +190,7 @@ Replayed nine reported provider, corroboration and preparation checks across thr
 ## Archived Installer Review v0.1.0 — source preview
 
 Replayed three exact canonical emulator inventories in counts-only mode. See [evidence](../source-previews/archived-installer-review/v0.1.0/EVIDENCE.md).
+
+## Archived Network Policy v0.1.0 — source preview
+
+Replayed six reported policy transitions across three authenticated canonical emulator archives. See [evidence](../source-previews/archived-network-policy/v0.1.0/EVIDENCE.md).
