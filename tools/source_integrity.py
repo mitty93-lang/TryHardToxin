@@ -95,7 +95,37 @@ def measure(root, path, limit, capture=False):
     return total, bytes(result) if capture else result.hexdigest()
 
 
-def inspect(root, manifest_sha256=None):
+def undeclared(root, manifest):
+    allowed_dirs=set()
+    for rel in manifest:
+        parent=rel.rpartition("/")[0]
+        while parent:
+            allowed_dirs.add(parent)
+            parent=parent.rpartition("/")[0]
+    pending=[(root,"")]
+    extra=[]
+    visited=0
+    while pending:
+        path,prefix=pending.pop()
+        with os.scandir(path) as entries:
+            for item in entries:
+                visited+=1
+                if visited>MAX_ENTRIES*8:
+                    raise ValueError("strict tree scan exceeded entry limit")
+                name=prefix+item.name
+                props=item.stat(follow_symlinks=False)
+                linked=stat.S_ISLNK(props.st_mode) or bool(getattr(props,"st_file_attributes",0) &
+                           getattr(stat,"FILE_ATTRIBUTE_REPARSE_POINT",0))
+                if not linked and stat.S_ISDIR(props.st_mode) and name in allowed_dirs:
+                    pending.append((Path(item.path),name+"/"))
+                elif not linked and stat.S_ISREG(props.st_mode) and name in manifest:
+                    continue
+                else:
+                    extra.append(name)
+    return sorted(extra)
+
+
+def inspect(root, manifest_sha256=None, *, strict_tree=False):
     root = Path(root).resolve()
     _, raw = measure(root, MANIFEST, MAX_MANIFEST, capture=True)
     digest = hashlib.sha256(raw).hexdigest()
@@ -120,10 +150,12 @@ def inspect(root, manifest_sha256=None):
         if issue:
             categories[issue] += 1
             failures.append({"path": name, "result": issue})
+    extra = undeclared(root, {*declared, MANIFEST}) if strict_tree else []
     return {"schema": 1, "manifest_sha256": digest, "manifest_anchored": manifest_sha256 is not None,
             "declared_files": len(declared), "verified_files": len(declared)-len(failures),
             "counts": categories, "failures": failures,
-            "outcome": "verified" if not failures else "review"}
+            **({"undeclared_paths": extra} if strict_tree else {}),
+            "outcome": "verified" if not failures and not extra else "review"}
 
 
 def verify(root):
@@ -136,9 +168,10 @@ def main(argv=None):
     parser.add_argument("--root", type=Path, default=ROOT, help="target source-only folder")
     parser.add_argument("--manifest-sha256", help="independently trusted digest of SOURCE-SHA256.json")
     parser.add_argument("--json", action="store_true", help="emit a portable verification report")
+    parser.add_argument("--strict-tree", action="store_true", help="reject every undeclared path in a freshly extracted source tree")
     args = parser.parse_args(argv)
     try:
-        result = inspect(args.root, args.manifest_sha256)
+        result = inspect(args.root, args.manifest_sha256, strict_tree=args.strict_tree)
     except (OSError, ValueError, RuntimeError, RecursionError):
         print("Source integrity unavailable: check the manifest format, trust anchor, and path declarations.", file=sys.stderr)
         return 2
@@ -148,6 +181,8 @@ def main(argv=None):
         print(f'{result["verified_files"]}/{result["declared_files"]} declared source files verified')
         for failure in result["failures"]:
             print("Requires review:", failure["path"])
+        for path in result.get("undeclared_paths", []):
+            print("Undeclared path:", json.dumps(path, ensure_ascii=True))
     return 0 if result["outcome"] == "verified" else 2
 
 

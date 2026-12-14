@@ -198,3 +198,7 @@ Replayed six reported policy transitions across three authenticated canonical em
 ## Source Integrity Report v0.1.0 — source preview
 
 Verified 321 files from the preceding independently retrieved source preview using a pinned manifest and portable JSON report. See [evidence](../source-previews/source-integrity-report/v0.1.0/EVIDENCE.md).
+
+## Strict Source Directory v0.1.0 — source preview
+
+Verified a clean 325-file archive and detected an inert extra file without a change to any declared hash. See [evidence](../source-previews/strict-source-directory/v0.1.0/EVIDENCE.md).

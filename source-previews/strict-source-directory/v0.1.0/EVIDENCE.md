@@ -1,0 +1,3 @@
+# Strict Source Directory qualification
+
+A fresh extraction of public Source Integrity Report v0.1.0 matched all 325 file hashes and contained no undeclared paths. The packaged manifest SHA-256 was `bf751eba6aeb185a0386fd15afc45c8e7636c49ac302f247cbd98b7e599cc0d8`. After adding one inert extra marker in a disposable copy, all 325 file hashes still matched, but strict verification reported the additional relative path and returned review. Three CLI tests cover a clean directory, added file and directory behavior, and non-traversal of directory links on hosts where link creation is supported. Non-strict mode remains compatible.
