@@ -258,7 +258,8 @@
         "tools/verify_jvm_policy_evidence.py",
         "docs/JVM-POLICY-EVIDENCE-VERIFY.md",
         "tools/build_source_preview.py",
-        "tools/check_host_test_parity.py"
+        "tools/check_host_test_parity.py",
+        "tools/check_source_zip_layout.py"
       ]
     }
   ]

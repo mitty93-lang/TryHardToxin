@@ -134,3 +134,7 @@ Verified exact README and receipt agreement across 22 prior supported rows, afte
 ## Host Test Parity v0.1.0 — source preview
 
 Three saved Ubuntu, Windows and macOS archives from run 49177643438 contained the same 354 passing test IDs. See [the replay](../source-previews/host-test-parity/v0.1.0/EVIDENCE.md).
+
+## Source ZIP Layout v0.1.0 — source preview
+
+Verified both portable packaging modes against pinned real archives. See [the replay](../source-previews/source-zip-layout/v0.1.0/EVIDENCE.md).

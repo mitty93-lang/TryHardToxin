@@ -1,0 +1,3 @@
+# Source ZIP Layout qualification
+
+Passed the published Host Test Parity source ZIP from commit 5acdbf4af1be85f5d1bcf3aa8d4d7cd0246feed2 in DEFLATE mode (266 regular ZIP members, 265 declared source entries, exact SHA-256 `f155f773bffbfb6eee4c0d108f104c21231bc6fc572b2ecc2e8c276b72b7342a`). Passed the documented stored-mode rebuild of the real JVM Policy Evidence Verify archive (253 members, 252 declarations, SHA-256 `e9e08337461df4d8a6bd988482e9eab1a59545376b43f3f8d3739a328b5e0120`). Both showed fixed timestamps. Five regression groups cover valid modes, incorrect compression, unsafe or inconsistent metadata and manifest disagreement.
