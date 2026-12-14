@@ -1,0 +1,17 @@
+{
+  "actual_prior_run_reviewed": 49326141410,
+  "artifact_commit": "e829dec8d57d7d6c8155eadf80547bf07bf64aac",
+  "bytes": 459599,
+  "channel": "source-preview",
+  "compression_runtime": "1.4",
+  "expected_parent": "57388721ad7d2d1a6b8341c0a6a248aaf876ba2c",
+  "new_python_tests": 3,
+  "packaged_manifest_sha256": "2e7e11195ee8297b26f678d21c2c282ed75d6af01f9d9001c1fdbc8a2b47e56c",
+  "production_apk": false,
+  "python_tests": 493,
+  "scheduled_slot_utc": "2026-12-14T16:11:03Z",
+  "sha256": "4b814e099cd559584ef0d55da944f3f2cfd1cdfb08915fe98e5c8ad2ea1848c8",
+  "source_files": 375,
+  "source_zip": "source-previews/qualification-retry-review/TryHardToxin-qualification-retry-review-v0.1.0-source-preview.zip",
+  "version": "0.1.0"
+}
