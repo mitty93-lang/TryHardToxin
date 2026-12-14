@@ -1,0 +1,17 @@
+{
+  "actual_prior_run_reviewed": 49332051650,
+  "artifact_commit": "5a3cfccd58222539f7bb2f48f996534489eb5cf4",
+  "bytes": 464208,
+  "channel": "source-preview",
+  "compression_runtime": "1.4",
+  "expected_parent": "09722bee6f05b53327d2cfd44026a3c577c04a4f",
+  "new_python_tests": 3,
+  "packaged_manifest_sha256": "c195fb6fe4fd36526f5818e232d44922ebacb169a91d9aa8b2393034be1de774",
+  "production_apk": false,
+  "python_tests": 496,
+  "scheduled_slot_utc": "2026-12-14T16:41:03Z",
+  "sha256": "cbc9bf9ffc8ed4fc12a92d3962c06a2ead134a5459079d91d2fa850ac856579e",
+  "source_files": 380,
+  "source_zip": "source-previews/qualification-runner-evidence/TryHardToxin-qualification-runner-evidence-v0.1.0-source-preview.zip",
+  "version": "0.1.0"
+}
