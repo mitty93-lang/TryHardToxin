@@ -1,0 +1,18 @@
+{
+  "artifact_commit": "d5e85755e50864a8832a76a9a131ebdd2b69b6df",
+  "authenticated_installer_replays": 3,
+  "bytes": 407193,
+  "channel": "source-preview",
+  "compression_runtime": "1.3.2",
+  "expected_parent": "3ac50e845c2b781cc6bae265c354ffc18843135b",
+  "installer_unverified_total": 6,
+  "new_python_tests": 3,
+  "packaged_manifest_sha256": "6f2dc1411bc6dabbfdb17b9f7888dffcc5575bb7ffdf7f0a9587a24dce4eb998",
+  "production_apk": false,
+  "python_tests": 452,
+  "scheduled_slot_utc": "2026-12-14T09:11:03Z",
+  "sha256": "8b692cc3b93b2d978eb6b55efacee664a715044603df113efa78681baf3a2f80",
+  "source_files": 318,
+  "source_zip": "source-previews/archived-installer-review/TryHardToxin-archived-installer-review-v0.1.0-source-preview.zip",
+  "version": "0.1.0"
+}
