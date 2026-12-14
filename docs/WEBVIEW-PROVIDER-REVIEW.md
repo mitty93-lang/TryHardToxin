@@ -13,3 +13,5 @@ The local audit manifest must match `after.json`. The reviewer checks the **curr
 Exit **0** means the three reported checks match the operator's policy. Exit **1** requires review, including absent or conflicting evidence. Exit **2** means the requested policy or audit could not be processed. Output contains fixed control states and reason codes, not device, package, or version identifiers.
 
 [Android's WebView API reference](https://developer.android.com/reference/android/webkit/WebView#getCurrentWebViewPackage()) describes the current WebView package, and the [AOSP implementation](https://android.googlesource.com/platform/frameworks/base/+/refs/heads/main/services/core/java/com/android/server/webkit/WebViewUpdateServiceImpl2.java) distinguishes provider selection and reported preparation. Existing [security boundaries](SECURITY.md) and [release gates](RELEASE.md) apply. Scope: THT-R04, THT-R05, THT-R09.
+
+To review a trusted saved single-audit ZIP directly, add `--archive-sha256`. See [Archived WebView Review](../source-previews/archived-webview-review/v0.1.0/README.md).

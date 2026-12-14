@@ -14,7 +14,10 @@ import sys
 import zipfile
 import zlib
 
-from check_hardening import HEX, MAX_BYTES, read_object
+if __package__:
+    from .check_hardening import HEX, MAX_BYTES, read_object
+else:
+    from check_hardening import HEX, MAX_BYTES, read_object
 
 MAX_ARCHIVE = 128 * 1024 * 1024
 MAX_MEMBER = 32 * 1024 * 1024

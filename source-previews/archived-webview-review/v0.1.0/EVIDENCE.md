@@ -1,0 +1,3 @@
+# Archived WebView Review qualification
+
+Replayed three verified canonical emulator ZIPs from [Qualification run 49165007318](https://github.com/mitty93-lang/TryHardToxin/actions/runs/49165007318). The demonstration policy allowed the Android and Google WebView package names with minimum version code 1, a parser baseline only and not a security recommendation. Against that declared policy, each archive produced three matching controls: provider, corroborated version and preparation. Actual recorded version strings are not included. The tests cover direct and Python module entry points, rejected outer digest and rejected inner snapshot hash.

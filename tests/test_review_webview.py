@@ -87,3 +87,37 @@ class WebViewTests(unittest.TestCase):
             failed=subprocess.run(cmd,capture_output=True,text=True)
             self.assertEqual(failed.returncode,2)
             self.assertIn("does not match",failed.stderr)
+
+
+class ArchivedWebView(unittest.TestCase):
+    def run_archive(self, *, wrong_outer=False, wrong_inner=False, module=False):
+        import zipfile
+        with tempfile.TemporaryDirectory() as d:
+            path=Path(d)/'audit.zip'
+            fields=snap()
+            fields['serial']='PRIVATE-FIXTURE'
+            blobs={'before.json':b'{}','after.json':json.dumps(fields).encode(),'findings.json':b'{}'}
+            sums={n:hashlib.sha256(data).hexdigest() for n,data in blobs.items()}
+            if wrong_inner:
+                sums['after.json']='0'*64
+            with zipfile.ZipFile(path,'w') as z:
+                for n,data in blobs.items():
+                    z.writestr('audit/fixture/'+n,data)
+                z.writestr('audit/fixture/manifest.sha256.json',json.dumps(sums))
+            sha='0'*64 if wrong_outer else hashlib.sha256(path.read_bytes()).hexdigest()
+            entry=['-m','tools.review_webview'] if module else [str(SCRIPT)]
+            return subprocess.run([sys.executable,'-B',*entry,str(path),'--archive-sha256',sha,
+                                   '--allow-provider',APP+'=5673'],cwd=ROOT,text=True,capture_output=True)
+
+    def test_direct_and_module_archive_workflow(self):
+        for module in (False,True):
+            r=self.run_archive(module=module)
+            self.assertEqual(r.returncode,0,r.stderr)
+            self.assertEqual(json.loads(r.stdout)['counts']['matches'],3)
+            self.assertNotIn('PRIVATE-FIXTURE',r.stdout)
+
+    def test_archive_digest_not_optional_in_archive_mode(self):
+        self.assertEqual(self.run_archive(wrong_outer=True).returncode,2)
+
+    def test_untrusted_snapshot_inside_archive_rejected(self):
+        self.assertEqual(self.run_archive(wrong_inner=True).returncode,2)

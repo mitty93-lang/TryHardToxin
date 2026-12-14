@@ -8,11 +8,15 @@ import json
 from pathlib import Path
 import re
 import sys
+import zipfile
+import zlib
 
 if __package__:
     from .check_hardening import HEX, load_bytes, read_object
+    from .verify_evidence_bundle import load_single_audit_snapshots
 else:
     from check_hardening import HEX, load_bytes, read_object
+    from verify_evidence_bundle import load_single_audit_snapshots
 
 PKG = r"[A-Za-z_][A-Za-z0-9_]*(?:\.[A-Za-z_][A-Za-z0-9_]*)+"
 NAME = re.compile(PKG)
@@ -128,21 +132,25 @@ def review(snapshot,policy):
 
 def main(argv=None):
     p=argparse.ArgumentParser(description=__doc__)
-    p.add_argument("report_dir",type=Path)
+    p.add_argument("report_dir",type=Path, help="completed audit folder or trusted single-audit ZIP")
+    p.add_argument("--archive-sha256", help="independently trusted archived audit digest")
     p.add_argument("--allow-provider",action="append",required=True,metavar="PACKAGE=MIN_VERSION_CODE")
     a=p.parse_args(argv)
     try:
         policy=expected_policy(a.allow_provider)
-        m=read_object(load_bytes(a.report_dir/"manifest.sha256.json"))
-        digest=m.get("after.json")
-        if not isinstance(digest,str) or not HEX.fullmatch(digest):
-            raise ValueError("manifest is missing a valid after.json digest")
-        raw=load_bytes(a.report_dir/"after.json")
-        if hashlib.sha256(raw).hexdigest()!=digest:
-            raise ValueError("after.json does not match the local manifest")
+        if a.archive_sha256 is not None:
+            raw=load_single_audit_snapshots(a.report_dir,a.archive_sha256)["after.json"]
+        else:
+            m=read_object(load_bytes(a.report_dir/"manifest.sha256.json"))
+            digest=m.get("after.json")
+            if not isinstance(digest,str) or not HEX.fullmatch(digest):
+                raise ValueError("manifest is missing a valid after.json digest")
+            raw=load_bytes(a.report_dir/"after.json")
+            if hashlib.sha256(raw).hexdigest()!=digest:
+                raise ValueError("after.json does not match the local manifest")
         result=review(read_object(raw),policy)
-    except (OSError,ValueError,RecursionError) as exc:
-        print("WebView review unavailable:",exc,file=sys.stderr)
+    except (OSError,ValueError,RecursionError,KeyError,RuntimeError,EOFError,zipfile.BadZipFile,zlib.error,NotImplementedError):
+        print("WebView review unavailable: a required input is invalid or does not match its trusted record.",file=sys.stderr)
         return 2
     print(json.dumps(result,indent=2))
     return 0 if result["result"]=="matches_policy" else 1
