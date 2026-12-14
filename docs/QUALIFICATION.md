@@ -258,3 +258,7 @@ Explicit legacy, cloud and Android device-transfer exclusions strengthen the man
 ## Android Network Trust v0.1.0
 
 Review the explicit system-only Android trust config and preserved offline app manifest. See [check instructions](../source-previews/android-network-trust/v0.1.0/README.md).
+
+## Android Policy Write Guard v0.1.0
+
+PolicyEngine rechecks authorization and effective policy before applying journaled changes. See the [scope and tests](../source-previews/android-policy-write-guard/v0.1.0/README.md).

@@ -16,7 +16,12 @@ public final class PolicyEngine {
   if(!a.enabled()){out.add("PAUSED");return out;}
   if(!a.owner()){out.add("PERSONAL_DEVICE: audit only");return out;}
   try{
-   if(a.otaType()==0){if(a.journal("ota")){a.automaticOta();out.add(a.otaType()==1?"OTA: automatic verified":"OTA: unverified");}else out.add("OTA: journal failure");}
+   if(a.otaType()==0){
+    if(!a.journal("ota"))out.add("OTA: journal failure");
+    else if(!a.owner()||!a.enabled()){out.add("STOP: authorization changed");return out;}
+    else if(a.otaType()!=0)out.add("OTA: existing policy preserved");
+    else {a.automaticOta();out.add(a.otaType()==1?"OTA: automatic verified":"OTA: unverified");}
+   }
    else out.add(a.otaType()==1&&!a.hasFreezePeriods()?"OTA: automatic configured":"OTA: existing policy preserved");
   }catch(RuntimeException e){out.add("OTA: failed "+e.getClass().getSimpleName());}
   for(String rule:RULES){
@@ -25,6 +30,8 @@ public final class PolicyEngine {
     if(!a.supports(rule)){out.add(rule+": unsupported");continue;}
     if(a.effectiveRestriction(rule)){out.add(rule+": effective already");continue;}
     if(!a.journal(rule)){out.add(rule+": journal failure");continue;}
+    if(!a.owner()||!a.enabled()){out.add("STOP: authorization changed");break;}
+    if(a.effectiveRestriction(rule)){out.add(rule+": effective already");continue;}
     a.addRestriction(rule);
     out.add(rule+(a.ownRestriction(rule)&&a.effectiveRestriction(rule)?": verified":": unverified"));
    }catch(RuntimeException e){out.add(rule+": failed "+e.getClass().getSimpleName());}

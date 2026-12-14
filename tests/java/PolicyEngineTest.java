@@ -22,6 +22,14 @@ public class PolicyEngineTest {
   f=new Fake();f.effective.add(PolicyEngine.RULES[0]);check(PolicyEngine.run(f).get(1).contains("already")&&f.writes==5&&!f.own.contains(PolicyEngine.RULES[0]));
   f=new Fake();PolicyEngine.run(f);check(f.effective.contains("no_add_user")&&f.effective.contains("no_config_credentials"));
   f.effective.remove("no_config_credentials");f.own.remove("no_config_credentials");PolicyEngine.run(f);check(f.effective.contains("no_config_credentials"));
+  f=new Fake(){public boolean journal(String key){owner=false;return true;}};
+  check(PolicyEngine.run(f).equals(List.of("STOP: authorization changed"))&&f.writes==0);
+  f=new Fake(){public boolean journal(String key){if(!key.equals("ota"))enabled=false;return true;}};
+  check(PolicyEngine.run(f).contains("STOP: authorization changed")&&f.writes==1&&f.own.isEmpty());
+  f=new Fake(){public boolean journal(String key){if(key.equals("ota"))ota=2;return true;}};
+  check(PolicyEngine.run(f).get(0).contains("preserved")&&f.writes==5&&f.ota==2);
+  f=new Fake(){public boolean journal(String key){if(!key.equals("ota"))effective.add(key);return true;}};
+  check(PolicyEngine.run(f).stream().skip(1).allMatch(x->x.endsWith("effective already"))&&f.writes==1&&f.own.isEmpty());
   System.out.println("PolicyEngine: "+n+"/"+n+" synthetic tests passed");
  }
 }
