@@ -197,7 +197,9 @@
       "paths": [
         "site/mirrors.json",
         "site/index.html",
-        "docs/RELEASE.md"
+        "docs/RELEASE.md",
+        "tools/verify_source_preview_registry.py",
+        "docs/SOURCE-PREVIEW-REGISTRY-VERIFY.md"
       ]
     },
     {

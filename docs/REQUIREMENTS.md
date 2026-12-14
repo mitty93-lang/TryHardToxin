@@ -140,7 +140,7 @@ Canonical additive specification for TryHardToxin. This records the full connect
 
 **Current planning status:** open.
 
-**Traceability:** [site/mirrors.json](../site/mirrors.json) · [site/index.html](../site/index.html) · [docs/RELEASE.md](../docs/RELEASE.md)
+**Traceability:** [Source Preview Registry Verify](SOURCE-PREVIEW-REGISTRY-VERIFY.md) · [tools/verify_source_preview_registry.py](../tools/verify_source_preview_registry.py) · [site/mirrors.json](../site/mirrors.json) · [site/index.html](../site/index.html) · [docs/RELEASE.md](../docs/RELEASE.md)
 
 ## THT-R15 — Public presentation and support
 

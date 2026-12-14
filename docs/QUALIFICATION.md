@@ -114,3 +114,7 @@ In a controlled local subprocess run, one stage completed and the next received 
 ## Host Checkpoint Evidence Verify v0.1.0 — source preview
 
 Verified exact checkpoint metadata and 15 log hashes on all three original host archives from CI run 49177643438. Legacy run 49126533657 also verified. See [replay evidence](../source-previews/host-checkpoint-evidence-verify/v0.1.0/EVIDENCE.md).
+
+## Source Preview Registry Verify v0.1.0 — source preview
+
+Verified the old anchored checkout and repaired one missing historical checksum sidecar from its immutable bytes. All 19 modern releases and 3,528 packaged source file hashes then verified. Eleven older archives remain outside modern receipt coverage. See [the replay](../source-previews/source-preview-registry-verify/v0.1.0/EVIDENCE.md).
