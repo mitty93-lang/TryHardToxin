@@ -1,0 +1,18 @@
+{
+  "artifact_commit": "96cdc583d5ae2c09f2489de8aeb44a350c6cfcfe",
+  "bytes": 360756,
+  "channel": "source-preview",
+  "compression_runtime": "1.3.2",
+  "expected_parent": "286cb16fd0d339882afb32dbbb41171a0e0817c3",
+  "framework_refs_identified": 1,
+  "local_refs_verified": 1,
+  "new_python_tests": 5,
+  "packaged_manifest_sha256": "ee05983c71013fa8d252371fbdeaa557d67c072bac32b129ffec9a0eff7f3e89",
+  "production_apk": false,
+  "python_tests": 410,
+  "recovery_for_slot_utc": "2026-12-14T02:41:03Z",
+  "sha256": "6ff7bfb9dd1945c5aada84902abefb3b1edaf992d8ca8a11ad359dd251e6e81a",
+  "source_files": 275,
+  "source_zip": "source-previews/android-manifest-resource-links/TryHardToxin-android-manifest-resource-links-v0.1.0-source-preview.zip",
+  "version": "0.1.0"
+}
