@@ -211,7 +211,8 @@
       "paths": [
         "README.md",
         "site/index.html",
-        "site/mark.svg"
+        "site/mark.svg",
+        "tools/check_preview_download_links.py"
       ]
     },
     {

@@ -126,3 +126,7 @@ Verified the 285-byte official saved JVM artifact from exact run 49183944732, co
 ## Portable Source Preview v0.1.0 — source preview
 
 The optional stored mode avoids DEFLATE compression differences. The new default builder reproduced the original 338,102-byte archive exactly from the downloaded package. See [evidence](../source-previews/portable-source-preview/v0.1.0/EVIDENCE.md).
+
+## Preview Download Link Check v0.1.0 — source preview
+
+Verified exact README and receipt agreement across 22 prior supported rows, after adding the missing existing evidence and receipt links to one historical row. See [the replay](../source-previews/preview-download-link-check/v0.1.0/EVIDENCE.md).
