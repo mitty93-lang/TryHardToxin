@@ -1,0 +1,17 @@
+{
+  "artifact_commit": "883453efb7a0d4c5f648493ac0cbd63ac151ed75",
+  "bytes": 338102,
+  "channel": "source-preview",
+  "compression_runtime": "1.3.2",
+  "expected_parent": "63c6d93e6021d7acd53120f12f7a722f486fc476",
+  "new_python_tests": 10,
+  "packaged_manifest_sha256": "863073108cfcf3d74d2ad5e12d199235d399b33bbac8a68803c5550ca03ef9d5",
+  "prior_jvm_workflow_run": 49183944732,
+  "production_apk": false,
+  "python_tests": 384,
+  "sha256": "416ac1c1b24916281c1a60f64731264985023c7be97fea92df5638e921831d9d",
+  "source_files": 252,
+  "source_zip": "source-previews/jvm-policy-evidence-verify/TryHardToxin-jvm-policy-evidence-verify-v0.1.0-source-preview.zip",
+  "verified_legacy_jvm_assertions": 13,
+  "version": "0.1.0"
+}
