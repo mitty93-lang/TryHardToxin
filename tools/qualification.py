@@ -8,6 +8,7 @@ import os
 import re
 import subprocess
 import sys
+import tempfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -36,7 +37,7 @@ def checkpoint(out, records, planned, *, active=None, state="running"):
     return result
 
 
-def execute(stages, out, cwd=ROOT, runner=subprocess.run):
+def execute(stages, out, cwd=ROOT, runner=subprocess.run, *, env=None):
     """Stages are trusted local argv lists, never instructions from threat feeds."""
     stages = tuple(stages)
     names = [name for name, _, _ in stages]
@@ -56,7 +57,7 @@ def execute(stages, out, cwd=ROOT, runner=subprocess.run):
         try:
             with log.open("xb") as stream:
                 result = runner(argv, cwd=cwd, stdout=stream, stderr=subprocess.STDOUT,
-                                timeout=timeout, check=False)
+                                timeout=timeout, check=False, env=env)
                 row.update(exit_code=result.returncode,
                            result="pass" if result.returncode == 0 else "needs_rework")
         except (OSError, subprocess.TimeoutExpired, KeyboardInterrupt) as exc:
@@ -87,7 +88,11 @@ def main():
               ('catalog', [py, 'acceptance.py'], 60),
               ('requirements-traceability', [py, 'tools/check_requirements.py'], 60),
               ('source-integrity', [py, 'tools/source_integrity.py'], 60)]
-    result = execute(stages, a.out)
+    # Compilation still runs, but intermediate bytecode stays out of the source and evidence directories.
+    with tempfile.TemporaryDirectory(prefix="tht-python-cache-") as cache:
+        env=os.environ.copy()
+        env["PYTHONPYCACHEPREFIX"]=cache
+        result=execute(stages,a.out,env=env)
     for row in result['stages']:
         print(row['stage'] + ': ' + row['result'])
     print('Evidence:', a.out)

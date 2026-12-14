@@ -106,3 +106,31 @@ class QualificationCheckpoints(unittest.TestCase):
         with patch("tools.qualification.execute",return_value={"stages":[],"state":"interrupted"}), patch.object(
                 sys,"argv",["qualification.py","--out",str(self.out)]):
             self.assertEqual(main(),130)
+
+
+class QualificationCacheIsolation(unittest.TestCase):
+    def test_actual_compile_uses_external_cache(self):
+        import os
+        with tempfile.TemporaryDirectory() as temp:
+            root=Path(temp)
+            src=root/'source'
+            src.mkdir()
+            (src/'benign.py').write_text('answer = 42\n',encoding='ascii')
+            env=dict(os.environ,PYTHONPYCACHEPREFIX=str(root/'scratch-cache'))
+            result=execute([('compile',[sys.executable,'-m','compileall','-q','benign.py'],30)],
+                           root/'evidence',cwd=src,env=env)
+            self.assertTrue(result['all_required_pass'])
+            self.assertEqual([p.name for p in src.iterdir()],['benign.py'])
+            self.assertTrue(any((root/'scratch-cache').rglob('benign*.pyc')))
+
+    def test_cli_cache_removed_after_stages(self):
+        captured=[]
+        def run(stages,out,*,env):
+            cache=Path(env['PYTHONPYCACHEPREFIX'])
+            self.assertTrue(cache.is_dir())
+            captured.append(cache)
+            return {'stages':[],'state':'completed','all_required_pass':True}
+        with tempfile.TemporaryDirectory() as temp, patch('tools.qualification.execute',side_effect=run), patch.object(
+                sys,'argv',['qualification.py','--out',str(Path(temp)/'evidence')]):
+            self.assertEqual(main(),0)
+        self.assertFalse(captured[0].exists())

@@ -210,3 +210,7 @@ Verified a schema-2 path list against two actual immutable source ZIPs and their
 ## Qualification Job Triage v0.1.0 — source preview
 
 Replayed exact in-progress and terminal snapshots from an actual qualification retry. See [evidence](../source-previews/qualification-job-triage/v0.1.0/EVIDENCE.md).
+
+## Clean Host Qualification v0.1.0 — source preview
+
+Both runners passed all five host stages on paired source copies, but only the corrected runner left a clean strict source tree. See [evidence](../source-previews/clean-host-qualification/v0.1.0/EVIDENCE.md).
