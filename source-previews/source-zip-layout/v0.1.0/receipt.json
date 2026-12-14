@@ -1,0 +1,20 @@
+{
+  "artifact_commit": "618201e66261b78a50842fc393a352f7fb9a2d88",
+  "bytes": 355806,
+  "channel": "source-preview",
+  "compression_runtime": "1.3.2",
+  "expected_parent": "62c98b8d878983343c4303c344cb20921007df5b",
+  "modes_verified": [
+    "deflate",
+    "stored"
+  ],
+  "new_python_tests": 5,
+  "packaged_manifest_sha256": "e97548b1ce1a023c95f379da31dd05d87151550d1d6721698b885d913af115e0",
+  "production_apk": false,
+  "python_tests": 405,
+  "scheduled_slot_utc": "2026-12-14T05:41:03Z",
+  "sha256": "50c0ee5faf2038e6200f21eb504e06bf5c3a91a047c33cdd8be36ab0fe0a5b64",
+  "source_files": 270,
+  "source_zip": "source-previews/source-zip-layout/TryHardToxin-source-zip-layout-v0.1.0-source-preview.zip",
+  "version": "0.1.0"
+}
