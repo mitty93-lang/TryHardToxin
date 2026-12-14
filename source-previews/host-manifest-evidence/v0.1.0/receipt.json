@@ -1,0 +1,18 @@
+{
+  "anchored_host_logs_verified": 5,
+  "artifact_commit": "36ac7b47cd02732fd7bee120e9defa4dd82cd701",
+  "bytes": 433955,
+  "channel": "source-preview",
+  "compression_runtime": "1.3.2",
+  "expected_parent": "15844cb4cbae65605377259edf28b75b0926bfe4",
+  "new_python_tests": 3,
+  "packaged_manifest_sha256": "59fbec231b498bfe410dba77455a3728a07a2639f4febc3f6820f50c993354e1",
+  "production_apk": false,
+  "python_tests": 475,
+  "scheduled_slot_utc": "2026-12-14T13:11:03Z",
+  "sha256": "7f5105141d81118d238befc54f194178e923001c3ecacc1496de2b0891e60b81",
+  "source_files": 345,
+  "source_zip": "source-previews/host-manifest-evidence/TryHardToxin-host-manifest-evidence-v0.1.0-source-preview.zip",
+  "version": "0.1.0",
+  "wrong_evidence_anchor_rejected": true
+}
