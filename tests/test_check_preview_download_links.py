@@ -22,7 +22,7 @@ class PreviewLinks(unittest.TestCase):
             root = Path(temp)
             (root/V).mkdir(parents=True)
             (root/REF).write_text(json.dumps({'channel':'source-preview','source_zip':A,'artifact_commit':SHA}))
-            (root/'README.md').write_text(body)
+            (root/'README.md').write_text(body, encoding='utf-8')
             return subprocess.run([sys.executable, '-B', str(CLI), temp], capture_output=True, text=True)
 
     def test_exact_binding(self):

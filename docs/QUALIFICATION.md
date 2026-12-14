@@ -130,3 +130,7 @@ The optional stored mode avoids DEFLATE compression differences. The new default
 ## Preview Download Link Check v0.1.0 — source preview
 
 Verified exact README and receipt agreement across 22 prior supported rows, after adding the missing existing evidence and receipt links to one historical row. See [the replay](../source-previews/preview-download-link-check/v0.1.0/EVIDENCE.md).
+
+## Host Test Parity v0.1.0 — source preview
+
+Three saved Ubuntu, Windows and macOS archives from run 49177643438 contained the same 354 passing test IDs. See [the replay](../source-previews/host-test-parity/v0.1.0/EVIDENCE.md).
