@@ -1,6 +1,6 @@
 # Source preview downloads
 
-Choose a release and download its ZIP with the original filename. Check the SHA-256 against the receipt and follow the [verification recipe](RELEASE.md#download-and-verify-source). These are source bundles, not installable APKs.
+Choose a release and download its ZIP. If the browser changes the local filename, use the option in the verification recipe. Check the SHA-256 against the receipt and follow the [verification recipe](RELEASE.md#download-and-verify-source). These are source bundles, not installable APKs.
 
 The ZIP and guide links pin the release commit. The checksum and receipt links are relative to the checkout containing this index. This directory lists releases with modern receipts. [Older release links remain in the README](../README.md#published-source-previews).
 

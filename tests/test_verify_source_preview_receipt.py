@@ -181,3 +181,30 @@ class TrustedCheckout(unittest.TestCase):
         from verify_source_preview_receipt import trusted_inputs
         with self.assertRaises(ValueError):
             trusted_inputs(self.root,self.manifest,'../demo','0.1.0')
+
+
+class RenamedLocalDownload(unittest.TestCase):
+    setUp = ReceiptVerifier.setUp
+    write_receipt = ReceiptVerifier.write_receipt
+
+    def test_explicit_opt_in_preserves_identity(self):
+        renamed=self.archive.with_name('download (1).zip')
+        self.archive.rename(renamed)
+        digest=self.write_receipt()
+        with self.assertRaises(ValueError):
+            verify(self.receipt,digest,HEAD,self.sums,renamed)
+        result=verify(self.receipt,digest,HEAD,self.sums,renamed,accept_local_filename=True)
+        self.assertEqual(result['archive_sha256'],self.record['sha256'])
+
+    def test_renamed_archive_still_checks_exact_bytes(self):
+        renamed=self.archive.with_name('download (1).zip')
+        renamed.write_bytes(b'replacement')
+        with self.assertRaises(ValueError):
+            verify(self.receipt,self.write_receipt(),HEAD,self.sums,renamed,accept_local_filename=True)
+
+    def test_published_checksum_must_keep_canonical_name(self):
+        renamed=self.archive.with_name('download (1).zip')
+        self.archive.rename(renamed)
+        self.sums.write_text(self.record['sha256']+'  '+renamed.name+'\n',encoding='ascii')
+        with self.assertRaises(ValueError):
+            verify(self.receipt,self.write_receipt(),HEAD,self.sums,renamed,accept_local_filename=True)

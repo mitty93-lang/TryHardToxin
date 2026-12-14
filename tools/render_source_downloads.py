@@ -17,7 +17,7 @@ def render(root):
     receipts, archives = discovered(root)
     lines = ['# Source preview downloads',
              '',
-             'Choose a release and download its ZIP with the original filename. '
+             'Choose a release and download its ZIP. If the browser changes the local filename, use the option in the verification recipe. '
              'Check the SHA-256 against the receipt and follow the [verification recipe](RELEASE.md#download-and-verify-source). '
              'These are source bundles, not installable APKs.',
              '',

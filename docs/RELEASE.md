@@ -18,7 +18,7 @@ Maintain both compiled PC and signed native Android delivery tracks. The target 
 
 ## Download and verify source
 
-From the [source download index](SOURCE-PREVIEW-DOWNLOADS.md), download the ZIP, receipt and `SHA256SUMS` from the same row. Keep the original ZIP filename. The commit identifier is in the ZIP link. Obtain the receipt SHA-256 from a separately trusted checkout or independently authenticated record, not from an untrusted mirror. The verifier itself belongs in the trusted checkout.
+From the [source download index](SOURCE-PREVIEW-DOWNLOADS.md), download the ZIP, receipt and `SHA256SUMS` from the same row. Keep the original ZIP filename when possible. If your browser adds a suffix such as `(1)`, pass the actual path to `--archive` and add `--accept-local-filename`. Do not edit the checksum file. The commit identifier is in the ZIP link. Obtain the receipt SHA-256 from a separately trusted checkout or independently authenticated record, not from an untrusted mirror. The verifier itself belongs in the trusted checkout.
 
 ```text
 python tools/verify_source_preview_receipt.py --receipt receipt.json --receipt-sha256 TRUSTED_RECEIPT_SHA256 --expected-commit PINNED_ARTIFACT_COMMIT --checksums SHA256SUMS --archive ORIGINAL_SOURCE_PREVIEW.zip --extract-to verified-source

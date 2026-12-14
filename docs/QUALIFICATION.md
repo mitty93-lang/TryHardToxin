@@ -162,3 +162,7 @@ Verified a real published ZIP by project and version against an anchored checkou
 ## Download Registry Capacity v0.1.0 — source preview
 
 The existing preview registry and download renderer now accept a larger bounded archive history. The concrete replay verified all 30 supported receipts and 6,495 source file hashes. See [the evidence](../source-previews/download-registry-capacity/v0.1.0/EVIDENCE.md).
+
+## Renamed Source Download v0.1.0 — source preview
+
+Verified a browser-style renamed copy of a concrete public ZIP without relaxing the original receipt, canonical checksum name or file-hash checks. See [evidence](../source-previews/renamed-source-download/v0.1.0/EVIDENCE.md).

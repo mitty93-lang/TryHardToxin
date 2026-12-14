@@ -62,7 +62,7 @@ def materialize(archive, declared, destination):
                 shutil.copyfileobj(member, handle, length=65536)
 
 
-def verify(receipt_path, receipt_sha, expected_commit, sums_path, zip_path, *, extract_to=None):
+def verify(receipt_path, receipt_sha, expected_commit, sums_path, zip_path, *, extract_to=None, accept_local_filename=False):
     if not HEX.fullmatch(receipt_sha) or not HEAD_RE.fullmatch(expected_commit):
         raise ValueError("trusted receipt hash or expected commit invalid")
     raw = read_regular(receipt_path, MAX_RECEIPT)
@@ -75,7 +75,7 @@ def verify(receipt_path, receipt_sha, expected_commit, sums_path, zip_path, *, e
         receipt.get(k) for k in ("sha256", "version", "source_files", "bytes", "packaged_manifest_sha256"))
     if (receipt.get("channel") != "source-preview" or receipt.get("production_apk") is not False
             or receipt.get("artifact_commit") != expected_commit or loc is None
-            or loc.group(1) != zip_path.name
+            or (not accept_local_filename and loc.group(1) != zip_path.name)
             or not isinstance(version, str) or not SEMVER.fullmatch(version)
             or not loc.group(1).endswith(f"-v{version}-source-preview.zip")
             or type(count) is not int or not 1 <= count <= 2048
@@ -83,9 +83,10 @@ def verify(receipt_path, receipt_sha, expected_commit, sums_path, zip_path, *, e
             or not isinstance(sha, str) or not HEX.fullmatch(sha)
             or not isinstance(manifest_sha, str) or not HEX.fullmatch(manifest_sha)):
         raise ValueError("inconsistent receipt identity, source name or metadata")
+    canonical_name = loc.group(1)
     lines = read_regular(sums_path, 512).decode("ascii").splitlines()
     # Accept the two forms emitted by standard sha256sum; this product expects one package row.
-    if len(lines) != 1 or lines[0] not in (f"{sha}  {zip_path.name}", f"{sha} *{zip_path.name}"):
+    if len(lines) != 1 or lines[0] not in (f"{sha}  {canonical_name}", f"{sha} *{canonical_name}"):
         raise ValueError("published checksum row differs")
     archive = archive_path(zip_path, sha)
     if len(archive) != full_size:
@@ -146,6 +147,7 @@ def main(argv=None):
     p.add_argument("--manifest-sha256")
     p.add_argument("--preview", nargs=2, metavar=("SLUG","VERSION"))
     p.add_argument("--extract-to", type=Path, help="optional new directory for verified source bytes")
+    p.add_argument("--accept-local-filename", action="store_true", help="allow a browser-renamed ZIP without relaxing any byte checks")
     a = p.parse_args(argv)
     manual = (a.receipt, a.receipt_sha256, a.expected_commit, a.checksums)
     anchored = (a.trusted_checkout, a.manifest_sha256, a.preview)
@@ -153,7 +155,7 @@ def main(argv=None):
         p.error("choose all receipt arguments or all trusted checkout arguments")
     try:
         inputs = trusted_inputs(a.trusted_checkout, a.manifest_sha256, *a.preview) if all(anchored) else manual
-        report = verify(*inputs, a.archive, extract_to=a.extract_to)
+        report = verify(*inputs, a.archive, extract_to=a.extract_to, accept_local_filename=a.accept_local_filename)
     except MaterializationError as exc:
         print(str(exc), file=sys.stderr)
         return 2
