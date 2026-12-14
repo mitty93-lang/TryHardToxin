@@ -1,0 +1,18 @@
+{
+  "anchored_host_stages_replayed": 5,
+  "artifact_commit": "c4fb50823362215ffd34d15f868731b00f1385dd",
+  "bytes": 431032,
+  "channel": "source-preview",
+  "compression_runtime": "1.3.2",
+  "expected_parent": "eba49b94c605e95ba7e4b03677254f06d7e3580e",
+  "new_python_tests": 3,
+  "packaged_manifest_sha256": "5f7d4f89fb5775965e518f1c49412728b1ff82e0c61cd205e20ac0a01117b77e",
+  "production_apk": false,
+  "python_tests": 472,
+  "scheduled_slot_utc": "2026-12-14T12:41:03Z",
+  "sha256": "a3b0fa34b97b58c699011880696259dd33a1498af774d1fcb758183bebfaee84",
+  "source_files": 342,
+  "source_zip": "source-previews/anchored-host-qualification/TryHardToxin-anchored-host-qualification-v0.1.0-source-preview.zip",
+  "version": "0.1.0",
+  "wrong_anchor_rejected_before_stages": true
+}
