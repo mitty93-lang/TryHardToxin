@@ -218,3 +218,7 @@ Both runners passed all five host stages on paired source copies, but only the c
 ## Anchored Host Qualification v0.1.0 — source preview
 
 Verified failed preflight, all five anchored host stages and a final strict source check. See [evidence](../source-previews/anchored-host-qualification/v0.1.0/EVIDENCE.md).
+
+## Host Manifest Evidence v0.1.0 — source preview
+
+Verified the known source digest across five actual saved host stage logs and rejected a different expected digest. See [evidence](../source-previews/host-manifest-evidence/v0.1.0/EVIDENCE.md).

@@ -17,10 +17,12 @@ from verify_host_qualification import STAGES, inspect, verified_bytes
 LOG = b"private host-test diagnostic"
 
 
-def artifact(rows, all_pass, extras=(), tamper=None):
+def artifact(rows, all_pass, extras=(), tamper=None, *, anchor=None):
     buf = io.BytesIO()
     with zipfile.ZipFile(buf, "w") as arc:
-        arc.writestr("qualification.json", json.dumps({"stages": rows, "all_required_pass": all_pass}))
+        report={"stages": rows, "all_required_pass": all_pass}
+        if anchor is not None: report["source_manifest_sha256"]=anchor
+        arc.writestr("qualification.json", json.dumps(report))
         for row in rows:
             arc.writestr(row["log"], LOG if row["log"] != tamper else LOG + b"x")
         for name, data in extras:
@@ -101,3 +103,13 @@ class HostEvidence(unittest.TestCase):
                                          hashlib.sha256(raw).hexdigest()], capture_output=True, check=False)
                 self.assertEqual(result.returncode, expected)
                 self.assertNotIn(LOG, result.stdout)
+
+    def test_expected_source_manifest_matches_exactly(self):
+        anchor="1"*64
+        self.assertTrue(inspect(artifact(valid_rows(),True,anchor=anchor),anchor)["expected_manifest_matched"])
+        self.assertFalse(inspect(artifact(valid_rows(),True,anchor=anchor))["expected_manifest_matched"])
+        for raw in (artifact(valid_rows(),True),artifact(valid_rows(),True,anchor="2"*64)):
+            with self.assertRaises(ValueError): inspect(raw,anchor)
+
+    def test_invalid_recorded_anchor_is_not_legacy(self):
+        with self.assertRaises(ValueError): inspect(artifact(valid_rows(),True,anchor="invalid"))

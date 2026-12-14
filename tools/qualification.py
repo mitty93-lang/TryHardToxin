@@ -22,11 +22,13 @@ def hash_log(path):
     return digest.hexdigest()
 
 
-def checkpoint(out, records, planned, *, active=None, state="running"):
+def checkpoint(out, records, planned, *, active=None, state="running", manifest_sha256=None):
     result = {"stages": records.copy(), "planned_stages": planned,
               "active_stage": active, "state": state,
               "all_required_pass": state == "completed" and len(records) == len(planned)
               and all(row["result"] == "pass" for row in records)}
+    if manifest_sha256 is not None:
+        result["source_manifest_sha256"]=manifest_sha256
     tmp = out / "qualification.tmp"
     with tmp.open("w", encoding="utf-8") as f:
         json.dump(result, f, indent=2)
@@ -37,8 +39,10 @@ def checkpoint(out, records, planned, *, active=None, state="running"):
     return result
 
 
-def execute(stages, out, cwd=ROOT, runner=subprocess.run, *, env=None):
+def execute(stages, out, cwd=ROOT, runner=subprocess.run, *, env=None, manifest_sha256=None):
     """Stages are trusted local argv lists, never instructions from threat feeds."""
+    if manifest_sha256 is not None and not re.fullmatch(r"[0-9a-f]{64}",manifest_sha256):
+        raise ValueError("invalid source manifest digest")
     stages = tuple(stages)
     names = [name for name, _, _ in stages]
     if (not names or any(not isinstance(name, str) or not re.fullmatch(r"[a-z][a-z0-9-]{0,63}", name)
@@ -48,9 +52,9 @@ def execute(stages, out, cwd=ROOT, runner=subprocess.run, *, env=None):
     out = Path(out).resolve()
     out.mkdir(parents=True, exist_ok=False)
     records = []
-    checkpoint(out, records, names)
+    checkpoint(out, records, names, manifest_sha256=manifest_sha256)
     for name, argv, timeout in stages:
-        checkpoint(out, records, names, active=name)
+        checkpoint(out, records, names, active=name, manifest_sha256=manifest_sha256)
         log = out / (name + ".log")
         row = {"stage": name, "result": "incomplete", "exit_code": None}
         interrupted = False
@@ -69,10 +73,10 @@ def execute(stages, out, cwd=ROOT, runner=subprocess.run, *, env=None):
         row["sha256"] = hash_log(log)
         records.append(row)
         if interrupted:
-            return checkpoint(out, records, names, state="interrupted")
+            return checkpoint(out, records, names, state="interrupted", manifest_sha256=manifest_sha256)
         if len(records) == len(stages):
-            return checkpoint(out, records, names, state="completed")
-        checkpoint(out, records, names)
+            return checkpoint(out, records, names, state="completed", manifest_sha256=manifest_sha256)
+        checkpoint(out, records, names, manifest_sha256=manifest_sha256)
     raise AssertionError("nonempty qualification plan did not complete")
 
 
@@ -111,7 +115,7 @@ def main():
     with tempfile.TemporaryDirectory(prefix="tht-python-cache-") as cache:
         env=os.environ.copy()
         env["PYTHONPYCACHEPREFIX"]=cache
-        result=execute(stages,a.out,env=env)
+        result=execute(stages,a.out,env=env,**({"manifest_sha256":a.manifest_sha256} if a.manifest_sha256 else {}))
     for row in result['stages']:
         print(row['stage'] + ': ' + row['result'])
     print('Evidence:', a.out)

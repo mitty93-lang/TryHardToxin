@@ -56,7 +56,7 @@ def checkpoint_state(report, rows):
     return state
 
 
-def inspect(raw):
+def inspect(raw, expected_manifest=None):
     with zipfile.ZipFile(io.BytesIO(raw)) as arc:
         members = {}
         for item in arc.infolist():
@@ -71,6 +71,12 @@ def inspect(raw):
             raise ValueError("missing or oversized evidence")
         with arc.open(members["qualification.json"]) as report_file:
             report = read_object(report_file.read(MAX_REPORT + 1))
+        anchor = report.get("source_manifest_sha256")
+        if "source_manifest_sha256" in report and (not isinstance(anchor,str) or not HEX.fullmatch(anchor)):
+            raise ValueError("invalid recorded source manifest digest")
+        if expected_manifest is not None and (not HEX.fullmatch(expected_manifest) or
+                                              anchor is None or not hmac.compare_digest(anchor,expected_manifest)):
+            raise ValueError("saved evidence does not bind the expected source manifest")
         rows = report.get("stages")
         all_pass = report.get("all_required_pass")
         if not isinstance(rows, list) or not 0 <= len(rows) <= len(STAGES) or type(all_pass) is not bool:
@@ -106,6 +112,7 @@ def inspect(raw):
             "verified_logs": len(states), "checkpoint_state": checkpoint, "stages": {s: states.get(s, "unrecorded") for s in STAGES},
             "complete_record_set": len(states) == len(STAGES),
             "outcome": "verified_pass" if coherent else "verified_review",
+            **({"source_manifest_sha256":anchor,"expected_manifest_matched":expected_manifest is not None} if anchor else {}),
             "production_qualified": False}
 
 
@@ -113,9 +120,10 @@ def main(argv=None):
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("archive", type=Path)
     p.add_argument("--expect-sha256", required=True)
+    p.add_argument("--expect-manifest-sha256",help="required independently trusted source manifest digest recorded by the host run")
     a = p.parse_args(argv)
     try:
-        result = inspect(verified_bytes(a.archive, a.expect_sha256))
+        result = inspect(verified_bytes(a.archive, a.expect_sha256), a.expect_manifest_sha256)
     except (OSError, ValueError, EOFError, zipfile.BadZipFile, zlib.error, RuntimeError,
             NotImplementedError, RecursionError):
         print("Evidence could not be verified. Check the trusted archive hash and saved host reports.", file=sys.stderr)

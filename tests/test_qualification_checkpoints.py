@@ -172,3 +172,16 @@ class QualificationManifestPreflight(unittest.TestCase):
                 self.assertEqual(main(),0)
                 inspect_mock.assert_called_once_with(qualification.ROOT,'1'*64,strict_tree=True)
                 self.assertEqual(execute_mock.call_args.args[0][-1][1][-3:],['--manifest-sha256','1'*64,'--strict-tree'])
+
+
+class AnchoredCheckpointEvidence(unittest.TestCase):
+    def test_all_checkpoint_states_keep_the_exact_anchor(self):
+        with tempfile.TemporaryDirectory() as temp:
+            out=Path(temp)/'evidence'
+            anchor='a'*64
+            def runner(argv,**kw):
+                active=json.loads((out/'qualification.json').read_text(encoding='utf-8'))
+                self.assertEqual(active['source_manifest_sha256'],anchor)
+                return subprocess.CompletedProcess(argv,0)
+            result=execute([('one',['benign'],5)],out,runner=runner,manifest_sha256=anchor)
+            self.assertEqual(result['source_manifest_sha256'],anchor)
