@@ -242,3 +242,7 @@ Reproduce a saved source-preview ZIP without running its contents. See the [comm
 ## Preview Checksum Export v0.1.0
 
 Export verified modern ZIP checksums for a second offline directory or archive mirror. See the [command](../source-previews/preview-checksum-export/v0.1.0/README.md).
+
+## Qualification Retry Review v0.1.0
+
+Compare two attempt-specific GitHub job exports for one exact qualification run. See the [command](../source-previews/qualification-retry-review/v0.1.0/README.md).
