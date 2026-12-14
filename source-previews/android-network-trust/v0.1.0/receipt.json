@@ -1,0 +1,17 @@
+{
+  "artifact_commit": "90306d2a9cbfb2c06466e71de38659d3656d5d8b",
+  "bytes": 476078,
+  "channel": "source-preview",
+  "compression_runtime": "1.4",
+  "expected_parent": "0e7dc43c97f7f11f0a2343c9d86e0f84196830af",
+  "new_python_tests": 3,
+  "offline_manifest_network_policy_verified": true,
+  "packaged_manifest_sha256": "34781f35d673ad7ee432398e1396824ea1cc4cb5d5d4172061c001645f7574a1",
+  "production_apk": false,
+  "python_tests": 503,
+  "scheduled_slot_utc": "2026-12-14T17:41:03Z",
+  "sha256": "2cfc019429e0d42d4e894345a18c80f375de2a5e5005335e7397ea86a2e80012",
+  "source_files": 395,
+  "source_zip": "source-previews/android-network-trust/TryHardToxin-android-network-trust-v0.1.0-source-preview.zip",
+  "version": "0.1.0"
+}
