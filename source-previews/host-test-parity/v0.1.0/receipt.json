@@ -1,0 +1,19 @@
+{
+  "artifact_commit": "5acdbf4af1be85f5d1bcf3aa8d4d7cd0246feed2",
+  "bytes": 351107,
+  "channel": "source-preview",
+  "compression_runtime": "1.3.2",
+  "expected_parent": "8953aa12782c0313cff3ce3aa9ecf19c26152231",
+  "fixed_windows_fixture_run": 49220837351,
+  "new_python_tests": 8,
+  "packaged_manifest_sha256": "a066365e30172ae1ccc5f175ed867e9ddbb6991f695267a9b8920ce08d2f3eef",
+  "prior_cases_per_host": 354,
+  "prior_hosts_verified": 3,
+  "production_apk": false,
+  "python_tests": 400,
+  "recovery_for_slot_utc": "2026-12-14T02:11:03Z",
+  "sha256": "f155f773bffbfb6eee4c0d108f104c21231bc6fc572b2ecc2e8c276b72b7342a",
+  "source_files": 265,
+  "source_zip": "source-previews/host-test-parity/TryHardToxin-host-test-parity-v0.1.0-source-preview.zip",
+  "version": "0.1.0"
+}
