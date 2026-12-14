@@ -1,0 +1,17 @@
+{
+  "artifact_commit": "2171c380955ba8e5f491b2244bfc0088f95804e2",
+  "authenticated_control_replays": 3,
+  "bytes": 400896,
+  "channel": "source-preview",
+  "compression_runtime": "1.3.2",
+  "expected_parent": "7efd6570f321f49b37073e5f1ee5c41a01a65903",
+  "new_python_tests": 3,
+  "packaged_manifest_sha256": "f942f642d12640a47ad1a4c51b5a44e637b5517631260fc18da5c68fcefa73f6",
+  "production_apk": false,
+  "python_tests": 446,
+  "scheduled_slot_utc": "2026-12-14T08:11:03Z",
+  "sha256": "acb3592e050d195806af3fee59d17fbd201020e09f765f13fdce187394330bd6",
+  "source_files": 312,
+  "source_zip": "source-previews/archived-control-comparison/TryHardToxin-archived-control-comparison-v0.1.0-source-preview.zip",
+  "version": "0.1.0"
+}
