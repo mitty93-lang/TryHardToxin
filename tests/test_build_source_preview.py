@@ -21,11 +21,11 @@ class SourcePreviewPackagerTest(unittest.TestCase):
         (self.src / 'a.txt').write_bytes(b'example')
         self.sha = hashlib.sha256(b'example').hexdigest()
 
-    def make(self, name, rows=None, raw=None):
+    def make(self, name, rows=None, raw=None, flags=()):
         self.manifest.write_bytes(raw or json.dumps(rows if rows is not None else
                                                    {'a.txt': self.sha}).encode())
         output = self.parent / name
-        p = subprocess.run([sys.executable, CLI, self.src, output],
+        p = subprocess.run([sys.executable, CLI, self.src, output, *flags],
                            capture_output=True, text=True)
         return p, output
 
@@ -74,3 +74,25 @@ class SourcePreviewPackagerTest(unittest.TestCase):
         r, p = self.make('invalid.zip', {'link.txt': self.sha})
         self.assertEqual(r.returncode, 2)
         self.assertFalse(p.exists())
+
+    def test_stored_reproducibility_and_metadata(self):
+        a, first = self.make('stored-first.zip', flags=('--stored',))
+        b, second = self.make('stored-second.zip', flags=('--stored',))
+        self.assertEqual((a.returncode, b.returncode), (0, 0), a.stderr+b.stderr)
+        self.assertEqual(first.read_bytes(), second.read_bytes())
+        report = json.loads(a.stdout)
+        self.assertEqual(report['compression'], 'stored')
+        self.assertIsNone(report['compression_runtime'])
+        with zipfile.ZipFile(first) as archive:
+            for entry in archive.infolist():
+                self.assertEqual(entry.compress_type, zipfile.ZIP_STORED)
+                self.assertEqual(entry.file_size, entry.compress_size)
+
+    def test_stored_never_overwrites_or_skips_digest(self):
+        existing = self.parent / 'existing.zip'
+        existing.write_bytes(b'preserved')
+        a, _ = self.make(existing.name, flags=('--stored',))
+        b, absent = self.make('invalid.zip', {'a.txt': '0'*64}, flags=('--stored',))
+        self.assertEqual((a.returncode, b.returncode), (2, 2))
+        self.assertEqual(existing.read_bytes(), b'preserved')
+        self.assertFalse(absent.exists())

@@ -255,7 +255,8 @@
         "tools/verify_host_qualification.py",
         "docs/HOST-CHECKPOINT-EVIDENCE-VERIFY.md",
         "tools/verify_jvm_policy_evidence.py",
-        "docs/JVM-POLICY-EVIDENCE-VERIFY.md"
+        "docs/JVM-POLICY-EVIDENCE-VERIFY.md",
+        "tools/build_source_preview.py"
       ]
     }
   ]

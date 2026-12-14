@@ -44,7 +44,7 @@ def read_regular(root, name):
     return data
 
 
-def archive_bytes(root):
+def archive_bytes(root, *, stored=False):
     if root.is_symlink() or not root.is_dir():
         raise ValueError("source root must be a real directory")
     root = root.resolve()
@@ -60,7 +60,8 @@ def archive_bytes(root):
         folded.add(name.casefold())
     out = io.BytesIO()
     total = len(raw)
-    with zipfile.ZipFile(out, "w", compression=zipfile.ZIP_DEFLATED, compresslevel=9) as archive:
+    method = zipfile.ZIP_STORED if stored else zipfile.ZIP_DEFLATED
+    with zipfile.ZipFile(out, "w", compression=method, compresslevel=9) as archive:
         for name in sorted([*manifest, MANIFEST]):
             data = raw if name == MANIFEST else read_regular(root, name)
             if name != MANIFEST and hashlib.sha256(data).hexdigest() != manifest[name]:
@@ -72,7 +73,7 @@ def archive_bytes(root):
             item = zipfile.ZipInfo(name, (1980, 1, 1, 0, 0, 0))
             item.create_system = 3
             item.external_attr = 0o100644 << 16
-            archive.writestr(item, data, compress_type=zipfile.ZIP_DEFLATED, compresslevel=9)
+            archive.writestr(item, data, compress_type=method, compresslevel=9)
     return out.getvalue(), len(manifest)
 
 
@@ -80,12 +81,13 @@ def main(argv=None):
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("source_root", type=Path)
     p.add_argument("output_zip", type=Path)
+    p.add_argument("--stored", action="store_true", help="write without a DEFLATE runtime dependency")
     a = p.parse_args(argv)
     if a.output_zip.suffix.lower() != ".zip":
         p.error("destination must have a .zip extension")
     created = False
     try:
-        data, count = archive_bytes(a.source_root)
+        data, count = archive_bytes(a.source_root, stored=a.stored)
         with a.output_zip.open("xb") as stream:
             created = True
             stream.write(data)
@@ -99,7 +101,8 @@ def main(argv=None):
         return 2
     print(json.dumps({"source_files": count, "archive_bytes": len(data),
                       "sha256": hashlib.sha256(data).hexdigest(),
-                      "compression_runtime": zlib.ZLIB_RUNTIME_VERSION}, indent=2))
+                      "compression_runtime": None if a.stored else zlib.ZLIB_RUNTIME_VERSION,
+                      "compression": "stored" if a.stored else "deflate"}, indent=2))
     return 0
 
 

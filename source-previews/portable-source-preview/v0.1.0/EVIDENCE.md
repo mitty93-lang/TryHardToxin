@@ -1,0 +1,3 @@
+# Portable Source Preview qualification
+
+Replayed from the exact public source ZIP for JVM Policy Evidence Verify at commit 883453efb7a0d4c5f648493ac0cbd63ac151ed75. Its 252 declared files rebuilt byte-identically in default mode: 338,102 bytes, SHA-256 `416ac1c1b24916281c1a60f64731264985023c7be97fea92df5638e921831d9d`. Stored mode produced 789,796 bytes, SHA-256 `e9e08337461df4d8a6bd988482e9eab1a59545376b43f3f8d3739a328b5e0120`. The added tests check deterministic repeated stored output, exact ZIP member compression metadata, collision preservation, and digest rejection. The release ZIP itself uses the existing compressed format.

@@ -122,3 +122,7 @@ Verified the old anchored checkout and repaired one missing historical checksum 
 ## JVM Policy Evidence Verify v0.1.0 — source preview
 
 Verified the 285-byte official saved JVM artifact from exact run 49183944732, compiler output empty and 13/13 recorded assertions. See [replay evidence](../source-previews/jvm-policy-evidence-verify/v0.1.0/EVIDENCE.md).
+
+## Portable Source Preview v0.1.0 — source preview
+
+The optional stored mode avoids DEFLATE compression differences. The new default builder reproduced the original 338,102-byte archive exactly from the downloaded package. See [evidence](../source-previews/portable-source-preview/v0.1.0/EVIDENCE.md).
