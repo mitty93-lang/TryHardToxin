@@ -234,3 +234,7 @@ Compare two trusted saved host qualification archives without exposing log text.
 ## Preview Catalogue Comparison v0.1.0
 
 Compare verified modern archive bindings between saved offline checkouts before distributing a revised index. See the [usage guide](../source-previews/preview-catalogue-compare/v0.1.0/README.md).
+
+## Preview Rebuild Check v0.1.0
+
+Reproduce a saved source-preview ZIP without running its contents. See the [command](../source-previews/preview-rebuild-check/v0.1.0/README.md).
