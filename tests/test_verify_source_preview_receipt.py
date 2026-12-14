@@ -142,3 +142,42 @@ class ReceiptMaterialization(unittest.TestCase):
             with self.assertRaises(ValueError):
                 materialize(b'',names,target)
             self.assertFalse(target.exists())
+
+
+class TrustedCheckout(unittest.TestCase):
+    def setUp(self):
+        temp=tempfile.TemporaryDirectory()
+        self.addCleanup(temp.cleanup)
+        self.root=Path(temp.name)
+        self.rel='source-previews/demo/v0.1.0/receipt.json'
+        f=self.root / self.rel
+        f.parent.mkdir(parents=True)
+        f.write_text(json.dumps({'version':'0.1.0','artifact_commit':HEAD,
+                      'source_zip':'source-previews/demo/TryHardToxin-demo-v0.1.0-source-preview.zip'}),encoding='ascii')
+        self.hash=sha(f.read_bytes())
+        (f.parent.parent/'SHA256SUMS').write_bytes(b'present')
+        data=json.dumps({self.rel:self.hash}).encode()
+        (self.root/'SOURCE-SHA256.json').write_bytes(data)
+        self.manifest=sha(data)
+
+    def test_exact_checkout_identity(self):
+        from verify_source_preview_receipt import trusted_inputs
+        receipt,digest,head,sums=trusted_inputs(self.root,self.manifest,'demo','0.1.0')
+        self.assertEqual(receipt,self.root.resolve()/self.rel)
+        self.assertEqual((digest,head,sums.name),(self.hash,HEAD,'SHA256SUMS'))
+
+    def test_manifest_not_trusted(self):
+        from verify_source_preview_receipt import trusted_inputs
+        with self.assertRaises(ValueError):
+            trusted_inputs(self.root,'0'*64,'demo','0.1.0')
+
+    def test_receipt_bytes_changed(self):
+        from verify_source_preview_receipt import trusted_inputs
+        (self.root/self.rel).write_bytes(b'{}')
+        with self.assertRaises(ValueError):
+            trusted_inputs(self.root,self.manifest,'demo','0.1.0')
+
+    def test_no_unconfined_slug(self):
+        from verify_source_preview_receipt import trusted_inputs
+        with self.assertRaises(ValueError):
+            trusted_inputs(self.root,self.manifest,'../demo','0.1.0')

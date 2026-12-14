@@ -24,4 +24,10 @@ From the [source download index](SOURCE-PREVIEW-DOWNLOADS.md), download the ZIP,
 python tools/verify_source_preview_receipt.py --receipt receipt.json --receipt-sha256 TRUSTED_RECEIPT_SHA256 --expected-commit PINNED_ARTIFACT_COMMIT --checksums SHA256SUMS --archive ORIGINAL_SOURCE_PREVIEW.zip --extract-to verified-source
 ```
 
+With a trusted full checkout, use its independently trusted manifest SHA-256 and select the release by slug and version instead:
+
+```text
+python tools/verify_source_preview_receipt.py --trusted-checkout . --manifest-sha256 TRUSTED_MANIFEST_SHA256 --preview PREVIEW_SLUG VERSION --archive ORIGINAL_SOURCE_PREVIEW.zip --extract-to verified-source
+```
+
 On success, the archive lands in the new `verified-source` directory. To check it again after moving or copying files, run `python tools/source_integrity.py` from that directory. Leave out `--extract-to` if you need verification without writing. These source packages do not install Android software and contain no production APK.

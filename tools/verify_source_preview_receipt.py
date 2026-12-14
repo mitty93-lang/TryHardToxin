@@ -18,6 +18,7 @@ from audit_source_preview_changes import MAX_ARCHIVE, archive_path, check_archiv
 from build_source_preview import MANIFEST
 from check_hardening import HEX, read_object
 from review_qualification_run_binding import HEAD_RE
+from source_integrity import MAX_MANIFEST, measure, parse
 
 MAX_RECEIPT = 64 * 1024
 SEMVER = re.compile(r"(?:0|[1-9][0-9]{0,5})(?:\.(?:0|[1-9][0-9]{0,5})){2}")
@@ -107,17 +108,52 @@ def verify(receipt_path, receipt_sha, expected_commit, sums_path, zip_path, *, e
             "production_qualified": False}
 
 
+def trusted_inputs(root, manifest_sha, slug, version):
+    if root.is_symlink() or not root.is_dir() or not HEX.fullmatch(manifest_sha):
+        raise ValueError("invalid trusted checkout or manifest digest")
+    if not re.fullmatch(r"[a-z0-9][a-z0-9-]{0,90}", slug) or not SEMVER.fullmatch(version):
+        raise ValueError("invalid preview slug or version")
+    root = root.resolve()
+    _, raw = measure(root, MANIFEST, MAX_MANIFEST, capture=True)
+    if not hmac.compare_digest(hashlib.sha256(raw).hexdigest(), manifest_sha):
+        raise ValueError("trusted manifest digest differs")
+    index = parse(raw)
+    parent = f"source-previews/{slug}"
+    rel = f"{parent}/v{version}/receipt.json"
+    _, data = measure(root, rel, MAX_RECEIPT, capture=True)
+    digest = hashlib.sha256(data).hexdigest()
+    if not hmac.compare_digest(digest, index.get(rel, "")):
+        raise ValueError("receipt is missing from, or differs from, the trusted manifest")
+    row = read_object(data)
+    source = row.get("source_zip")
+    if (row.get("version") != version or not isinstance(source,str)
+            or not PATH_RE.fullmatch(source) or source.rsplit("/",1)[0] != parent or
+            not isinstance(row.get("artifact_commit"),str)):
+        raise ValueError("receipt does not identify the selected preview")
+    sums = f"{parent}/SHA256SUMS"
+    measure(root, sums, 512)
+    return root/rel, digest, row["artifact_commit"], root/sums
+
+
 def main(argv=None):
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("--receipt", required=True, type=Path)
-    p.add_argument("--receipt-sha256", required=True)
-    p.add_argument("--expected-commit", required=True)
-    p.add_argument("--checksums", required=True, type=Path)
+    p.add_argument("--receipt", type=Path)
+    p.add_argument("--receipt-sha256")
+    p.add_argument("--expected-commit")
+    p.add_argument("--checksums", type=Path)
     p.add_argument("--archive", required=True, type=Path)
+    p.add_argument("--trusted-checkout", type=Path)
+    p.add_argument("--manifest-sha256")
+    p.add_argument("--preview", nargs=2, metavar=("SLUG","VERSION"))
     p.add_argument("--extract-to", type=Path, help="optional new directory for verified source bytes")
     a = p.parse_args(argv)
+    manual = (a.receipt, a.receipt_sha256, a.expected_commit, a.checksums)
+    anchored = (a.trusted_checkout, a.manifest_sha256, a.preview)
+    if not (all(manual) and not any(anchored) or all(anchored) and not any(manual)):
+        p.error("choose all receipt arguments or all trusted checkout arguments")
     try:
-        report = verify(a.receipt, a.receipt_sha256, a.expected_commit, a.checksums, a.archive, extract_to=a.extract_to)
+        inputs = trusted_inputs(a.trusted_checkout, a.manifest_sha256, *a.preview) if all(anchored) else manual
+        report = verify(*inputs, a.archive, extract_to=a.extract_to)
     except MaterializationError as exc:
         print(str(exc), file=sys.stderr)
         return 2

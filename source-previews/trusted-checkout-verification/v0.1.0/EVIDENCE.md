@@ -1,0 +1,3 @@
+# Trusted Checkout Verification qualification
+
+Used the canonical full checkout at 1b33c55296310f79ac101e9c9bdd9fb37b168f5c to verify and unpack its published Source Download Index ZIP, then checked all 289 files again from the new directory. ZIP digest: `0eb5cb9d9654c80d52d275fb01e7615cc80b44bf3cefdb23ff0aa1bba843242c`. The source manifest digest, selected receipt hash, immutable artifact commit, checksum row, ZIP bytes and each archived file digest were checked. Four regression tests exercise the selector, false trust anchor, changed receipt bytes and unconfined slug. Only source was handled.

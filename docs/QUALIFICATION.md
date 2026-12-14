@@ -154,3 +154,7 @@ The enhanced receipt command unpacked 280 verified files from the preceding publ
 ## Source Download Index v0.1.0 — source preview
 
 Generated a linked download page from 28 prior receipts and updated the public release channel wording. See [the replay](../source-previews/source-download-index/v0.1.0/EVIDENCE.md).
+
+## Trusted Checkout Verification v0.1.0 — source preview
+
+Verified a real published ZIP by project and version against an anchored checkout. See [evidence](../source-previews/trusted-checkout-verification/v0.1.0/EVIDENCE.md).
