@@ -1,0 +1,17 @@
+{
+  "actual_archive_checksums_verified": 50,
+  "artifact_commit": "fca917d077fc7243be5e00ebd68bf17fa6fe7d35",
+  "bytes": 455001,
+  "channel": "source-preview",
+  "compression_runtime": "1.4",
+  "expected_parent": "e82453290df5f47ac26132673e7e353dbf4f73a2",
+  "new_python_tests": 3,
+  "packaged_manifest_sha256": "3f1d20361aec589f7b5904e667ff48934cb78f9743cd580c7ce87cc1156dad39",
+  "production_apk": false,
+  "python_tests": 490,
+  "scheduled_slot_utc": "2026-12-14T15:41:03Z",
+  "sha256": "8140ee1cb41403e92cfd56d98a2d7da404ecd4a28849c3229645e1dbb71470df",
+  "source_files": 370,
+  "source_zip": "source-previews/preview-checksum-export/TryHardToxin-preview-checksum-export-v0.1.0-source-preview.zip",
+  "version": "0.1.0"
+}
