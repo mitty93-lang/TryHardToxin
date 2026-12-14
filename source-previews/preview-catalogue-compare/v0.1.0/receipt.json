@@ -1,0 +1,17 @@
+{
+  "actual_catalogues_verified": true,
+  "artifact_commit": "b8cea01894a5a867bfb588bcd3fd142b41b990b9",
+  "bytes": 446853,
+  "channel": "source-preview",
+  "compression_runtime": "1.4",
+  "expected_parent": "5de6e93dd8d9011d2d8681c8544d0d954a107902",
+  "new_python_tests": 3,
+  "packaged_manifest_sha256": "376e74c524411a068d8e7e6bc0e045f2d62ce7db6d967af2447bf03ac6e90449",
+  "production_apk": false,
+  "python_tests": 484,
+  "scheduled_slot_utc": "2026-12-14T14:41:03Z",
+  "sha256": "94dfdc975e8d4864094e188947063aed8a340336ba55dc969a062b498d5e1fa3",
+  "source_files": 360,
+  "source_zip": "source-previews/preview-catalogue-compare/TryHardToxin-preview-catalogue-compare-v0.1.0-source-preview.zip",
+  "version": "0.1.0"
+}
