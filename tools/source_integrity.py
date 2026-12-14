@@ -2,6 +2,7 @@
 """Check the exact hashes of declared, portable regular source files."""
 # SPDX-License-Identifier: MIT
 # Adam Joseph Rivers, CEO & Founder, Synthicsoft Labs LLC
+import argparse
 import hashlib
 import hmac
 import json
@@ -94,30 +95,61 @@ def measure(root, path, limit, capture=False):
     return total, bytes(result) if capture else result.hexdigest()
 
 
-def verify(root):
+def inspect(root, manifest_sha256=None):
     root = Path(root).resolve()
     _, raw = measure(root, MANIFEST, MAX_MANIFEST, capture=True)
+    digest = hashlib.sha256(raw).hexdigest()
+    if manifest_sha256 is not None and (not HEX.fullmatch(manifest_sha256) or
+                                        not hmac.compare_digest(digest, manifest_sha256)):
+        raise ValueError("manifest differs from expected SHA-256")
     declared = parse(raw)
-    errors = []
+    failures = []
+    categories = {"missing": 0, "unreadable_or_outside_limits": 0, "digest_mismatch": 0}
     remaining = MAX_TOTAL
     for name, expected in sorted(declared.items()):
+        issue = None
         try:
             n, got = measure(root, name, min(remaining, MAX_FILE))
             remaining -= n
             if not hmac.compare_digest(got, expected):
-                errors.append(name)
+                issue = "digest_mismatch"
+        except FileNotFoundError:
+            issue = "missing"
         except (OSError, ValueError, RuntimeError):
-            errors.append(name)
-    return len(declared), errors
+            issue = "unreadable_or_outside_limits"
+        if issue:
+            categories[issue] += 1
+            failures.append({"path": name, "result": issue})
+    return {"schema": 1, "manifest_sha256": digest, "manifest_anchored": manifest_sha256 is not None,
+            "declared_files": len(declared), "verified_files": len(declared)-len(failures),
+            "counts": categories, "failures": failures,
+            "outcome": "verified" if not failures else "review"}
+
+
+def verify(root):
+    result = inspect(root)
+    return result["declared_files"], [row["path"] for row in result["failures"]]
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--root", type=Path, default=ROOT, help="target source-only folder")
+    parser.add_argument("--manifest-sha256", help="independently trusted digest of SOURCE-SHA256.json")
+    parser.add_argument("--json", action="store_true", help="emit a portable verification report")
+    args = parser.parse_args(argv)
+    try:
+        result = inspect(args.root, args.manifest_sha256)
+    except (OSError, ValueError, RuntimeError, RecursionError):
+        print("Source integrity unavailable: check the manifest format, trust anchor, and path declarations.", file=sys.stderr)
+        return 2
+    if args.json:
+        print(json.dumps(result, indent=2))
+    else:
+        print(f'{result["verified_files"]}/{result["declared_files"]} declared source files verified')
+        for failure in result["failures"]:
+            print("Requires review:", failure["path"])
+    return 0 if result["outcome"] == "verified" else 2
 
 
 if __name__ == "__main__":
-    try:
-        count, errors = verify(ROOT)
-    except (OSError, ValueError, RuntimeError, RecursionError):
-        print("Source integrity unavailable: check the manifest format and path declarations.", file=sys.stderr)
-        raise SystemExit(2) from None
-    print(f"{count - len(errors)}/{count} declared source files verified")
-    for name in errors:
-        print("Requires review:", name)
-    raise SystemExit(2 if errors else 0)
+    raise SystemExit(main())

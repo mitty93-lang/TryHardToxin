@@ -194,3 +194,7 @@ Replayed three exact canonical emulator inventories in counts-only mode. See [ev
 ## Archived Network Policy v0.1.0 — source preview
 
 Replayed six reported policy transitions across three authenticated canonical emulator archives. See [evidence](../source-previews/archived-network-policy/v0.1.0/EVIDENCE.md).
+
+## Source Integrity Report v0.1.0 — source preview
+
+Verified 321 files from the preceding independently retrieved source preview using a pinned manifest and portable JSON report. See [evidence](../source-previews/source-integrity-report/v0.1.0/EVIDENCE.md).
