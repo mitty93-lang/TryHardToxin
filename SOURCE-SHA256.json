@@ -49,7 +49,7 @@
   "docs/PRIVATE-SAFE-AUDIT-BATCH.md": "76b6b495209c350b676f877977210ea70051aa27623175d4b709ee953387e8a5",
   "docs/QUALIFICATION-DELIVERY-AUDIT.md": "e39bddf922b18aa57c26d484dc00037196f96f4a49b9f96158eea0629572c305",
   "docs/QUALIFICATION-EVIDENCE-RETENTION.md": "f6e977f27ab8844fc6afd5be5f80017e09f2196916ed501a6a2b4e15d267bacc",
-  "docs/QUALIFICATION.md": "edc2ca84e243c5466606a904b47dc548ed58c942f0152064d1f987f72de2d56d",
+  "docs/QUALIFICATION.md": "a9872be128941463ae1b3d64a0a9aac6397d4a7369089e4e1b692a572527277a",
   "docs/RELEASE.md": "e71d239745fe767c0e9a3500989f5da1fab388a7ea0a9af2bafe40efc590d203",
   "docs/REQUIREMENTS-DOCUMENTATION-PARITY.md": "9ee73564f47294b31c9a993dabf0d0a43436d5d903a008bad2f4e28830c3198b",
   "docs/REQUIREMENTS.md": "71ec103091d0d0ccf0a5ad4f0595dc8a676008156e33004311384cea16b75f30",
@@ -134,6 +134,8 @@
   "source-previews/android-webview-review/v0.1.0/EVIDENCE.md": "a40b94a36fa81229db45ddd120e8f83941565e985a356f4c8d8a13232ea17640",
   "source-previews/android-webview-review/v0.1.0/README.md": "3f6964600c360c538b26ae60814762b5aabf17d549240bb2794c24bf0a2c6cbf",
   "source-previews/android-webview-review/v0.1.0/receipt.json": "8192686a47fd57f448acc8b1d6fd4e496507ac9baf40b72eec98a295709d96be",
+  "source-previews/download-registry-capacity/v0.1.0/EVIDENCE.md": "06c13d39f5197b91c76f547b2d6db26324acd3d170b55f787e2e0c5ff467e4b3",
+  "source-previews/download-registry-capacity/v0.1.0/README.md": "697861bf11648a8828da3581fd4be6d212510321c51596ca71cde88d8a6250ee",
   "source-previews/emulator-apk-evidence-match/v0.1.0/EVIDENCE.md": "4331e8187763d3488e30055581604fefbd6e3f4206f047f82dc2aba4560becf1",
   "source-previews/emulator-apk-evidence-match/v0.1.0/README.md": "afb1b883c799b5b90fa6eb52a328e45e8cea1a578c0394406d37d916be7174e8",
   "source-previews/emulator-apk-evidence-match/v0.1.0/receipt.json": "94aebb24fc570dccec3d31c8494c1c39f282c30c0f1a93593e6fd442fc0315af",
@@ -226,6 +228,7 @@
   "tests/test_jvm_policy_evidence.py": "4d1003c542fe04d1024c82e4f633c2e7c4ba2ea34a3b971aa02493cf5d026d57",
   "tests/test_pipeline.py": "cd04ff5ce5e7807ba7f7b9f44002c6d6c36fda008c6a3ec7a7076ed5577ef02c",
   "tests/test_qualification_checkpoints.py": "15b6e7c4f7bb066db9132e0326b2371cb660e228b9a763637dd18d397d7fbd3f",
+  "tests/test_registry_discovery_scale.py": "48943e8f208578dadcf8533a12c1fa5a81a3dab6f04d563d0a4fa941682fd520",
   "tests/test_regression.py": "97dfd95629f92e646a049448266867a0ec0676401d572ac90646e1ad3168d43c",
   "tests/test_render_source_downloads.py": "f51f583af71988e25b11ce39f0c9ed483d14dc6b71df47d2c8d29c973afafc84",
   "tests/test_replay_android_audit_findings.py": "2d7372a1c41727ce97c756ede0248c7de7812c51b41a52dbea5f48d63f723544",
@@ -290,6 +293,6 @@
   "tools/verify_jvm_policy_evidence.py": "72bc5c25bdaafa7c50b460dcb14d1cf5059b17b203b60d1f00bb0e54669f981a",
   "tools/verify_release.py": "b0cfe2d42035620bf9338649e419831987aaec68924f2b5598f14a768600ae2e",
   "tools/verify_source_preview_receipt.py": "5486016825eb32904efd13db41756064eee432e4c900ae20c0b32c3736fc5f2d",
-  "tools/verify_source_preview_registry.py": "b8be77361a35ca6f3ba5039b9998638ca36254e8e2d814b2cdb46072afa4482d",
+  "tools/verify_source_preview_registry.py": "9f8b2008189fbe8b82ba1223913aef6f255ac808cc2e2a403c0dd84c33aa83ab",
   "tryhardtoxin.py": "7f7c7bf0ffd372760e2c93ae6ba4482dfe217fd78ac59406c672bd4116e31cbd"
 }

@@ -18,15 +18,17 @@ from verify_source_preview_receipt import MAX_RECEIPT, PATH_RE, SEMVER, verify
 
 FOLDER = re.compile(r"[a-z0-9][a-z0-9-]{0,90}")
 RECEIPT = re.compile(r"source-previews/([a-z0-9][a-z0-9-]{0,90})/v([0-9.]{1,24})/receipt\.json")
-MAX_RECORDS = 128
+MAX_PROJECTS = 384
+MAX_PROJECT_ENTRIES = 128
+MAX_TOTAL_RECORDS = 1024
 
 
-def children(path):
+def children(path, limit):
     if path.is_symlink() or not path.is_dir():
         raise ValueError("expected ordinary preview directory")
     found = []
     for item in path.iterdir():
-        if len(found) >= MAX_RECORDS:
+        if len(found) >= limit:
             raise ValueError("registry directory exceeds limit")
         found.append(item)
     return sorted(found)
@@ -34,10 +36,10 @@ def children(path):
 
 def discovered(root):
     receipts, archives = set(), set()
-    for project in children(root/"source-previews"):
+    for project in children(root/"source-previews", MAX_PROJECTS):
         if project.is_symlink() or not project.is_dir() or not FOLDER.fullmatch(project.name):
             raise ValueError("unexpected preview project")
-        for entry in children(project):
+        for entry in children(project, MAX_PROJECT_ENTRIES):
             if entry.is_symlink():
                 raise ValueError("linked preview path")
             if entry.is_file() and entry.suffix == ".zip":
@@ -48,7 +50,7 @@ def discovered(root):
                     if rec.is_symlink() or not rec.is_file():
                         raise ValueError("linked or invalid version receipt")
                     receipts.add(rec.relative_to(root).as_posix())
-        if len(receipts) + len(archives) > MAX_RECORDS:
+        if len(receipts) + len(archives) > MAX_TOTAL_RECORDS:
             raise ValueError("registry exceeds combined record limit")
     return receipts, archives
 

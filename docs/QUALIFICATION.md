@@ -158,3 +158,7 @@ Generated a linked download page from 28 prior receipts and updated the public r
 ## Trusted Checkout Verification v0.1.0 — source preview
 
 Verified a real published ZIP by project and version against an anchored checkout. See [evidence](../source-previews/trusted-checkout-verification/v0.1.0/EVIDENCE.md).
+
+## Download Registry Capacity v0.1.0 — source preview
+
+The existing preview registry and download renderer now accept a larger bounded archive history. The concrete replay verified all 30 supported receipts and 6,495 source file hashes. See [the evidence](../source-previews/download-registry-capacity/v0.1.0/EVIDENCE.md).
