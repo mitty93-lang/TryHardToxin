@@ -260,7 +260,8 @@
         "tools/build_source_preview.py",
         "tools/check_host_test_parity.py",
         "tools/check_source_zip_layout.py",
-        "tools/check_manifest_resource_links.py"
+        "tools/check_manifest_resource_links.py",
+        "tools/check_workflow_step_parity.py"
       ]
     }
   ]

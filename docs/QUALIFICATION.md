@@ -142,3 +142,7 @@ Verified both portable packaging modes against pinned real archives. See [the re
 ## Android Manifest Resource Links v0.1.0 — source preview
 
 One local reference resolved and one framework reference was reported separately from the canonical source. See [the replay](../source-previews/android-manifest-resource-links/v0.1.0/EVIDENCE.md).
+
+## Workflow Step Parity v0.1.0 — source preview
+
+Two terminal-success canonical qualification runs matched all nine jobs and 82 step records. See [the replay](../source-previews/workflow-step-parity/v0.1.0/EVIDENCE.md).
