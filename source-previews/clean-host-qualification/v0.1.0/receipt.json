@@ -1,0 +1,18 @@
+{
+  "artifact_commit": "2216c10ab8f601c9717250f80948ac1b442f2cc1",
+  "bytes": 428002,
+  "channel": "source-preview",
+  "compression_runtime": "1.3.2",
+  "expected_parent": "0dc147891f82f3d145fecd3c2ba0df52adfcce15",
+  "host_stages_replayed": 5,
+  "new_python_tests": 2,
+  "packaged_manifest_sha256": "c603e4e349386346e17ee019b2a48adf1aa3fac6cf72527899ca7e265510f502",
+  "production_apk": false,
+  "python_tests": 469,
+  "scheduled_slot_utc": "2026-12-14T12:11:03Z",
+  "sha256": "f4a465f22f0e43b5d6dc3bd7878dc267b29da4ec00e2dbf26e4d7f1418fb5c67",
+  "source_files": 339,
+  "source_zip": "source-previews/clean-host-qualification/TryHardToxin-clean-host-qualification-v0.1.0-source-preview.zip",
+  "undeclared_bytecode_paths_removed": 3,
+  "version": "0.1.0"
+}
