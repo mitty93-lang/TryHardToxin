@@ -254,3 +254,7 @@ Review exact saved CI job metadata without copying logs or guessing why a job wa
 ## Android Backup Policy v0.1.0
 
 Explicit legacy, cloud and Android device-transfer exclusions strengthen the manifest backup opt-out. See the [policy and offline verification](../source-previews/android-backup-policy/v0.1.0/README.md).
+
+## Android Network Trust v0.1.0
+
+Review the explicit system-only Android trust config and preserved offline app manifest. See [check instructions](../source-previews/android-network-trust/v0.1.0/README.md).

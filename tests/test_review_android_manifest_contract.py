@@ -12,7 +12,7 @@ sys.path.insert(0, str(ROOT / "tools"))
 from review_android_manifest_contract import compare, inspect
 
 ACTUAL = (ROOT / "android/app/src/main/AndroidManifest.xml").read_bytes()
-BASE = ROOT / "source-previews/android-backup-policy/v0.1.0/manifest-policy.json"
+BASE = ROOT / "source-previews/android-network-trust/v0.1.0/manifest-policy.json"
 POLICY = json.loads(BASE.read_text())
 
 
