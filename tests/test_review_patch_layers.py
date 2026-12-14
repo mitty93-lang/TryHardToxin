@@ -128,3 +128,32 @@ class BeforeAfterPatchLayers(unittest.TestCase):
 
     def test_wrong_before_digest_rejected(self):
         self.assertEqual(self.replay(correct_digest=False).returncode,2)
+
+
+class PortablePatchPolicy(unittest.TestCase):
+    def invoke(self, policy, extra=()):
+        with tempfile.TemporaryDirectory() as folder:
+            path=Path(folder)
+            after=json.dumps({'properties':{SYS:'2026-11-01'}}).encode()
+            (path/'after.json').write_bytes(after)
+            (path/'manifest.sha256.json').write_text(json.dumps({'after.json':hashlib.sha256(after).hexdigest()}),encoding='ascii')
+            (path/'policy.json').write_bytes(policy)
+            run=subprocess.run([sys.executable,'-B',str(TOOL),str(path),'--policy-file',str(path/'policy.json'),*extra],
+                               capture_output=True,text=True)
+            return run
+
+    def test_exact_policy_digest_preserved(self):
+        raw=b'{"schema":1,"as_of":"2026-12-14","floors":{"system":"2026-10-01"}}'
+        r=self.invoke(raw)
+        self.assertEqual(r.returncode,0,r.stderr)
+        self.assertEqual(json.loads(r.stdout)['policy_sha256'],hashlib.sha256(raw).hexdigest())
+
+    def test_no_manual_overrides_for_saved_policy(self):
+        raw=b'{"schema":1,"as_of":"2026-12-14","floors":{"system":"2026-10-01"}}'
+        self.assertEqual(self.invoke(raw,('--floor','boot=2026-01-01')).returncode,2)
+
+    def test_invalid_duplicate_or_future_floor(self):
+        for invalid in (b'{"schema":1,"as_of":"2026-12-14","floors":{"system":"2026-10-01","system":"2026-10-02"}}',
+                        b'{"schema":1,"as_of":"2026-12-14","floors":{"boot":"2027-01-01"}}',
+                        b' ' * 4097):
+            self.assertEqual(self.invoke(invalid).returncode,2)

@@ -1,0 +1,3 @@
+# Saved Patch Policy qualification
+
+Replayed API 37.2 from exact canonical [run 49165007318](https://github.com/mitty93-lang/TryHardToxin/actions/runs/49165007318) against the policy in the guide (including one final LF), SHA-256 `b3ba93bc960aa03f21ee8bb5934d02b310a37251b21bbdf76b2785bed435a342`. Apart from the added digest, the output matched the prior explicit-date comparison exactly: unchanged system and vendor matches, unchanged unverified boot date. Tests exercise exact policy-byte identity, conflicting command arguments, duplicate keys, invalid future floors and bounded input. No Android device was accessed.

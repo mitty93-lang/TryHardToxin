@@ -174,3 +174,7 @@ Applied an explicit demonstration policy offline to three exact prior canonical 
 ## Patch Floor Transitions v0.1.0 — source preview
 
 Replayed nine unchanged before/after policy states across three prior canonical emulator archives. See [evidence](../source-previews/patch-floor-transitions/v0.1.0/EVIDENCE.md).
+
+## Saved Patch Policy v0.1.0 — source preview
+
+Reproduced the previous explicit-date review from an independently identified policy file. See [evidence](../source-previews/saved-patch-policy/v0.1.0/EVIDENCE.md).

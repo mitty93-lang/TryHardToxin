@@ -89,24 +89,57 @@ def properties(data):
     return result
 
 
+def checked_policy(as_of_text, rows):
+    as_of = reported_day(as_of_text)
+    if as_of is None or not isinstance(rows, dict) or not rows:
+        raise ValueError("patch policy requires an as_of date and requested layer floors")
+    floors = {}
+    for layer, value in rows.items():
+        day = reported_day(value)
+        if layer not in LAYERS or day is None or day > as_of:
+            raise ValueError("unknown layer or invalid policy floor")
+        floors[layer] = day
+    return as_of, floors
+
+
+def file_policy(path):
+    if path.is_symlink() or not path.is_file():
+        raise ValueError("policy must be an ordinary file")
+    with path.open("rb") as stream:
+        raw = stream.read(4097)
+    if len(raw) > 4096:
+        raise ValueError("patch policy exceeds 4 KiB")
+    data = read_object(raw)
+    if set(data) != {"schema", "as_of", "floors"} or type(data["schema"]) is not int or data["schema"] != 1:
+        raise ValueError("expected patch policy schema 1 with as_of and floors")
+    return (*checked_policy(data["as_of"], data["floors"]), hashlib.sha256(raw).hexdigest())
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("report", type=Path, help="completed audit folder or independently verified single-audit ZIP")
     parser.add_argument("--archive-sha256", help="trusted SHA-256 for ZIP input")
-    parser.add_argument("--as-of", required=True, metavar="YYYY-MM-DD")
-    parser.add_argument("--floor", required=True, action="append", metavar="LAYER=YYYY-MM-DD")
+    parser.add_argument("--as-of", metavar="YYYY-MM-DD")
+    parser.add_argument("--policy-file", type=Path, help="saved version-1 JSON policy for repeatable evaluations")
+    parser.add_argument("--floor", action="append", metavar="LAYER=YYYY-MM-DD")
     parser.add_argument("--compare-before", action="store_true", help="include before/after floor-state transitions")
     args = parser.parse_args(argv)
-    as_of = reported_day(args.as_of)
-    if as_of is None:
-        parser.error("--as-of requires a valid YYYY-MM-DD date")
-    floors = {}
-    for entry in args.floor:
-        layer, sep, value = entry.partition("=")
-        day = reported_day(value)
-        if not sep or layer not in LAYERS or layer in floors or day is None or day > as_of:
-            parser.error("--floor requires a distinct system, vendor or boot layer and a valid date on or before --as-of")
-        floors[layer] = day
+    chosen_digest = None
+    try:
+        if args.policy_file is not None:
+            if args.as_of or args.floor:
+                raise ValueError("choose a policy file or explicit floor dates, not both")
+            as_of, floors, chosen_digest = file_policy(args.policy_file)
+        else:
+            rows = {}
+            for entry in args.floor or ():
+                layer, sep, value = entry.partition("=")
+                if not sep or layer in rows:
+                    raise ValueError("each explicit floor requires a distinct LAYER=YYYY-MM-DD")
+                rows[layer] = value
+            as_of, floors = checked_policy(args.as_of, rows)
+    except (OSError, ValueError, RecursionError) as exc:
+        parser.error(str(exc))
     try:
         snapshots = (load_zip(args.report, args.archive_sha256, compare=args.compare_before)
                      if args.archive_sha256 is not None else load_folder(args.report, args.compare_before))
@@ -118,6 +151,8 @@ def main(argv=None):
     except (OSError, ValueError, RecursionError, KeyError, RuntimeError, EOFError, zipfile.BadZipFile, zlib.error, NotImplementedError):
         print("Patch policy unavailable: verify audit files and manifest.", file=sys.stderr)
         return 2
+    if chosen_digest is not None:
+        result["policy_sha256"] = chosen_digest
     print(json.dumps(result, indent=2))
     return int(result["outcome"] != "matches")
 

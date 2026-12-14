@@ -17,3 +17,5 @@ Created by Adam Joseph Rivers, CEO & Founder, Synthicsoft Labs LLC. MIT license.
 For a saved single-audit evidence ZIP, pass its independently trusted digest with `--archive-sha256`. This verifies the full saved receipt and reads only the requested audit data without extraction. See [the source release](../source-previews/archived-patch-layer-review/v0.1.0/README.md).
 
 Add `--compare-before` to report policy-state transitions using the anchored before and after snapshots from one completed audit. The exit status describes the final state; no observed dates are exposed. See [Patch Floor Transitions](../source-previews/patch-floor-transitions/v0.1.0/README.md).
+
+Use `--policy-file policy.json` instead of explicit date flags to repeat the same saved rules. See [the policy format and exact replay](../source-previews/saved-patch-policy/v0.1.0/README.md).
