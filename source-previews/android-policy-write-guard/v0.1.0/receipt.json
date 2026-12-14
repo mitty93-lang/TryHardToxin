@@ -1,0 +1,18 @@
+{
+  "artifact_commit": "2a5fd43bf5e54700e7b134321097e450c54608e8",
+  "bytes": 478522,
+  "channel": "source-preview",
+  "compression_runtime": "1.4",
+  "expected_parent": "3694ebb02f27b4a1470ff74cf829896afbdf7595",
+  "jvm_tests": 17,
+  "new_jvm_tests": 4,
+  "new_python_tests": 0,
+  "packaged_manifest_sha256": "1f2047a8061b07a41901d74456b24da09382e21cd5c3bb00e45f46db4ecbf5c4",
+  "production_apk": false,
+  "python_tests": 503,
+  "scheduled_slot_utc": "2026-12-14T18:11:03Z",
+  "sha256": "308354f68638f046293522c354a5f7be04cfbf44ebef78517c94abe77b95e1d7",
+  "source_files": 398,
+  "source_zip": "source-previews/android-policy-write-guard/TryHardToxin-android-policy-write-guard-v0.1.0-source-preview.zip",
+  "version": "0.1.0"
+}
