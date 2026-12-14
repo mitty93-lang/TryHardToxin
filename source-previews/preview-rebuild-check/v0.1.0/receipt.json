@@ -1,0 +1,17 @@
+{
+  "actual_prior_preview_rebuilt": true,
+  "artifact_commit": "6a0ca8b3332515284ca4c5a5a3f87d5b5ab099b1",
+  "bytes": 451211,
+  "channel": "source-preview",
+  "compression_runtime": "1.4",
+  "expected_parent": "95a23dccb97a3e5a44e463ece5a9ca9bbcd78fde",
+  "new_python_tests": 3,
+  "packaged_manifest_sha256": "e0ab52e3497cd48225fd3dd5c7e738dc21d1c0f72e4d5e761e8ae39180e8f818",
+  "production_apk": false,
+  "python_tests": 487,
+  "scheduled_slot_utc": "2026-12-14T15:11:03Z",
+  "sha256": "e3dfc3fe4025fd2e1ab3c940a885e95eed0ec7229435b064028afbd6d10932e1",
+  "source_files": 365,
+  "source_zip": "source-previews/preview-rebuild-check/TryHardToxin-preview-rebuild-check-v0.1.0-source-preview.zip",
+  "version": "0.1.0"
+}
