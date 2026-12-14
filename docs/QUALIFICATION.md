@@ -230,3 +230,7 @@ Repacked and verified five actual anchored logs twice with identical archive byt
 ## Host Evidence Comparison v0.1.0
 
 Compare two trusted saved host qualification archives without exposing log text. See the [command](../source-previews/host-evidence-compare/v0.1.0/README.md).
+
+## Preview Catalogue Comparison v0.1.0
+
+Compare verified modern archive bindings between saved offline checkouts before distributing a revised index. See the [usage guide](../source-previews/preview-catalogue-compare/v0.1.0/README.md).
