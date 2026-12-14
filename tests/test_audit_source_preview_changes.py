@@ -91,3 +91,25 @@ class PreviewDiff(unittest.TestCase):
             self.assertEqual(archive_path(p, digest(raw)), raw)
             with self.assertRaises(ValueError):
                 archive_path(p, "a"*64)
+
+
+class PairBoundApprovals(unittest.TestCase):
+    def admission(self):
+        return {'schema':2,'added':[],'removed':[],'modified':['demo.txt'],
+                'base_sha256':'1'*64,'candidate_sha256':'2'*64}
+
+    def test_exact_pair_and_legacy_have_distinct_evidence(self):
+        old,new={'demo.txt':'a'},{'demo.txt':'b'}
+        bound=compare(old,new,self.admission(),archive_hashes=('1'*64,'2'*64))
+        self.assertEqual(bound['outcome'],'matches_approved')
+        self.assertTrue(bound['approval_archive_bound'])
+        self.assertFalse(compare(old,new,decision(modified=['demo.txt']))['approval_archive_bound'])
+
+    def test_different_bytes_same_path_cannot_reuse_approval(self):
+        with self.assertRaises(ValueError):
+            compare({'demo.txt':'a'},{'demo.txt':'c'},self.admission(),archive_hashes=('1'*64,'3'*64))
+
+    def test_reversed_or_unverified_pair_does_not_match(self):
+        for pair in (('2'*64,'1'*64),None):
+            with self.assertRaises(ValueError):
+                compare({'demo.txt':'a'},{'demo.txt':'b'},self.admission(),archive_hashes=pair)

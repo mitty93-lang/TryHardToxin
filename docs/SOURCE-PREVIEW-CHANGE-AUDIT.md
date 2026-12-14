@@ -16,3 +16,5 @@ python tools/audit_source_preview_changes.py \
 ```
 
 In this replay, the baseline is the [Host Qualification Evidence Verify preview](https://github.com/mitty93-lang/TryHardToxin/blob/0a2ed34a55938399c6093f8f5c836caf63ae55d0/source-previews/host-qualification-evidence/v0.1.0/README.md) and the candidate is the [Qualification Delivery Audit preview](https://github.com/mitty93-lang/TryHardToxin/blob/96c83188ce621f1cf04e782377c1d3842346606c/source-previews/qualification-delivery-audit/v0.1.0/README.md). Each payload byte hash is verified before comparison. The tool also checks member closure, bounded ZIP decoding and cross-platform path aliases. Exit 0 means observed changes matched the list exactly, 1 means review is required, and 2 means an archive or approval could not be verified. Passing this capability does not certify or install an APK.
+
+Use approval schema 2 with `base_sha256` and `candidate_sha256` to bind the reviewed paths to an exact ordered ZIP pair. Schema 1 remains valid for path-only review and is marked unbound. See [Source Approval Binding](../source-previews/source-approval-binding/v0.1.0/README.md).

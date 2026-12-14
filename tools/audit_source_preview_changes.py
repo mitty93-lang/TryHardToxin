@@ -85,9 +85,21 @@ def check_archive(data):
     return manifest
 
 
-def approve(doc):
-    if set(doc) != {"schema", *KINDS} or type(doc["schema"]) is not int or doc["schema"] != 1:
-        raise ValueError("expected exact approved change-list schema")
+def approve(doc, archive_hashes=None):
+    schema=doc.get("schema")
+    if type(schema) is not int or schema not in (1,2):
+        raise ValueError("expected approved change-list schema 1 or 2")
+    keys={"schema",*KINDS}
+    if schema==2:
+        keys.update(("base_sha256","candidate_sha256"))
+    if set(doc)!=keys:
+        raise ValueError("unexpected approval fields")
+    if schema==2:
+        anchors=(doc["base_sha256"],doc["candidate_sha256"])
+        if (archive_hashes is None or any(not isinstance(n,str) or not HEX.fullmatch(n) for n in anchors)
+                or not all(hmac.compare_digest(x,y) for x,y in zip(anchors,archive_hashes,strict=True))):
+            raise ValueError("approval does not bind this exact ordered archive pair")
+
     seen = set()
     approval = {}
     for kind in KINDS:
@@ -104,11 +116,11 @@ def approve(doc):
     return approval
 
 
-def compare(base, candidate, decision):
+def compare(base, candidate, decision, *, archive_hashes=None):
     old, new = base.keys(), candidate.keys()
     observed = {"added": new - old, "removed": old - new,
                 "modified": {n for n in old & new if base[n] != candidate[n]}}
-    approved = approve(decision)
+    approved = approve(decision, archive_hashes)
     unexpected = {k: sorted(observed[k] - approved[k]) for k in KINDS}
     not_seen = {k: sorted(approved[k] - observed[k]) for k in KINDS}
     return {"schema": 1, "scope": "source_preview_manifest_byte_diff",
@@ -116,6 +128,7 @@ def compare(base, candidate, decision):
             "observed": {k: sorted(observed[k]) for k in KINDS},
             "unexpected": unexpected, "approved_but_unseen": not_seen,
             "outcome": "matches_approved" if observed == approved else "review",
+            "approval_archive_bound": decision["schema"]==2,
             "production_qualified": False}
 
 
@@ -128,7 +141,7 @@ def main(argv=None):
     try:
         old = check_archive(archive_path(Path(args.base[0]), args.base[1]))
         new = check_archive(archive_path(Path(args.candidate[0]), args.candidate[1]))
-        result = compare(old, new, metadata(args.approved))
+        result = compare(old, new, metadata(args.approved), archive_hashes=(args.base[1],args.candidate[1]))
     except (OSError, ValueError, KeyError, RuntimeError, EOFError, zipfile.BadZipFile,
             zlib.error, NotImplementedError, RecursionError):
         print("Source comparison unavailable: check both archive proofs and the approved path list.", file=sys.stderr)

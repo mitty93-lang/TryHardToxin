@@ -202,3 +202,7 @@ Verified 321 files from the preceding independently retrieved source preview usi
 ## Strict Source Directory v0.1.0 — source preview
 
 Verified a clean 325-file archive and detected an inert extra file without a change to any declared hash. See [evidence](../source-previews/strict-source-directory/v0.1.0/EVIDENCE.md).
+
+## Source Approval Binding v0.1.0 — source preview
+
+Verified a schema-2 path list against two actual immutable source ZIPs and their exact ordered hashes. See [evidence](../source-previews/source-approval-binding/v0.1.0/EVIDENCE.md).

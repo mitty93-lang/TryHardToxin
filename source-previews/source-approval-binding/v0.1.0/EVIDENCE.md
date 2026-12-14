@@ -1,0 +1,3 @@
+# Source Approval Binding qualification
+
+Reconciled exact canonical Source Integrity Report and Strict Source Directory packages, SHA-256 `71d3466b4a4bbb6c596a6d7d5f5c5d8a75e872019c188f4ae2fad108f5c64315` and `33cf82fc731b07fac1b56d6608b5e8e53cb53d0d51e53252a77fd39d4edd11dd`. Their verified file lists contained 325 and 329 entries: four added, five modified and none removed. The schema-2 list matched the pair and was reported archive-bound. Tests distinguish legacy evidence, wrong candidate bytes with identical paths, swapped order and missing anchors. This is a source review record, not production software qualification.
