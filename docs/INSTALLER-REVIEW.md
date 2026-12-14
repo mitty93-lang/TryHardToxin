@@ -21,3 +21,5 @@ Exit **0** means the reported rows match or no third-party apps were reported; J
 Android emulator CI runs the reviewer on a real read-only audit, using an explicit example installer package for comparison. Correctly reporting unknown installers is a check of the reviewer, not a passing verdict for those apps. No existing emulator, device or release gate is relaxed.
 
 **Scope:** THT-R05 defensive app inventory; THT-R06 evidence for privileged-app hypotheses; THT-R09 build-specific defensive acceptance. Existing [security boundaries](SECURITY.md) and [production release gates](RELEASE.md) apply.
+
+For a saved single-audit ZIP, provide `--archive-sha256` with its independently trusted digest. ZIP mode always omits package names. See [Archived Installer Review](../source-previews/archived-installer-review/v0.1.0/README.md).

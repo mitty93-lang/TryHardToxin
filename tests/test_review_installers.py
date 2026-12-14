@@ -69,3 +69,34 @@ class InstallerReviewTests(unittest.TestCase):
             bad=subprocess.run(cmd,text=True,capture_output=True)
             self.assertEqual(bad.returncode,2)
             self.assertIn("does not match",bad.stderr)
+
+
+class ArchivedInstallerReview(unittest.TestCase):
+    def run_archive(self, *, bad_digest=False, include_names=False):
+        import zipfile
+        with tempfile.TemporaryDirectory() as t:
+            path=Path(t)/'audit.zip'
+            private=snapshot("package:com.example.private installer=com.example.managedstore")
+            files={'before.json':b'{}','after.json':json.dumps(private).encode(),'findings.json':b'{}'}
+            sums={n:hashlib.sha256(data).hexdigest() for n,data in files.items()}
+            with zipfile.ZipFile(path,'w') as archive:
+                for n,data in files.items():archive.writestr('audit/fixture/'+n,data)
+                archive.writestr('audit/fixture/manifest.sha256.json',json.dumps(sums))
+            sha='0'*64 if bad_digest else hashlib.sha256(path.read_bytes()).hexdigest()
+            extra=['--include-app-names'] if include_names else []
+            return subprocess.run([sys.executable,'-B',str(SCRIPT),str(path),'--archive-sha256',sha,
+                                   '--allow-installer','com.example.managedstore',*extra],text=True,capture_output=True)
+
+    def test_archive_emits_only_counts(self):
+        r=self.run_archive()
+        self.assertEqual(r.returncode,0,r.stderr)
+        self.assertEqual(json.loads(r.stdout)['counts']['approved_installer'],1)
+        self.assertNotIn('com.example.private',r.stdout+r.stderr)
+
+    def test_reject_untrusted_digest(self):
+        self.assertEqual(self.run_archive(bad_digest=True).returncode,2)
+
+    def test_archive_never_enables_name_disclosure(self):
+        r=self.run_archive(include_names=True)
+        self.assertEqual(r.returncode,2)
+        self.assertEqual(r.stdout,'')

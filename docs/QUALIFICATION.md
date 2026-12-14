@@ -186,3 +186,7 @@ Replayed three authenticated canonical emulator archives in shareable counts-onl
 ## Archived WebView Review v0.1.0 — source preview
 
 Replayed nine reported provider, corroboration and preparation checks across three exact canonical emulator archives. See [evidence](../source-previews/archived-webview-review/v0.1.0/EVIDENCE.md).
+
+## Archived Installer Review v0.1.0 — source preview
+
+Replayed three exact canonical emulator inventories in counts-only mode. See [evidence](../source-previews/archived-installer-review/v0.1.0/EVIDENCE.md).

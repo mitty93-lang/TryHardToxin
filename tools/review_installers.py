@@ -8,6 +8,8 @@ import json
 from pathlib import Path
 import re
 import sys
+import zipfile
+import zlib
 
 if __package__:
     from .check_hardening import HEX, load_bytes, read_object
@@ -63,25 +65,40 @@ def review(rows, allowed, use_names=False):
     return output
 
 
+def archive_review(path, sha, allowed):
+    if __package__:
+        from .verify_evidence_bundle import load_single_audit_snapshots
+    else:
+        from verify_evidence_bundle import load_single_audit_snapshots
+    data = load_single_audit_snapshots(path, sha)["after.json"]
+    return review(inventory(read_object(data)), allowed, False)
+
+
 def main(argv=None):
     p=argparse.ArgumentParser(description=__doc__)
-    p.add_argument("report_dir",type=Path,help="one completed authorized audit or maintenance folder")
+    p.add_argument("report_dir",type=Path,help="one completed audit folder or one independently verified audit ZIP")
+    p.add_argument("--archive-sha256",help="independently trusted audit ZIP digest; ZIP mode is count-only")
     p.add_argument("--allow-installer",action="append",required=True,metavar="PACKAGE",
                    help="locally approved exact installer package ID; repeat for additional installers")
     p.add_argument("--include-app-names",action="store_true",
                    help="include private app and installer names in local results")
     a=p.parse_args(argv)
     try:
-        manifest=read_object(load_bytes(a.report_dir/"manifest.sha256.json"))
-        digest=manifest.get("after.json")
-        if not isinstance(digest,str) or not HEX.fullmatch(digest):
-            raise ValueError("manifest is missing a valid after.json digest")
-        data=load_bytes(a.report_dir/"after.json")
-        if hashlib.sha256(data).hexdigest()!=digest:
-            raise ValueError("after.json does not match the local manifest")
-        result=review(inventory(read_object(data)),set(a.allow_installer),a.include_app_names)
-    except (OSError, ValueError, RecursionError) as exc:
-        print("Installer review unavailable:",exc,file=sys.stderr)
+        if a.archive_sha256 is not None:
+            if a.include_app_names:
+                raise ValueError("archive mode is count-only; app names are not emitted")
+            result=archive_review(a.report_dir,a.archive_sha256,set(a.allow_installer))
+        else:
+            manifest=read_object(load_bytes(a.report_dir/"manifest.sha256.json"))
+            digest=manifest.get("after.json")
+            if not isinstance(digest,str) or not HEX.fullmatch(digest):
+                raise ValueError("manifest is missing a valid after.json digest")
+            data=load_bytes(a.report_dir/"after.json")
+            if hashlib.sha256(data).hexdigest()!=digest:
+                raise ValueError("after.json does not match the local manifest")
+            result=review(inventory(read_object(data)),set(a.allow_installer),a.include_app_names)
+    except (OSError, ValueError, RecursionError, KeyError, RuntimeError, EOFError, zipfile.BadZipFile, zlib.error, NotImplementedError) as exc:
+        print("Installer review unavailable:",str(exc) if a.archive_sha256 is None else "verify the trusted archive and use counts-only output.",file=sys.stderr)
         return 2
     print(json.dumps(result,indent=2))
     return 1 if result["result"]=="review" else 0

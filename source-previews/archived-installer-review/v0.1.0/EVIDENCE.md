@@ -1,0 +1,3 @@
+# Archived Installer Review qualification
+
+Replayed the three exact authenticated emulator evidence archives from [run 49165007318](https://github.com/mitty93-lang/TryHardToxin/actions/runs/49165007318), with demonstration allowlist `com.android.vending`. Each archive contained two third-party app entries whose reported installer was unverified, no disallowed verified installer, and no approved installer. No app names or raw inventory were included in the output. Three regression tests cover approved counts with private names omitted, rejection of a wrong ZIP digest, and rejection of the explicit names option in archive mode.
