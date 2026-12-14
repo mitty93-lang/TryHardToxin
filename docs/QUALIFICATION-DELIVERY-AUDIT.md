@@ -16,3 +16,5 @@ python tools/audit_qualification_delivery.py \
 ```
 
 The report binds the qualification workflow and recorded artifacts to the selected run, repository and commit. It reconciles nine expected job scopes, ten artifact records and four aggregate track outcomes. Exit 0 means the recorded delivery and summary match, 1 means review is needed, and 2 means the supplied records cannot be verified. The summary ZIP is the only artifact verified byte-for-byte by this command. It does not fetch or test the other nine ZIPs; use their specific verifiers. A copied metadata file is a trust input, not a signature. This source preview does not qualify or deliver a production APK.
+
+Use `--jobs-only` to distinguish pending, unreported and retry-candidate jobs from saved canonical run metadata. This mode does not verify artifact bytes. See [Qualification Job Triage](../source-previews/qualification-job-triage/v0.1.0/README.md).

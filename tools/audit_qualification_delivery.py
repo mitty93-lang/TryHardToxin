@@ -90,6 +90,28 @@ def aggregate(path, sha, size):
     return tracks
 
 
+def inspect_jobs(run_doc, jobs_doc, run):
+    if (not valid_id(run) or not valid_id(run_doc.get("id"))
+            or run_doc["id"] != run or run_doc.get("workflow_id") != WORKFLOW_ID
+            or run_doc.get("name") != "Qualification" or run_doc.get("jobs_url") != BASE+f"{run}/jobs"):
+        raise ValueError("wrong canonical workflow identity")
+    reported=state(run_doc)
+    rows=entries(jobs_doc,"jobs")
+    if any(not valid_id(row.get("run_id")) or row["run_id"]!=run for row in rows):
+        raise ValueError("foreign qualification job")
+    named=index(rows,JOBS)
+    statuses={name:state(named[name]) if name in named else "unreported" for name in JOBS}
+    retry=sorted(n for n,s in statuses.items() if s in {"failure","cancelled","timed_out","startup_failure"})
+    pending=sorted(n for n,s in statuses.items() if s=="pending")
+    missing=sorted(n for n,s in statuses.items() if s=="unreported")
+    healthy=reported=="success" and all(s=="success" for s in statuses.values())
+    return {"schema":1,"scope":"canonical_qualification_job_roster_only",
+            "run_id":run,"workflow_state":reported,"jobs":statuses,
+            "retry_candidates":retry,"pending_jobs":pending,"unreported_jobs":missing,
+            "artifact_bytes_verified":False,"production_qualified":False,
+            "outcome":"job_roster_matches" if healthy else "review"}
+
+
 def audit(run_doc, jobs_doc, artifacts_doc, run, head, summary):
     if (not valid_id(run) or not HEAD_RE.fullmatch(head) or not valid_id(run_doc.get("id"))
             or run_doc["id"] != run or run_doc.get("workflow_id") != WORKFLOW_ID
@@ -147,15 +169,24 @@ def audit(run_doc, jobs_doc, artifacts_doc, run, head, summary):
 
 def main(argv=None):
     p = argparse.ArgumentParser(description=__doc__)
-    for name in ("run", "jobs", "artifacts"):
+    for name in ("run", "jobs"):
         p.add_argument("--" + name, required=True, type=Path)
+    p.add_argument("--artifacts", type=Path)
+    p.add_argument("--jobs-only", action="store_true", help="inspect saved canonical job status without verifying artifact bytes")
     p.add_argument("--run-id", required=True, type=int)
-    p.add_argument("--head-sha", required=True)
+    p.add_argument("--head-sha")
     p.add_argument("--summary-zip", type=Path)
     args = p.parse_args(argv)
+    if args.jobs_only and (args.artifacts or args.head_sha or args.summary_zip):
+        p.error("--jobs-only does not accept artifact or commit verification inputs")
+    if not args.jobs_only and not (args.artifacts and args.head_sha):
+        p.error("full audit requires --artifacts and --head-sha")
     try:
-        result = audit(metadata(args.run), metadata(args.jobs), metadata(args.artifacts),
-                       args.run_id, args.head_sha, args.summary_zip)
+        if args.jobs_only:
+            result=inspect_jobs(metadata(args.run),metadata(args.jobs),args.run_id)
+        else:
+            result = audit(metadata(args.run), metadata(args.jobs), metadata(args.artifacts),
+                           args.run_id, args.head_sha, args.summary_zip)
     except (OSError, ValueError, KeyError, EOFError, zipfile.BadZipFile, RuntimeError,
             RecursionError, zlib.error, NotImplementedError):
         print("Delivery audit unavailable: check canonical run records and the original aggregate ZIP.", file=sys.stderr)

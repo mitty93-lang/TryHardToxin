@@ -1,0 +1,3 @@
+# Qualification Job Triage replay
+
+The first attempt of [canonical qualification 49272990882](https://github.com/mitty93-lang/TryHardToxin/actions/runs/49272990882) for Source Approval Binding ended with macOS cancelled and eight jobs successful. A bounded failed-job rerun was accepted on that exact run. A saved in-progress snapshot correctly showed macOS pending and aggregate not yet reported. The terminal snapshot listed all nine successful jobs and reproduced the complete roster result. Artifact bytes and commit identity are intentionally outside the jobs-only report. Three added regression cases exercise complete success without artifact claims, separate pending/unreported/retry-ready labels, and rejection of a foreign run row.
