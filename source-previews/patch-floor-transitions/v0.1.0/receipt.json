@@ -1,0 +1,18 @@
+{
+  "artifact_commit": "a1b1f4b4fda6585a4920aee1199a807b62d087e9",
+  "bytes": 394201,
+  "channel": "source-preview",
+  "compression_runtime": "1.3.2",
+  "expected_parent": "b86af8fb5a7ae0aca52c999805067d513724431d",
+  "new_python_tests": 3,
+  "packaged_manifest_sha256": "9876d54518d4a1ddd032804ff43242b2eaeb30930ffc18c1049209ff90bf593c",
+  "prior_emulator_audits_replayed": 3,
+  "production_apk": false,
+  "python_tests": 440,
+  "scheduled_slot_utc": "2026-12-14T07:11:03Z",
+  "sha256": "43458ee3dcf2aa23cc44002689e9499158a7c91a3afb4758d42b13c05c92ccb4",
+  "source_files": 305,
+  "source_zip": "source-previews/patch-floor-transitions/TryHardToxin-patch-floor-transitions-v0.1.0-source-preview.zip",
+  "unchanged_patch_policy_transitions": 9,
+  "version": "0.1.0"
+}
