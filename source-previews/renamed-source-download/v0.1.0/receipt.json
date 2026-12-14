@@ -1,0 +1,17 @@
+{
+  "artifact_commit": "a3fbe73876f92448e519d89a6116b2c9c267cb39",
+  "bytes": 387590,
+  "channel": "source-preview",
+  "compression_runtime": "1.3.2",
+  "expected_parent": "6c776dd6c3668df944862cdeb22c52ccf30d83c7",
+  "new_python_tests": 3,
+  "packaged_manifest_sha256": "de6cf59d6ca9029d9a62b424af835a76ee72428d3a78b158b296e8940f4bdbc3",
+  "production_apk": false,
+  "python_tests": 434,
+  "recovery_for_slot_utc": "2026-12-14T05:11:03Z",
+  "renamed_prior_archive_hashes_verified": 292,
+  "sha256": "02daec12900136a805b89930e444c0577f3b505305c100b2a0537452bf8e6895",
+  "source_files": 299,
+  "source_zip": "source-previews/renamed-source-download/TryHardToxin-renamed-source-download-v0.1.0-source-preview.zip",
+  "version": "0.1.0"
+}
