@@ -80,7 +80,24 @@ def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument('--out', type=Path, default=ROOT / 'qualification-results' /
                    dt.datetime.now(dt.timezone.utc).strftime('%Y%m%dT%H%M%S%fZ'))
+    p.add_argument('--manifest-sha256', help='independently trusted source manifest digest; preflight before executing stages')
     a = p.parse_args()
+    if a.manifest_sha256 is not None:
+        if a.out.resolve().is_relative_to(ROOT.resolve()):
+            print('Host qualification not started: select an evidence folder outside the source tree.',file=sys.stderr)
+            return 2
+        try:
+            if __package__:
+                from .source_integrity import inspect
+            else:
+                from source_integrity import inspect
+            verified=inspect(ROOT,a.manifest_sha256,strict_tree=True)
+        except (OSError,ValueError,RuntimeError,RecursionError):
+            print('Host qualification not started: the source manifest could not be verified.',file=sys.stderr)
+            return 2
+        if verified['outcome'] != 'verified':
+            print('Host qualification not started: source differs from its trusted manifest.',file=sys.stderr)
+            return 2
     py = sys.executable
     stages = [('host-tests', [py, '-m', 'unittest', 'discover', '-s', 'tests', '-v'], 600),
               ('compile', [py, '-m', 'compileall', '-q', 'tryhardtoxin.py', 'autonomous.py',
@@ -88,6 +105,8 @@ def main():
               ('catalog', [py, 'acceptance.py'], 60),
               ('requirements-traceability', [py, 'tools/check_requirements.py'], 60),
               ('source-integrity', [py, 'tools/source_integrity.py'], 60)]
+    if a.manifest_sha256 is not None:
+        stages[-1][1].extend(['--manifest-sha256',a.manifest_sha256,'--strict-tree'])
     # Compilation still runs, but intermediate bytecode stays out of the source and evidence directories.
     with tempfile.TemporaryDirectory(prefix="tht-python-cache-") as cache:
         env=os.environ.copy()

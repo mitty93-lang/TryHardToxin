@@ -214,3 +214,7 @@ Replayed exact in-progress and terminal snapshots from an actual qualification r
 ## Clean Host Qualification v0.1.0 — source preview
 
 Both runners passed all five host stages on paired source copies, but only the corrected runner left a clean strict source tree. See [evidence](../source-previews/clean-host-qualification/v0.1.0/EVIDENCE.md).
+
+## Anchored Host Qualification v0.1.0 — source preview
+
+Verified failed preflight, all five anchored host stages and a final strict source check. See [evidence](../source-previews/anchored-host-qualification/v0.1.0/EVIDENCE.md).

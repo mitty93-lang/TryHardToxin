@@ -134,3 +134,41 @@ class QualificationCacheIsolation(unittest.TestCase):
                 sys,'argv',['qualification.py','--out',str(Path(temp)/'evidence')]):
             self.assertEqual(main(),0)
         self.assertFalse(captured[0].exists())
+
+
+class QualificationManifestPreflight(unittest.TestCase):
+    def test_bad_anchor_makes_no_output_or_execution(self):
+        with tempfile.TemporaryDirectory() as temp:
+            dest=Path(temp)/'evidence'
+            with patch('tools.qualification.execute') as execute_mock, patch.object(
+                    sys,'argv',['qualification.py','--out',str(dest),'--manifest-sha256','0'*64]):
+                self.assertEqual(main(),2)
+                execute_mock.assert_not_called()
+            self.assertFalse(dest.exists())
+
+    def test_undeclared_paths_block_stage_execution(self):
+        from tools import qualification
+        with tempfile.TemporaryDirectory() as temp:
+            root=Path(temp)/'source'
+            root.mkdir()
+            data=b'unchanged'
+            (root/'declared.txt').write_bytes(data)
+            (root/'unexpected.txt').write_bytes(b'inert')
+            raw=json.dumps({'declared.txt':hashlib.sha256(data).hexdigest()}).encode()
+            (root/'SOURCE-SHA256.json').write_bytes(raw)
+            dest=Path(temp)/'evidence'
+            with patch.object(qualification,'ROOT',root), patch('tools.qualification.execute') as execute_mock, patch.object(
+                    sys,'argv',['qualification.py','--out',str(dest),'--manifest-sha256',hashlib.sha256(raw).hexdigest()]):
+                self.assertEqual(main(),2)
+                execute_mock.assert_not_called()
+
+    def test_same_anchor_attached_to_final_stage(self):
+        from tools import qualification
+        with tempfile.TemporaryDirectory() as temp:
+            dest=Path(temp)/'evidence'
+            with patch('tools.source_integrity.inspect',return_value={'outcome':'verified'}) as inspect_mock, patch(
+                    'tools.qualification.execute',return_value={'stages':[],'state':'completed','all_required_pass':True}) as execute_mock, patch.object(
+                    sys,'argv',['qualification.py','--out',str(dest),'--manifest-sha256','1'*64]):
+                self.assertEqual(main(),0)
+                inspect_mock.assert_called_once_with(qualification.ROOT,'1'*64,strict_tree=True)
+                self.assertEqual(execute_mock.call_args.args[0][-1][1][-3:],['--manifest-sha256','1'*64,'--strict-tree'])
