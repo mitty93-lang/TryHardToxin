@@ -1,0 +1,5 @@
+# JVM Policy Evidence Verify — qualification evidence
+
+The public [Qualification run 49183944732](https://github.com/mitty93-lang/TryHardToxin/actions/runs/49183944732), head `63c6d93e6021d7acd53120f12f7a722f486fc476`, reported JVM artifact ID 16705059012, size 285 bytes and archive SHA-256 `45f5495bb58653dc828c3cacd05f691c6ae23effb923818694fc86e2c4668a65`. The downloaded artifact independently matched. Its two entries were an empty `javac.log` and a 43-byte `jvm.log`. The verifier reported 13 recorded assertions, compiler output empty, and SHA-256 `e1fa8893c7e3aed4bf282d1e54d695b83f5e1fdb8530e343e9614a7332ab78e8` for the result log.
+
+The CLI tests cover a normal record, compiler informational and error results, count disagreements and zero counts, trailing output, unrelated archive digest, duplicate/unexpected paths, symlink metadata and excessive uncompressed size. Captured CI artifacts remain at their original official location. This validates saved, anchored output; it does not reproduce a JVM run, derive the expected assertion count, or qualify an Android device.

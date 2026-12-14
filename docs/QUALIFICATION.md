@@ -118,3 +118,7 @@ Verified exact checkpoint metadata and 15 log hashes on all three original host 
 ## Source Preview Registry Verify v0.1.0 — source preview
 
 Verified the old anchored checkout and repaired one missing historical checksum sidecar from its immutable bytes. All 19 modern releases and 3,528 packaged source file hashes then verified. Eleven older archives remain outside modern receipt coverage. See [the replay](../source-previews/source-preview-registry-verify/v0.1.0/EVIDENCE.md).
+
+## JVM Policy Evidence Verify v0.1.0 — source preview
+
+Verified the 285-byte official saved JVM artifact from exact run 49183944732, compiler output empty and 13/13 recorded assertions. See [replay evidence](../source-previews/jvm-policy-evidence-verify/v0.1.0/EVIDENCE.md).
