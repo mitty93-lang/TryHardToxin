@@ -99,3 +99,32 @@ class ZippedPatchLayers(unittest.TestCase):
 
     def test_overlapping_audit_selection_rejected(self):
         self.assertEqual(self.run_archive(reports=2).returncode,2)
+
+
+class BeforeAfterPatchLayers(unittest.TestCase):
+    def replay(self, before_present=True, correct_digest=True):
+        with tempfile.TemporaryDirectory() as folder:
+            path=Path(folder)
+            old=json.dumps({'properties':{SYS:'2026-09-01'},'serial':'PRIVATE'}).encode()
+            new=json.dumps({'properties':{SYS:'2026-10-01'},'serial':'PRIVATE'}).encode()
+            if before_present:
+                (path/'before.json').write_bytes(old)
+            (path/'after.json').write_bytes(new)
+            manifest={'before.json':hashlib.sha256(old).hexdigest() if correct_digest else '0'*64,
+                      'after.json':hashlib.sha256(new).hexdigest()}
+            (path/'manifest.sha256.json').write_text(json.dumps(manifest),encoding='ascii')
+            return subprocess.run([sys.executable,'-B',str(TOOL),str(path),'--as-of','2026-12-14',
+                                   '--floor','system=2026-10-01','--compare-before'],capture_output=True,text=True)
+
+    def test_real_transition_state_not_raw_data(self):
+        r=self.replay()
+        self.assertEqual(r.returncode,0,r.stderr)
+        self.assertEqual(json.loads(r.stdout)['transitions'],[{'layer':'system','before':'below_floor','after':'matches'}])
+        self.assertNotIn('PRIVATE',r.stdout)
+        self.assertNotIn('2026-09-01',r.stdout)
+
+    def test_missing_before_rejected(self):
+        self.assertEqual(self.replay(before_present=False).returncode,2)
+
+    def test_wrong_before_digest_rejected(self):
+        self.assertEqual(self.replay(correct_digest=False).returncode,2)

@@ -1,0 +1,3 @@
+# Patch Floor Transitions qualification
+
+Replayed verified before/after snapshots directly from the three canonical [emulator evidence archives from run 49165007318](https://github.com/mitty93-lang/TryHardToxin/actions/runs/49165007318). Against the illustrative 2026-10-01 policy floor, all nine states were unchanged: both requested layers stayed below floor on API 35/36 and matched on API 37.2; each boot date remained unverified. Tests independently exercise below-floor to match, missing before-data and wrong before-data hash. The result describes saved emulator evidence, not a user device or update availability.

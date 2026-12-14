@@ -170,3 +170,7 @@ Verified a browser-style renamed copy of a concrete public ZIP without relaxing 
 ## Archived Patch Layer Review v0.1.0 — source preview
 
 Applied an explicit demonstration policy offline to three exact prior canonical archives. See [the results](../source-previews/archived-patch-layer-review/v0.1.0/EVIDENCE.md).
+
+## Patch Floor Transitions v0.1.0 — source preview
+
+Replayed nine unchanged before/after policy states across three prior canonical emulator archives. See [evidence](../source-previews/patch-floor-transitions/v0.1.0/EVIDENCE.md).
