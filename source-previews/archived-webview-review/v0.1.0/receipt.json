@@ -1,0 +1,18 @@
+{
+  "artifact_commit": "185630fee77189e6f1060abc899604740532dcbf",
+  "authenticated_webview_replays": 3,
+  "bytes": 404125,
+  "channel": "source-preview",
+  "compression_runtime": "1.3.2",
+  "expected_parent": "5d5486573cb8410f3fc27d20610022f6bae04273",
+  "new_python_tests": 3,
+  "packaged_manifest_sha256": "e0b16e71901c9f911ad945f9d3655127e7c1ad3bf9974e71b3235cb31f64927b",
+  "production_apk": false,
+  "python_tests": 449,
+  "reported_policy_checks": 9,
+  "scheduled_slot_utc": "2026-12-14T08:41:03Z",
+  "sha256": "a519fa9ed6e118ab1aeac506f2b24ab19a7c3de9f11addbdb0f8eae3a65c86bf",
+  "source_files": 315,
+  "source_zip": "source-previews/archived-webview-review/TryHardToxin-archived-webview-review-v0.1.0-source-preview.zip",
+  "version": "0.1.0"
+}
