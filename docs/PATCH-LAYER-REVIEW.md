@@ -13,3 +13,5 @@ The system and boot layers use the respective recorded build properties. Vendor 
 Sources: [AOSP patch levels and version binding](https://source.android.com/docs/security/features/keystore/version-binding), [AOSP AVB version metadata](https://source.android.com/docs/core/architecture/bootloader/version-info-avb), and [Android Security Bulletin December 2026](https://source.android.com/docs/security/bulletin/2026/2026-12-01).
 
 Created by Adam Joseph Rivers, CEO & Founder, Synthicsoft Labs LLC. MIT license.
+
+For a saved single-audit evidence ZIP, pass its independently trusted digest with `--archive-sha256`. This verifies the full saved receipt and reads only the requested audit data without extraction. See [the source release](../source-previews/archived-patch-layer-review/v0.1.0/README.md).

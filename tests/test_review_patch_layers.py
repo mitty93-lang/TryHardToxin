@@ -67,3 +67,35 @@ class PatchLayersTest(unittest.TestCase):
                        ['vendor=2026-10-01','vendor=2026-10-01'], ['attestation=2026-01-01']):
             self.assertEqual(self.run_cli({}, inputs).returncode, 2)
         self.assertEqual(self.run_cli([], ['system=2026-01-01']).returncode, 2)
+
+
+class ZippedPatchLayers(unittest.TestCase):
+    def run_archive(self, *, invalid=False, reports=1):
+        import zipfile
+        with tempfile.TemporaryDirectory() as folder:
+            path=Path(folder)/'evidence.zip'
+            after=json.dumps({'properties':{SYS:'2026-11-01'}, 'serial':'PRIVATE-ID'}).encode()
+            members={'before.json':b'{}','after.json':after,'findings.json':b'{}'}
+            with zipfile.ZipFile(path,'w') as archive:
+                for i in range(reports):
+                    prefix=f'audit/replay-{i}/'
+                    for name,data in members.items():
+                        archive.writestr(prefix+name,data)
+                    receipt={name:hashlib.sha256(data).hexdigest() for name,data in members.items()}
+                    archive.writestr(prefix+'manifest.sha256.json',json.dumps(receipt))
+            sha='0'*64 if invalid else hashlib.sha256(path.read_bytes()).hexdigest()
+            return subprocess.run([sys.executable,'-B',str(TOOL),str(path),'--archive-sha256',sha,
+                                   '--as-of','2026-12-14','--floor','system=2026-10-01'],
+                                  capture_output=True,text=True)
+
+    def test_anchored_single_report(self):
+        run=self.run_archive()
+        self.assertEqual(run.returncode,0,run.stderr)
+        self.assertEqual(json.loads(run.stdout)['counts']['matches'],1)
+        self.assertNotIn('PRIVATE-ID',run.stdout)
+
+    def test_wrong_archive_digest(self):
+        self.assertEqual(self.run_archive(invalid=True).returncode,2)
+
+    def test_overlapping_audit_selection_rejected(self):
+        self.assertEqual(self.run_archive(reports=2).returncode,2)

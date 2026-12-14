@@ -166,3 +166,7 @@ The existing preview registry and download renderer now accept a larger bounded 
 ## Renamed Source Download v0.1.0 — source preview
 
 Verified a browser-style renamed copy of a concrete public ZIP without relaxing the original receipt, canonical checksum name or file-hash checks. See [evidence](../source-previews/renamed-source-download/v0.1.0/EVIDENCE.md).
+
+## Archived Patch Layer Review v0.1.0 — source preview
+
+Applied an explicit demonstration policy offline to three exact prior canonical archives. See [the results](../source-previews/archived-patch-layer-review/v0.1.0/EVIDENCE.md).
