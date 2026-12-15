@@ -45,6 +45,8 @@ jobs:
         with:
           name: jvm-evidence
           path: qualification-results/
+      - name: Run native Android helper regressions
+        run: python3 -B tools/run_native_regressions.py
   mobile_build:
     runs-on: ubuntu-latest
     timeout-minutes: 45

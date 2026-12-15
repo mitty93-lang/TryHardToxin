@@ -1,0 +1,7 @@
+diff --git a/.github/workflows/qualification.yml b/.github/workflows/qualification.yml
+index fd48a69..5e62af4 100644
+--- a/.github/workflows/qualification.yml
++++ b/.github/workflows/qualification.yml
+@@ -47,0 +48,2 @@ jobs:
++      - name: Run native Android helper regressions
++        run: python3 -B tools/run_native_regressions.py
