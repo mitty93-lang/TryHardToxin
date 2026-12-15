@@ -1,0 +1,19 @@
+diff --git a/android/app/src/main/java/com/synthicsoft/tryhardtoxin/MainActivity.java b/android/app/src/main/java/com/synthicsoft/tryhardtoxin/MainActivity.java
+index 8d62eb9..c46d012 100644
+--- a/android/app/src/main/java/com/synthicsoft/tryhardtoxin/MainActivity.java
++++ b/android/app/src/main/java/com/synthicsoft/tryhardtoxin/MainActivity.java
+@@ -19 +19 @@ public final class MainActivity extends Activity {
+- section("00 / Autonomous protection");button("Run protection cycle now",()->{Guardian.cycle(this);refresh();});button("Pause periodic protection",()->{notice(Guardian.pause(this));refresh();});button("Resume periodic protection",()->{Guardian.resume(this);Guardian.cycle(this);refresh();});section("01 / Update every supported layer");button("System & firmware updates",this::openUpdateScreen);button("Troubleshoot an update check",this::showUpdateTriage);button("Google Play system update / security",()->open(Settings.ACTION_SECURITY_SETTINGS));button("Google Play app updates",()->market("com.android.vending","market://search?q=updates"));button("Galaxy Store / Samsung apps",()->market("com.sec.android.app.samsungapps","samsungapps://MainPage"));button("OEM security advisories",()->url(Build.MANUFACTURER.equalsIgnoreCase("samsung")?"https://security.samsungmobile.com/securityUpdate.smsb":"https://source.android.com/docs/security/bulletin/asb-overview"));
++ section("00 / Autonomous protection");button("Run protection cycle now",()->{Guardian.cycle(this);refresh();});button("Pause periodic protection",()->{notice(Guardian.pause(this));refresh();});button("Resume periodic protection",()->{Guardian.resume(this);Guardian.cycle(this);refresh();});section("01 / Update every supported layer");button("System & firmware updates",this::openUpdateScreen);button("Troubleshoot an update check",this::showUpdateTriage);button("Google Play system update / security",()->open(Settings.ACTION_SECURITY_SETTINGS));button("Google Play app updates",()->market("com.android.vending","market://search?q=updates"));button("Galaxy Store / Samsung apps",()->market("com.sec.android.app.samsungapps","samsungapps://MainPage"));button("OEM security advisories",()->openAdvisory(AdvisoryDestination.forManufacturer(Build.MANUFACTURER)));
+@@ -22 +22 @@ public final class MainActivity extends Activity {
+- section("04 / Verify & export");button("Refresh local audit",this::refresh);button("Review & share limited audit",this::shareAudit);button("Android security bulletins",()->url("https://source.android.com/docs/security/bulletin/asb-overview"));heading("Local-only audit. No root, telemetry, account or background network access. OEM availability controls actual updates. A reported patch or setting is not proof of absence of compromise.",14);Guardian.schedule(this);Guardian.cycle(this);refresh();}
++ section("04 / Verify & export");button("Refresh local audit",this::refresh);button("Review & share limited audit",this::shareAudit);button("Android security bulletins",()->openAdvisory(AdvisoryDestination.ANDROID));heading("Local-only audit. No root, telemetry, account or background network access. OEM availability controls actual updates. A reported patch or setting is not proof of absence of compromise.",14);Guardian.schedule(this);Guardian.cycle(this);refresh();}
+@@ -56 +56,7 @@ public final class MainActivity extends Activity {
+- private void url(String u){try{startActivity(new Intent(Intent.ACTION_VIEW,Uri.parse(u)));}catch(ActivityNotFoundException e){notice(u);}}
++ private void openAdvisory(AdvisoryDestination destination){
++  new AlertDialog.Builder(this).setTitle(destination.label()).setMessage(destination.url())
++   .setNegativeButton("Cancel",null).setPositiveButton("Open",(dialog,which)->{
++    try {startActivity(new Intent(Intent.ACTION_VIEW,Uri.parse(destination.url())));}
++    catch(ActivityNotFoundException|SecurityException e){notice("No permitted browser opened this advisory.");}
++   }).show();
++ }
