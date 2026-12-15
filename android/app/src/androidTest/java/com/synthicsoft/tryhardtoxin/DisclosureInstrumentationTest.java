@@ -33,7 +33,9 @@ public class DisclosureInstrumentationTest {
     assertTrue(reveal.performClick());
     assertNotNull(find(root,"Hide saved report details"));
    });
-   scene.moveToState(Lifecycle.State.CREATED);
+   // STARTED on the downward transition exercises onPause without requiring onStop.
+   scene.moveToState(Lifecycle.State.STARTED);
+   assertEquals(Lifecycle.State.STARTED,scene.getState());
    scene.moveToState(Lifecycle.State.RESUMED);
    scene.onActivity(a->{
     View root=a.getWindow().getDecorView();

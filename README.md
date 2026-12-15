@@ -16,6 +16,8 @@
 
 ## Start here
 
+**Audit privacy:** [Android Audit Share Boundary v0.1.0](docs/android-audit-share-boundary/v0.1.0/README.md) verifies the two-field share preview and Cancel path, and tells you when Android cannot open its share sheet.
+
 **Latest integrated improvement:** [Android Debug Status v0.1.0](docs/android-debug-status/v0.1.0/README.md) clarifies reported debugging observations without treating a reported zero as proof debugging is disabled. [Qualification run](https://github.com/mitty93-lang/TryHardToxin/actions/runs/49436172358) passed for that commit.
 
 **Latest source preview:** [Android Policy Write Guard v0.1.0](source-previews/android-policy-write-guard/v0.1.0/README.md) rechecks authorization and current policy before journaled Android writes. **No production APK is published.**

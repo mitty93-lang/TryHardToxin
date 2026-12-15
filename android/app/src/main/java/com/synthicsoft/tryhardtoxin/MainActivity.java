@@ -21,7 +21,7 @@ public final class MainActivity extends Activity {
  section("00 / Autonomous protection");button("Run protection cycle now",()->{Guardian.cycle(this);refresh();});button("Pause periodic protection",()->{notice(Guardian.pause(this));refresh();});button("Resume periodic protection",()->{Guardian.resume(this);Guardian.cycle(this);refresh();});section("01 / Update every supported layer");button("System & firmware updates",this::openUpdateScreen);button("Troubleshoot an update check",this::showUpdateTriage);button("Google Play system update / security",()->open(Settings.ACTION_SECURITY_SETTINGS));button("Google Play app updates",()->market("com.android.vending","market://search?q=updates"));button("Galaxy Store / Samsung apps",()->market("com.sec.android.app.samsungapps","samsungapps://MainPage"));button("OEM security advisories",()->openAdvisory(AdvisoryDestination.forManufacturer(Build.MANUFACTURER)));
  section("02 / Reduce attack surface");button("Review screen lock & Play Protect",()->open(Settings.ACTION_SECURITY_SETTINGS));button("Review unknown app installation",()->open(Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES));button("Review accessibility services",()->open(Settings.ACTION_ACCESSIBILITY_SETTINGS));button("Review notification access",()->open("android.settings.ACTION_NOTIFICATION_LISTENER_SETTINGS"));button("Review overlay permissions",()->open(Settings.ACTION_MANAGE_OVERLAY_PERMISSION));button("Review VPN",()->open(Settings.ACTION_VPN_SETTINGS));button("Review DNS, proxy & network",()->open(Settings.ACTION_WIRELESS_SETTINGS));button("Review developer / USB / wireless debugging",()->open(Settings.ACTION_APPLICATION_DEVELOPMENT_SETTINGS));button("Review installed applications",()->open(Settings.ACTION_APPLICATION_SETTINGS));
  section("03 / Managed device automation");button("Enable automatic OTA policy (device owner)",()->policy(true));button("Restore previous OTA policy",()->policy(false));
- section("04 / Verify & export");button("Refresh local audit",this::refresh);disclosureButton=button(disclosure.label(),()->{disclosure.toggle();refresh();});button("Review & share limited audit",this::shareAudit);button("Android security bulletins",()->openAdvisory(AdvisoryDestination.ANDROID));heading("Local-only audit. No root, telemetry, account or background network access. OEM availability controls actual updates. A reported patch or setting is not proof of absence of compromise.",14);Guardian.schedule(this);Guardian.cycle(this);refresh();}
+ section("04 / Verify & export");button("Refresh local audit",this::refresh);disclosureButton=button(disclosure.label(),()->{disclosure.toggle();refresh();});button("Review & share limited audit",this::showLimitedAuditDialog);button("Android security bulletins",()->openAdvisory(AdvisoryDestination.ANDROID));heading("Local-only audit. No root, telemetry, account or background network access. OEM availability controls actual updates. A reported patch or setting is not proof of absence of compromise.",14);Guardian.schedule(this);Guardian.cycle(this);refresh();}
  private int dp(int n){return Math.round(n*getResources().getDisplayMetrics().density);}
  private TextView heading(String s,int size){TextView t=new TextView(this);t.setText(s);t.setTextSize(size);t.setTextColor(ink);t.setPadding(0,dp(7),0,dp(7));content.addView(t);return t;}
  private void markAccessibleHeading(TextView t){
@@ -62,14 +62,17 @@ public final class MainActivity extends Activity {
     catch(ActivityNotFoundException|SecurityException e){notice("No permitted browser opened this advisory.");}
    }).show();
  }
- private void shareAudit(){
+ AlertDialog showLimitedAuditDialog(){
   KeyguardManager k=getSystemService(KeyguardManager.class);
   LockObservation lock=LockObservation.read(k==null?null:k::isDeviceSecure);
   String shared=SafeAuditShare.summary(Build.VERSION.SDK_INT,lock!=LockObservation.UNKNOWN,lock==LockObservation.CONFIGURED);
-  new AlertDialog.Builder(this).setTitle("Review what will be shared").setMessage(shared)
+  return new AlertDialog.Builder(this).setTitle("Review what will be shared").setMessage(shared)
    .setNegativeButton("Cancel",null).setPositiveButton("Share",(dialog,which)->{
     Intent i=new Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT,shared);
-    startActivity(Intent.createChooser(i,"Share limited Android audit"));
+    try {startActivity(Intent.createChooser(i,"Share limited Android audit"));}
+    catch(ActivityNotFoundException|SecurityException unavailable){
+     notice("Android did not open the share sheet. The audit was not shared.");
+    }
    }).show();
  }
  private void notice(String s){new AlertDialog.Builder(this).setMessage(s).setPositiveButton("OK",null).show();}
