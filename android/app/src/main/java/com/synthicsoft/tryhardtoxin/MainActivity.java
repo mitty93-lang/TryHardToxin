@@ -51,8 +51,8 @@ public final class MainActivity extends Activity {
   else if(result!=UpdateScreenRoute.Outcome.UPDATES)
    Toast.makeText(this,"Search Settings for Software update.",Toast.LENGTH_LONG).show();
  }
- private void open(String action){try{startActivity(new Intent(action));}catch(ActivityNotFoundException|SecurityException e){notice("Screen unavailable on this OEM. Open Android Settings and search for the requested option.");}}
- private void market(String pkg,String uri){try{startActivity(new Intent(Intent.ACTION_VIEW,Uri.parse(uri)).setPackage(pkg));notice("Open the store's Manage apps / Updates section and select Update all.");}catch(ActivityNotFoundException|SecurityException e){notice("Store unavailable. Use the original trusted app source.");}}
+ private void open(String action){try{startActivity(new Intent(action));}catch(ActivityNotFoundException e){notice(SettingsAccessOutcome.of(false,false).notice());}catch(SecurityException e){notice(SettingsAccessOutcome.of(false,true).notice());}}
+ private void market(String pkg,String uri){try{startActivity(new Intent(Intent.ACTION_VIEW,Uri.parse(uri)).setPackage(pkg));notice("Open the store's Manage apps / Updates section and select Update all.");}catch(ActivityNotFoundException e){notice(SettingsAccessOutcome.of(true,false).notice());}catch(SecurityException e){notice(SettingsAccessOutcome.of(true,true).notice());}}
  private void openAdvisory(AdvisoryDestination destination){
   new AlertDialog.Builder(this).setTitle(destination.label()).setMessage(destination.url())
    .setNegativeButton("Cancel",null).setPositiveButton("Open",(dialog,which)->{
