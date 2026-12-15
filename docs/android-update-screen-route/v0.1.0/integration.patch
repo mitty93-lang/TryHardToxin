@@ -1,0 +1,27 @@
+diff --git a/android/app/src/main/java/com/synthicsoft/tryhardtoxin/MainActivity.java b/android/app/src/main/java/com/synthicsoft/tryhardtoxin/MainActivity.java
+index 8d61d3e..249a59d 100644
+--- a/android/app/src/main/java/com/synthicsoft/tryhardtoxin/MainActivity.java
++++ b/android/app/src/main/java/com/synthicsoft/tryhardtoxin/MainActivity.java
+@@ -19 +19 @@ public final class MainActivity extends Activity {
+- section("00 / Autonomous protection");button("Run protection cycle now",()->{Guardian.cycle(this);refresh();});button("Pause periodic protection",()->{notice(Guardian.pause(this));refresh();});button("Resume periodic protection",()->{Guardian.resume(this);Guardian.cycle(this);refresh();});section("01 / Update every supported layer");button("System & firmware updates",()->open("android.settings.SYSTEM_UPDATE_SETTINGS"));button("Google Play system update / security",()->open(Settings.ACTION_SECURITY_SETTINGS));button("Google Play app updates",()->market("com.android.vending","market://search?q=updates"));button("Galaxy Store / Samsung apps",()->market("com.sec.android.app.samsungapps","samsungapps://MainPage"));button("OEM security advisories",()->url(Build.MANUFACTURER.equalsIgnoreCase("samsung")?"https://security.samsungmobile.com/securityUpdate.smsb":"https://source.android.com/docs/security/bulletin/asb-overview"));
++ section("00 / Autonomous protection");button("Run protection cycle now",()->{Guardian.cycle(this);refresh();});button("Pause periodic protection",()->{notice(Guardian.pause(this));refresh();});button("Resume periodic protection",()->{Guardian.resume(this);Guardian.cycle(this);refresh();});section("01 / Update every supported layer");button("System & firmware updates",this::openUpdateScreen);button("Google Play system update / security",()->open(Settings.ACTION_SECURITY_SETTINGS));button("Google Play app updates",()->market("com.android.vending","market://search?q=updates"));button("Galaxy Store / Samsung apps",()->market("com.sec.android.app.samsungapps","samsungapps://MainPage"));button("OEM security advisories",()->url(Build.MANUFACTURER.equalsIgnoreCase("samsung")?"https://security.samsungmobile.com/securityUpdate.smsb":"https://source.android.com/docs/security/bulletin/asb-overview"));
+@@ -29,0 +30,19 @@ public final class MainActivity extends Activity {
++ private void openUpdateScreen(){
++  UpdateScreenRoute.Outcome result=UpdateScreenRoute.launch(route->{
++   final String action;
++   switch(route){
++    case UPDATES: action=Settings.ACTION_SYSTEM_UPDATE_SETTINGS; break;
++    case DEVICE_INFO: action=Settings.ACTION_DEVICE_INFO_SETTINGS; break;
++    default: action=Settings.ACTION_SETTINGS;
++   }
++   try {startActivity(new Intent(action));return UpdateScreenRoute.Attempt.OPENED;}
++   catch(ActivityNotFoundException missing){return UpdateScreenRoute.Attempt.MISSING;}
++   catch(SecurityException denied){return UpdateScreenRoute.Attempt.DENIED;}
++  });
++  if(result==UpdateScreenRoute.Outcome.DENIED)
++   notice("Android denied this Settings request. No alternate route was attempted.");
++  else if(result==UpdateScreenRoute.Outcome.UNAVAILABLE)
++   notice("No update Settings screen opened. Open Settings and search for Software update.");
++  else if(result!=UpdateScreenRoute.Outcome.UPDATES)
++   Toast.makeText(this,"Search Settings for Software update.",Toast.LENGTH_LONG).show();
++ }

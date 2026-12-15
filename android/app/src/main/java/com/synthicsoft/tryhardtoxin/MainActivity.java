@@ -16,7 +16,7 @@ public final class MainActivity extends Activity {
  private DevicePolicyManager dpm; private ComponentName admin;
  private static final String REFERENCE="2026-12-05";
  @Override public void onCreate(Bundle b){super.onCreate(b);dpm=getSystemService(DevicePolicyManager.class);admin=new ComponentName(this,Admin.class);ScrollView scroll=new ScrollView(this);scroll.setFillViewport(true);scroll.setFitsSystemWindows(true);content=new LinearLayout(this);content.setOrientation(1);content.setPadding(dp(22),dp(20),dp(22),dp(30));content.setBackgroundColor(0xfff0f6f5);scroll.addView(content);setContentView(scroll);heading("SYNTHICSOFT LABS  /  MOBILE SECURITY",14);markAccessibleHeading(heading("TryHardToxin",34));heading("Update. Harden. Verify.",19);summary=heading("",16);
- section("00 / Autonomous protection");button("Run protection cycle now",()->{Guardian.cycle(this);refresh();});button("Pause periodic protection",()->{notice(Guardian.pause(this));refresh();});button("Resume periodic protection",()->{Guardian.resume(this);Guardian.cycle(this);refresh();});section("01 / Update every supported layer");button("System & firmware updates",()->open("android.settings.SYSTEM_UPDATE_SETTINGS"));button("Google Play system update / security",()->open(Settings.ACTION_SECURITY_SETTINGS));button("Google Play app updates",()->market("com.android.vending","market://search?q=updates"));button("Galaxy Store / Samsung apps",()->market("com.sec.android.app.samsungapps","samsungapps://MainPage"));button("OEM security advisories",()->url(Build.MANUFACTURER.equalsIgnoreCase("samsung")?"https://security.samsungmobile.com/securityUpdate.smsb":"https://source.android.com/docs/security/bulletin/asb-overview"));
+ section("00 / Autonomous protection");button("Run protection cycle now",()->{Guardian.cycle(this);refresh();});button("Pause periodic protection",()->{notice(Guardian.pause(this));refresh();});button("Resume periodic protection",()->{Guardian.resume(this);Guardian.cycle(this);refresh();});section("01 / Update every supported layer");button("System & firmware updates",this::openUpdateScreen);button("Google Play system update / security",()->open(Settings.ACTION_SECURITY_SETTINGS));button("Google Play app updates",()->market("com.android.vending","market://search?q=updates"));button("Galaxy Store / Samsung apps",()->market("com.sec.android.app.samsungapps","samsungapps://MainPage"));button("OEM security advisories",()->url(Build.MANUFACTURER.equalsIgnoreCase("samsung")?"https://security.samsungmobile.com/securityUpdate.smsb":"https://source.android.com/docs/security/bulletin/asb-overview"));
  section("02 / Reduce attack surface");button("Review screen lock & Play Protect",()->open(Settings.ACTION_SECURITY_SETTINGS));button("Review unknown app installation",()->open(Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES));button("Review accessibility services",()->open(Settings.ACTION_ACCESSIBILITY_SETTINGS));button("Review notification access",()->open("android.settings.ACTION_NOTIFICATION_LISTENER_SETTINGS"));button("Review overlay permissions",()->open(Settings.ACTION_MANAGE_OVERLAY_PERMISSION));button("Review VPN",()->open(Settings.ACTION_VPN_SETTINGS));button("Review DNS, proxy & network",()->open(Settings.ACTION_WIRELESS_SETTINGS));button("Review developer / USB / wireless debugging",()->open(Settings.ACTION_APPLICATION_DEVELOPMENT_SETTINGS));button("Review installed applications",()->open(Settings.ACTION_APPLICATION_SETTINGS));
  section("03 / Managed device automation");button("Enable automatic OTA policy (device owner)",()->policy(true));button("Restore previous OTA policy",()->policy(false));
  section("04 / Verify & export");button("Refresh local audit",this::refresh);button("Review & share limited audit",this::shareAudit);button("Android security bulletins",()->url("https://source.android.com/docs/security/bulletin/asb-overview"));heading("Local-only audit. No root, telemetry, account or background network access. OEM availability controls actual updates. A reported patch or setting is not proof of absence of compromise.",14);Guardian.schedule(this);Guardian.cycle(this);refresh();}
@@ -27,6 +27,25 @@ public final class MainActivity extends Activity {
  }
  private void section(String s){TextView t=heading(s,18);t.setTextColor(teal);t.setTypeface(null,1);markAccessibleHeading(t);}
  private void button(String s,Runnable r){Button b=new Button(this);b.setAllCaps(false);b.setText(s);b.setTextColor(ink);b.setMinHeight(dp(52));b.setOnClickListener(v->r.run());content.addView(b,new LinearLayout.LayoutParams(-1,-2));}
+ private void openUpdateScreen(){
+  UpdateScreenRoute.Outcome result=UpdateScreenRoute.launch(route->{
+   final String action;
+   switch(route){
+    case UPDATES: action=Settings.ACTION_SYSTEM_UPDATE_SETTINGS; break;
+    case DEVICE_INFO: action=Settings.ACTION_DEVICE_INFO_SETTINGS; break;
+    default: action=Settings.ACTION_SETTINGS;
+   }
+   try {startActivity(new Intent(action));return UpdateScreenRoute.Attempt.OPENED;}
+   catch(ActivityNotFoundException missing){return UpdateScreenRoute.Attempt.MISSING;}
+   catch(SecurityException denied){return UpdateScreenRoute.Attempt.DENIED;}
+  });
+  if(result==UpdateScreenRoute.Outcome.DENIED)
+   notice("Android denied this Settings request. No alternate route was attempted.");
+  else if(result==UpdateScreenRoute.Outcome.UNAVAILABLE)
+   notice("No update Settings screen opened. Open Settings and search for Software update.");
+  else if(result!=UpdateScreenRoute.Outcome.UPDATES)
+   Toast.makeText(this,"Search Settings for Software update.",Toast.LENGTH_LONG).show();
+ }
  private void open(String action){try{startActivity(new Intent(action));}catch(ActivityNotFoundException|SecurityException e){notice("Screen unavailable on this OEM. Open Android Settings and search for the requested option.");}}
  private void market(String pkg,String uri){try{startActivity(new Intent(Intent.ACTION_VIEW,Uri.parse(uri)).setPackage(pkg));notice("Open the store's Manage apps / Updates section and select Update all.");}catch(ActivityNotFoundException|SecurityException e){notice("Store unavailable. Use the original trusted app source.");}}
  private void url(String u){try{startActivity(new Intent(Intent.ACTION_VIEW,Uri.parse(u)));}catch(ActivityNotFoundException e){notice(u);}}
