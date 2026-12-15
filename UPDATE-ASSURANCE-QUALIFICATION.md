@@ -7,3 +7,7 @@ The existing disposable-Android qualification runner invokes the actual public c
 Offline reproduction against exact original CI run 49165007318 completed on API 35, 36 and 37.2. Each two-day-old export was accepted for review, and each wrong-fingerprint and stale replay was rejected. Seven CLI tests cover exact benign policy structure, wrong scope, stale policy, corrupt source/hash, malformed and missing input. No raw captures or credentials are in this ZIP. The hosted checklist still needs a real exact commit with the new gate; normal hardware/OTA qualification and Google Play system update date remain unverified.
 
 The archived image reconciliation from v0.2.0 remains separate: matching official SDK catalogue and one hosted Android fingerprint identifies an emulator image only; it cannot establish a phone firmware floor.
+
+## Hosted staging
+
+This qualification branch contains public-source test staging only. A passing disposable-emulator gate does not establish OEM patch applicability or authorize a release.
