@@ -1,0 +1,18 @@
+diff --git a/android/app/src/main/java/com/synthicsoft/tryhardtoxin/Guardian.java b/android/app/src/main/java/com/synthicsoft/tryhardtoxin/Guardian.java
+index 816449b..a7eef67 100644
+--- a/android/app/src/main/java/com/synthicsoft/tryhardtoxin/Guardian.java
++++ b/android/app/src/main/java/com/synthicsoft/tryhardtoxin/Guardian.java
+@@ -10,0 +11,2 @@ public final class Guardian {
++ private static volatile ReportSaveState reportSave=ReportSaveState.UNKNOWN;
++ static String reportSaveLabel(){return reportSave.label();}
+@@ -37 +39,2 @@ public final class Guardian {
+-  p.edit().putString("last",summary).commit();return summary;
++  reportSave=ReportSaveState.attempt(()->p.edit().putString("last",summary).commit());
++  return summary;
+diff --git a/android/app/src/main/java/com/synthicsoft/tryhardtoxin/MainActivity.java b/android/app/src/main/java/com/synthicsoft/tryhardtoxin/MainActivity.java
+index d288623..fd8d6b1 100644
+--- a/android/app/src/main/java/com/synthicsoft/tryhardtoxin/MainActivity.java
++++ b/android/app/src/main/java/com/synthicsoft/tryhardtoxin/MainActivity.java
+@@ -87 +87 @@ public final class MainActivity extends Activity {
+- private void refresh(){if(summary==null)return;KeyguardManager k=getSystemService(KeyguardManager.class);String saved=Guardian.latest(this);java.time.Instant observed=java.time.Instant.now();summary.setText("Installed TryHardToxin: "+installedBuild()+"\n"+Build.MANUFACTURER+" "+Build.MODEL+"\nAndroid "+Build.VERSION.RELEASE+" / API "+Build.VERSION.SDK_INT+"\nSecurity patch: "+Build.VERSION.SECURITY_PATCH+"\n"+patch()+"\nScreen lock: "+LockObservation.read(k==null?null:k::isDeviceSecure).label()+"\nUSB debugging: "+DebugStatus.report(global("adb_enabled"))+"\nWireless debugging: "+DebugStatus.report(global("adb_wifi_enabled"))+"\nPrivate DNS: "+PrivateDnsObservation.report(global("private_dns_mode"))+"\nManaged owner: "+owner()+"\nBoot integrity, modem, vendor firmware: verify with OEM or USB companion.\nAudit display refreshed: "+observed+"\n\nSaved Guardian report:\n"+AuditAge.saved(saved,observed)+"\n"+saved);}
++ private void refresh(){if(summary==null)return;KeyguardManager k=getSystemService(KeyguardManager.class);String saved=Guardian.latest(this);java.time.Instant observed=java.time.Instant.now();summary.setText("Installed TryHardToxin: "+installedBuild()+"\n"+Build.MANUFACTURER+" "+Build.MODEL+"\nAndroid "+Build.VERSION.RELEASE+" / API "+Build.VERSION.SDK_INT+"\nSecurity patch: "+Build.VERSION.SECURITY_PATCH+"\n"+patch()+"\nScreen lock: "+LockObservation.read(k==null?null:k::isDeviceSecure).label()+"\nUSB debugging: "+DebugStatus.report(global("adb_enabled"))+"\nWireless debugging: "+DebugStatus.report(global("adb_wifi_enabled"))+"\nPrivate DNS: "+PrivateDnsObservation.report(global("private_dns_mode"))+"\nManaged owner: "+owner()+"\nBoot integrity, modem, vendor firmware: verify with OEM or USB companion.\nAudit display refreshed: "+observed+"\n\nSaved Guardian report:\n"+AuditAge.saved(saved,observed)+"\n"+Guardian.reportSaveLabel()+"\n"+saved);}
