@@ -1,0 +1,59 @@
+[
+  [
+    [
+      "A",
+      [
+        [
+          "A",
+          "device",
+          true
+        ],
+        [
+          "B",
+          "device",
+          false
+        ]
+      ]
+    ],
+    {
+      "synthetic": "missing",
+      "emulator": "missing",
+      "device": "pass"
+    }
+  ],
+  [
+    [
+      "A",
+      [
+        [
+          "A",
+          "device",
+          true
+        ],
+        [
+          "A",
+          "device",
+          false
+        ]
+      ]
+    ],
+    {
+      "synthetic": "missing",
+      "emulator": "missing",
+      "device": "conflict"
+    }
+  ],
+  [
+    [
+      "A",
+      [
+        [
+          "A",
+          "device",
+          1
+        ]
+      ]
+    ],
+    null
+  ]
+]
