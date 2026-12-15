@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Disposable CI emulator qualification; exact API scope, no physical-device writes."""
 import argparse
+from datetime import datetime, timezone
 import hashlib
 import json
 import os
@@ -38,6 +39,28 @@ def sdk_matches(requested, major, full, legacy_minor):
     if len(parts) == 1:
         return True
     return legacy_minor == parts[1]
+
+
+def update_assurance(audit_manifest, fingerprint, as_of, runner):
+    """Require honest review from the real read-only export, never an update pass."""
+    fingerprint_hash = hashlib.sha256(fingerprint.encode()).hexdigest()
+    audit_hash = hashlib.sha256(audit_manifest.read_bytes()).hexdigest()
+    invocation = [sys.executable, ROOT/'tools'/'update_assurance.py', audit_manifest.parent,
+                  '--manifest-sha256',audit_hash,'--as-of',as_of,
+                  '--expected-fingerprint-sha256',fingerprint_hash]
+    observed = runner(invocation,timeout=60,check=False)
+    if observed.returncode != 1:
+        raise ValueError('expected an explicit review exit from the real audit')
+    data = json.loads(observed.stdout)
+    layers = data['layers']
+    if (data['schema']!=1 or data['binding']!='unresolved_no_pinned_oem_advisory'
+        or data['outcome']!='review_required' or data['as_of']!=as_of
+        or data['audit_input_sha256']!=audit_hash or data['build_fingerprint_sha256']!=fingerprint_hash
+        or set(layers)!={'os','vendor','boot','webview','google_play_system'}
+        or any(not row['state'].startswith('unresolved_') for row in layers.values())
+        or not 0<=data['audit_age_days']<=7):
+        raise ValueError('unexpected audit scope, identity, age or layer outcome')
+    return data
 
 
 def run(api, sdk, apk, test_apk, out):
@@ -202,6 +225,16 @@ def run(api, sdk, apk, test_apk, out):
                     evidence['checks']['webview_provider_report'] = 'pass'
                 except (ValueError, TypeError, KeyError, AttributeError):
                     evidence['checks']['webview_provider_report'] = 'needs_rework'
+            if len(reports) != 1:
+                evidence['checks']['update_assurance_review']='incomplete'
+            else:
+                try:
+                    today=datetime.now(timezone.utc).date().isoformat()
+                    review=update_assurance(reports[0],evidence['build_fingerprint'],today,call)
+                    evidence['update_assurance_review']=review
+                    evidence['checks']['update_assurance_review']='pass'
+                except (OSError, ValueError, KeyError, TypeError, AttributeError, sp.SubprocessError):
+                    evidence['checks']['update_assurance_review']='needs_rework'
             evidence['result'] = 'pass' if all(x == 'pass' for x in evidence['checks'].values()) else 'needs_rework'
     except (RuntimeError, OSError, sp.SubprocessError) as exc:
         evidence['reason'] = str(exc)[:1000]
