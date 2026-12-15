@@ -1,0 +1,7 @@
+diff --git a/tools/ci_avd.py b/tools/ci_avd.py
+index b76b234..c9732bc 100644
+--- a/tools/ci_avd.py
++++ b/tools/ci_avd.py
+@@ -108 +108 @@ def run(api, sdk, apk, test_apk, out):
+-                evidence['checks']['instrumentation'] = 'pass' if r.returncode == 0 and re.search(r'^OK \(3 tests\)\r?$', r.stdout, re.MULTILINE) and 'FAILURES!!!' not in r.stdout else 'needs_rework'
++                evidence['checks']['instrumentation'] = 'pass' if r.returncode == 0 and re.search(r'^OK \(4 tests\)\r?$', r.stdout, re.MULTILINE) and 'FAILURES!!!' not in r.stdout else 'needs_rework'
