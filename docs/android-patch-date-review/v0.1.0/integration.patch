@@ -1,0 +1,7 @@
+diff --git a/android/app/src/main/java/com/synthicsoft/tryhardtoxin/MainActivity.java b/android/app/src/main/java/com/synthicsoft/tryhardtoxin/MainActivity.java
+index 0bda552..1893abd 100644
+--- a/android/app/src/main/java/com/synthicsoft/tryhardtoxin/MainActivity.java
++++ b/android/app/src/main/java/com/synthicsoft/tryhardtoxin/MainActivity.java
+@@ -35 +35 @@ public final class MainActivity extends Activity {
+- private String patch(){try{return LocalDate.parse(Build.VERSION.SECURITY_PATCH).isBefore(LocalDate.parse(REFERENCE))?"Review: older than December reference":"At or above December reference";}catch(Exception e){return "Unknown patch level";}}
++ private String patch(){return PatchDateReview.describe(Build.VERSION.SECURITY_PATCH,LocalDate.parse(REFERENCE),LocalDate.now());}
