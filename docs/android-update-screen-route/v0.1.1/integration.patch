@@ -1,0 +1,7 @@
+diff --git a/android/app/src/main/java/com/synthicsoft/tryhardtoxin/MainActivity.java b/android/app/src/main/java/com/synthicsoft/tryhardtoxin/MainActivity.java
+index 249a59d..114d118 100644
+--- a/android/app/src/main/java/com/synthicsoft/tryhardtoxin/MainActivity.java
++++ b/android/app/src/main/java/com/synthicsoft/tryhardtoxin/MainActivity.java
+@@ -34 +34 @@ public final class MainActivity extends Activity {
+-    case UPDATES: action=Settings.ACTION_SYSTEM_UPDATE_SETTINGS; break;
++    case UPDATES: action="android.settings.SYSTEM_UPDATE_SETTINGS"; break;

@@ -31,7 +31,7 @@ public final class MainActivity extends Activity {
   UpdateScreenRoute.Outcome result=UpdateScreenRoute.launch(route->{
    final String action;
    switch(route){
-    case UPDATES: action=Settings.ACTION_SYSTEM_UPDATE_SETTINGS; break;
+    case UPDATES: action="android.settings.SYSTEM_UPDATE_SETTINGS"; break;
     case DEVICE_INFO: action=Settings.ACTION_DEVICE_INFO_SETTINGS; break;
     default: action=Settings.ACTION_SETTINGS;
    }
