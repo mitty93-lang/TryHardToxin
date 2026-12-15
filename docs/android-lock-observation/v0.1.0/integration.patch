@@ -1,0 +1,11 @@
+diff --git a/android/app/src/main/java/com/synthicsoft/tryhardtoxin/MainActivity.java b/android/app/src/main/java/com/synthicsoft/tryhardtoxin/MainActivity.java
+index 802a4ff..aec161b 100644
+--- a/android/app/src/main/java/com/synthicsoft/tryhardtoxin/MainActivity.java
++++ b/android/app/src/main/java/com/synthicsoft/tryhardtoxin/MainActivity.java
+@@ -35 +35,2 @@ public final class MainActivity extends Activity {
+-  String shared=SafeAuditShare.summary(Build.VERSION.SDK_INT,k!=null,k!=null&&k.isDeviceSecure());
++  LockObservation lock=LockObservation.read(k==null?null:k::isDeviceSecure);
++  String shared=SafeAuditShare.summary(Build.VERSION.SDK_INT,lock!=LockObservation.UNKNOWN,lock==LockObservation.CONFIGURED);
+@@ -46 +47 @@ public final class MainActivity extends Activity {
+- private void refresh(){if(summary==null)return;KeyguardManager k=getSystemService(KeyguardManager.class);summary.setText(Build.MANUFACTURER+" "+Build.MODEL+"\nAndroid "+Build.VERSION.RELEASE+" / API "+Build.VERSION.SDK_INT+"\nSecurity patch: "+Build.VERSION.SECURITY_PATCH+"\n"+patch()+"\nScreen lock: "+(k!=null&&k.isDeviceSecure()?"configured":"review")+"\nUSB debugging: "+DebugStatus.report(global("adb_enabled"))+"\nWireless debugging: "+DebugStatus.report(global("adb_wifi_enabled"))+"\nPrivate DNS: "+global("private_dns_mode")+"\nManaged owner: "+owner()+"\nBoot integrity, modem, vendor firmware: verify with OEM or USB companion.\n\nGuardian:\n"+Guardian.latest(this));}
++ private void refresh(){if(summary==null)return;KeyguardManager k=getSystemService(KeyguardManager.class);summary.setText(Build.MANUFACTURER+" "+Build.MODEL+"\nAndroid "+Build.VERSION.RELEASE+" / API "+Build.VERSION.SDK_INT+"\nSecurity patch: "+Build.VERSION.SECURITY_PATCH+"\n"+patch()+"\nScreen lock: "+LockObservation.read(k==null?null:k::isDeviceSecure).label()+"\nUSB debugging: "+DebugStatus.report(global("adb_enabled"))+"\nWireless debugging: "+DebugStatus.report(global("adb_wifi_enabled"))+"\nPrivate DNS: "+global("private_dns_mode")+"\nManaged owner: "+owner()+"\nBoot integrity, modem, vendor firmware: verify with OEM or USB companion.\n\nGuardian:\n"+Guardian.latest(this));}
