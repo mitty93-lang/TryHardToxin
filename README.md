@@ -16,6 +16,8 @@
 
 ## Start here
 
+**Share review:** [Android Audit Share Expiry v0.1.0](docs/android-audit-share-expiry/v0.1.0/README.md) closes a pending report preview when you leave the dashboard. Open a fresh preview to share after you return.
+
 **Saved audit privacy:** [Android Audit Focus Lock v0.1.0](docs/android-audit-focus-lock/v0.1.0/README.md) closes saved report details as soon as the dashboard loses input focus.
 
 **Installed app privacy evidence:** [Android App Network Evidence v0.1.0](docs/android-app-network-evidence/v0.1.0/README.md) checks this app’s Internet permission on the dashboard without making a network request.

@@ -14,6 +14,7 @@ public final class MainActivity extends Activity {
  private LinearLayout content; private TextView summary;
  private final SavedAuditDisclosure disclosure=new SavedAuditDisclosure();
  private Button disclosureButton;
+ private AlertDialog activeShareReview;
  private final int ink=0xff172b32, teal=0xff006c65;
  private DevicePolicyManager dpm; private ComponentName admin;
  private static final String REFERENCE="2026-12-05";
@@ -75,17 +76,29 @@ public final class MainActivity extends Activity {
    }).show();
  }
  AlertDialog showLimitedAuditDialog(){
+  expireShareReview();
   KeyguardManager k=getSystemService(KeyguardManager.class);
   LockObservation lock=LockObservation.read(k==null?null:k::isDeviceSecure);
   String shared=SafeAuditShare.summary(Build.VERSION.SDK_INT,lock!=LockObservation.UNKNOWN,lock==LockObservation.CONFIGURED);
-  return new AlertDialog.Builder(this).setTitle("Review what will be shared").setMessage(shared)
+  AlertDialog preview=new AlertDialog.Builder(this).setTitle("Review what will be shared").setMessage(shared)
    .setNegativeButton("Cancel",null).setPositiveButton("Share",(dialog,which)->{
+    if(dialog!=activeShareReview)return;
+    activeShareReview=null;
     Intent i=new Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT,shared);
     try {startActivity(Intent.createChooser(i,"Share limited Android audit"));}
     catch(ActivityNotFoundException|SecurityException unavailable){
      notice("Android did not open the share sheet. The audit was not shared.");
     }
-   }).show();
+   }).create();
+  activeShareReview=preview;
+  preview.setOnDismissListener(d->{if(activeShareReview==d)activeShareReview=null;});
+  preview.show();
+  return preview;
+ }
+ private void expireShareReview(){
+  AlertDialog stale=activeShareReview;
+  activeShareReview=null;
+  if(stale!=null)stale.dismiss();
  }
  private void notice(String s){new AlertDialog.Builder(this).setMessage(s).setPositiveButton("OK",null).show();}
  private boolean owner(){return dpm!=null&&dpm.isDeviceOwnerApp(getPackageName());}
@@ -119,5 +132,5 @@ public final class MainActivity extends Activity {
   }
  }
  @Override protected void onResume(){super.onResume();refresh();}
- @Override protected void onPause(){disclosure.collapse();refresh();super.onPause();}
+ @Override protected void onPause(){expireShareReview();disclosure.collapse();refresh();super.onPause();}
 }
