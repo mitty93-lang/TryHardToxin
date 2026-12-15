@@ -1,0 +1,28 @@
+diff --git a/android/app/src/main/java/com/synthicsoft/tryhardtoxin/MainActivity.java b/android/app/src/main/java/com/synthicsoft/tryhardtoxin/MainActivity.java
+index 8bd7023..3c93886 100644
+--- a/android/app/src/main/java/com/synthicsoft/tryhardtoxin/MainActivity.java
++++ b/android/app/src/main/java/com/synthicsoft/tryhardtoxin/MainActivity.java
+@@ -17,7 +17,9 @@ public final class MainActivity extends Activity {
+  private final int ink=0xff172b32, teal=0xff006c65;
+  private DevicePolicyManager dpm; private ComponentName admin;
+  private static final String REFERENCE="2026-12-05";
+- @Override public void onCreate(Bundle b){super.onCreate(b);dpm=getSystemService(DevicePolicyManager.class);admin=new ComponentName(this,Admin.class);ScrollView scroll=new ScrollView(this);scroll.setFillViewport(true);scroll.setFitsSystemWindows(true);content=new LinearLayout(this);content.setOrientation(1);content.setPadding(dp(22),dp(20),dp(22),dp(30));content.setBackgroundColor(0xfff0f6f5);scroll.addView(content);setContentView(scroll);heading("SYNTHICSOFT LABS  /  MOBILE SECURITY",14);markAccessibleHeading(heading("TryHardToxin",34));heading("Update. Harden. Verify.",19);summary=heading("",16);
++ @Override public void onCreate(Bundle b){super.onCreate(b);
++  getWindow().addFlags(WindowManager.LayoutParams.FLAG_SECURE);
++  dpm=getSystemService(DevicePolicyManager.class);admin=new ComponentName(this,Admin.class);ScrollView scroll=new ScrollView(this);scroll.setFillViewport(true);scroll.setFitsSystemWindows(true);content=new LinearLayout(this);content.setOrientation(1);content.setPadding(dp(22),dp(20),dp(22),dp(30));content.setBackgroundColor(0xfff0f6f5);scroll.addView(content);setContentView(scroll);heading("SYNTHICSOFT LABS  /  MOBILE SECURITY",14);markAccessibleHeading(heading("TryHardToxin",34));heading("Update. Harden. Verify.",19);summary=heading("",16);
+  section("00 / Autonomous protection");button("Run protection cycle now",()->{Guardian.cycle(this);refresh();});button("Pause periodic protection",()->{notice(Guardian.pause(this));refresh();});button("Resume periodic protection",()->{Guardian.resume(this);Guardian.cycle(this);refresh();});section("01 / Update every supported layer");button("System & firmware updates",this::openUpdateScreen);button("Troubleshoot an update check",this::showUpdateTriage);button("Google Play system update / security",()->open(Settings.ACTION_SECURITY_SETTINGS));button("Google Play app updates",()->market("com.android.vending","market://search?q=updates"));button("Galaxy Store / Samsung apps",()->market("com.sec.android.app.samsungapps","samsungapps://MainPage"));button("OEM security advisories",()->openAdvisory(AdvisoryDestination.forManufacturer(Build.MANUFACTURER)));
+  section("02 / Reduce attack surface");button("Review screen lock & Play Protect",()->open(Settings.ACTION_SECURITY_SETTINGS));button("Review unknown app installation",()->open(Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES));button("Review accessibility services",()->open(Settings.ACTION_ACCESSIBILITY_SETTINGS));button("Review notification access",()->open("android.settings.ACTION_NOTIFICATION_LISTENER_SETTINGS"));button("Review overlay permissions",()->open(Settings.ACTION_MANAGE_OVERLAY_PERMISSION));button("Review VPN",()->open(Settings.ACTION_VPN_SETTINGS));button("Review DNS, proxy & network",()->open(Settings.ACTION_WIRELESS_SETTINGS));button("Review developer / USB / wireless debugging",()->open(Settings.ACTION_APPLICATION_DEVELOPMENT_SETTINGS));button("Review installed applications",()->open(Settings.ACTION_APPLICATION_SETTINGS));
+  section("03 / Managed device automation");button("Enable automatic OTA policy (device owner)",()->policy(true));button("Restore previous OTA policy",()->policy(false));
+diff --git a/tools/ci_avd.py b/tools/ci_avd.py
+index 03c7bd3..e855108 100644
+--- a/tools/ci_avd.py
++++ b/tools/ci_avd.py
+@@ -105,7 +105,7 @@ def run(api, sdk, apk, test_apk, out):
+             try:
+                 r = call([adb, '-s', serial, 'shell', 'am', 'instrument', '-w', 'com.synthicsoft.tryhardtoxin.test/androidx.test.runner.AndroidJUnitRunner'], timeout=180, check=False)
+                 (out/'instrumentation.log').write_text(r.stdout+'\n'+r.stderr, encoding='utf-8')
+-                evidence['checks']['instrumentation'] = 'pass' if r.returncode == 0 and re.search(r'^OK \(5 tests\)\r?$', r.stdout, re.MULTILINE) and 'FAILURES!!!' not in r.stdout else 'needs_rework'
++                evidence['checks']['instrumentation'] = 'pass' if r.returncode == 0 and re.search(r'^OK \(6 tests\)\r?$', r.stdout, re.MULTILINE) and 'FAILURES!!!' not in r.stdout else 'needs_rework'
+             except (OSError, sp.SubprocessError) as exc:
+                 (out/'instrumentation.log').write_text(type(exc).__name__, encoding='utf-8')
+                 evidence['checks']['instrumentation'] = 'incomplete'

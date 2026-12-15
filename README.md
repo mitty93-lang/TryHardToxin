@@ -16,6 +16,8 @@
 
 ## Start here
 
+**Screen privacy:** [Android Audit Screen Privacy v0.1.0](docs/android-audit-screen-privacy/v0.1.0/README.md) enables Android secure-window protection for the audit dashboard. The limited, previewed share action stays available.
+
 **Audit privacy:** [Android Audit Share Boundary v0.1.0](docs/android-audit-share-boundary/v0.1.0/README.md) verifies the two-field share preview and Cancel path, and tells you when Android cannot open its share sheet.
 
 **Latest integrated improvement:** [Android Debug Status v0.1.0](docs/android-debug-status/v0.1.0/README.md) clarifies reported debugging observations without treating a reported zero as proof debugging is disabled. [Qualification run](https://github.com/mitty93-lang/TryHardToxin/actions/runs/49436172358) passed for that commit.
