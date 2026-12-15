@@ -1,0 +1,17 @@
+diff --git a/android/app/src/main/java/com/synthicsoft/tryhardtoxin/MainActivity.java b/android/app/src/main/java/com/synthicsoft/tryhardtoxin/MainActivity.java
+index 1893abd..872298f 100644
+--- a/android/app/src/main/java/com/synthicsoft/tryhardtoxin/MainActivity.java
++++ b/android/app/src/main/java/com/synthicsoft/tryhardtoxin/MainActivity.java
+@@ -22 +22 @@ public final class MainActivity extends Activity {
+- section("04 / Verify & export");button("Refresh local audit",this::refresh);button("Share audit summary",()->{Intent i=new Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT,summary.getText().toString());startActivity(Intent.createChooser(i,"Export security summary"));});button("Android security bulletins",()->url("https://source.android.com/docs/security/bulletin/asb-overview"));heading("Local-only audit. No root, telemetry, account or background network access. OEM availability controls actual updates. A reported patch or setting is not proof of absence of compromise.",14);Guardian.schedule(this);Guardian.cycle(this);refresh();}
++ section("04 / Verify & export");button("Refresh local audit",this::refresh);button("Review & share limited audit",this::shareAudit);button("Android security bulletins",()->url("https://source.android.com/docs/security/bulletin/asb-overview"));heading("Local-only audit. No root, telemetry, account or background network access. OEM availability controls actual updates. A reported patch or setting is not proof of absence of compromise.",14);Guardian.schedule(this);Guardian.cycle(this);refresh();}
+@@ -32,0 +33,9 @@ public final class MainActivity extends Activity {
++ private void shareAudit(){
++  KeyguardManager k=getSystemService(KeyguardManager.class);
++  String shared=SafeAuditShare.summary(Build.VERSION.SDK_INT,k!=null,k!=null&&k.isDeviceSecure());
++  new AlertDialog.Builder(this).setTitle("Review what will be shared").setMessage(shared)
++   .setNegativeButton("Cancel",null).setPositiveButton("Share",(dialog,which)->{
++    Intent i=new Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT,shared);
++    startActivity(Intent.createChooser(i,"Share limited Android audit"));
++   }).show();
++ }
