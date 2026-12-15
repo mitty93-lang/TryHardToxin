@@ -1,0 +1,17 @@
+diff --git a/android/app/src/main/java/com/synthicsoft/tryhardtoxin/MainActivity.java b/android/app/src/main/java/com/synthicsoft/tryhardtoxin/MainActivity.java
+index dfcfaad..6cfff4c 100644
+--- a/android/app/src/main/java/com/synthicsoft/tryhardtoxin/MainActivity.java
++++ b/android/app/src/main/java/com/synthicsoft/tryhardtoxin/MainActivity.java
+@@ -77 +77,11 @@ public final class MainActivity extends Activity {
+- private void refresh(){if(summary==null)return;KeyguardManager k=getSystemService(KeyguardManager.class);summary.setText(Build.MANUFACTURER+" "+Build.MODEL+"\nAndroid "+Build.VERSION.RELEASE+" / API "+Build.VERSION.SDK_INT+"\nSecurity patch: "+Build.VERSION.SECURITY_PATCH+"\n"+patch()+"\nScreen lock: "+LockObservation.read(k==null?null:k::isDeviceSecure).label()+"\nUSB debugging: "+DebugStatus.report(global("adb_enabled"))+"\nWireless debugging: "+DebugStatus.report(global("adb_wifi_enabled"))+"\nPrivate DNS: "+PrivateDnsObservation.report(global("private_dns_mode"))+"\nManaged owner: "+owner()+"\nBoot integrity, modem, vendor firmware: verify with OEM or USB companion.\n\nGuardian:\n"+Guardian.latest(this));}
++ @SuppressWarnings("deprecation")
++ private String installedBuild(){
++  try {
++   android.content.pm.PackageInfo info=getPackageManager().getPackageInfo(getPackageName(),0);
++   long code=Build.VERSION.SDK_INT>=28?info.getLongVersionCode():info.versionCode;
++   return InstalledBuild.describe(info.versionName,code);
++  } catch(android.content.pm.PackageManager.NameNotFoundException|SecurityException e) {
++   return "unavailable";
++  }
++ }
++ private void refresh(){if(summary==null)return;KeyguardManager k=getSystemService(KeyguardManager.class);summary.setText("Installed TryHardToxin: "+installedBuild()+"\n"+Build.MANUFACTURER+" "+Build.MODEL+"\nAndroid "+Build.VERSION.RELEASE+" / API "+Build.VERSION.SDK_INT+"\nSecurity patch: "+Build.VERSION.SECURITY_PATCH+"\n"+patch()+"\nScreen lock: "+LockObservation.read(k==null?null:k::isDeviceSecure).label()+"\nUSB debugging: "+DebugStatus.report(global("adb_enabled"))+"\nWireless debugging: "+DebugStatus.report(global("adb_wifi_enabled"))+"\nPrivate DNS: "+PrivateDnsObservation.report(global("private_dns_mode"))+"\nManaged owner: "+owner()+"\nBoot integrity, modem, vendor firmware: verify with OEM or USB companion.\n\nGuardian:\n"+Guardian.latest(this));}
