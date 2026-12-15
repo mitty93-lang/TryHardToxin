@@ -13,6 +13,10 @@ public final class Guardian {
  static SharedPreferences prefs(Context c){return c.getSharedPreferences("guardian",Context.MODE_PRIVATE);}
  static boolean enabled(Context c){return prefs(c).getBoolean("enabled",true);}
  static String latest(Context c){return prefs(c).getString("last","No cycle recorded yet");}
+ static String registrationLabel(Context c){
+  JobScheduler scheduler=c.getSystemService(JobScheduler.class);
+  return JobRegistration.observe(enabled(c),scheduler==null?null:()->scheduler.getPendingJob(JOB)!=null).label();
+ }
  static void schedule(Context c){
   JobScheduler s=c.getSystemService(JobScheduler.class);
   if(s!=null&&enabled(c)&&s.getPendingJob(JOB)==null){
