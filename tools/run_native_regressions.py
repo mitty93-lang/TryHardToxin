@@ -7,6 +7,7 @@ from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
 JAVA=Path("android/app/src/main/java/com/synthicsoft/tryhardtoxin")
 SUITES={
+ "AuditAge":"android-audit-age/v0.1.0",
  "InstalledBuild":"android-installed-build/v0.1.0",
  "SettingsAccessOutcome":"android-settings-access-outcome/v0.1.0",
  "AdvisoryDestination":"android-advisory-preview/v0.1.0",
