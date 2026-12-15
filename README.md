@@ -16,6 +16,8 @@
 
 ## Start here
 
+**Latest integrated improvement:** [Android Debug Status v0.1.0](docs/android-debug-status/v0.1.0/README.md) clarifies reported debugging observations without treating a reported zero as proof debugging is disabled. [Qualification run](https://github.com/mitty93-lang/TryHardToxin/actions/runs/49436172358) passed for that commit.
+
 **Latest source preview:** [Android Policy Write Guard v0.1.0](source-previews/android-policy-write-guard/v0.1.0/README.md) rechecks authorization and current policy before journaled Android writes. **No production APK is published.**
 
 - [Source ZIPs, checksums and receipts](docs/SOURCE-PREVIEW-DOWNLOADS.md) · [Verification instructions](docs/RELEASE.md#download-and-verify-source) · [Quick start](#quick-start).
@@ -216,6 +218,11 @@ The table is an earlier historical snapshot. Later exact emulator evidence is re
 
 These verified source ZIPs contain no APK or signing material. They do not change the production release status above.
 
+[Browse the indexed source ZIPs, checksums and receipts](docs/SOURCE-PREVIEW-DOWNLOADS.md), or expand the original source-preview directory below.
+
+<details>
+<summary>Expand complete historical source-preview directory</summary>
+
 | Cycle deliverable | What you can use | Download |
 | --- | --- | --- |
 | [Android Policy Write Guard v0.1.0](https://github.com/mitty93-lang/TryHardToxin/blob/2a5fd43bf5e54700e7b134321097e450c54608e8/source-previews/android-policy-write-guard/v0.1.0/README.md) | Recheck authorization before journaled Android policy writes | [ZIP](https://raw.githubusercontent.com/mitty93-lang/TryHardToxin/2a5fd43bf5e54700e7b134321097e450c54608e8/source-previews/android-policy-write-guard/TryHardToxin-android-policy-write-guard-v0.1.0-source-preview.zip) · [Evidence](https://github.com/mitty93-lang/TryHardToxin/blob/2a5fd43bf5e54700e7b134321097e450c54608e8/source-previews/android-policy-write-guard/v0.1.0/EVIDENCE.md) · [Receipt](source-previews/android-policy-write-guard/v0.1.0/receipt.json) |
@@ -285,6 +292,8 @@ These verified source ZIPs contain no APK or signing material. They do not chang
 | [Android installer review v0.1.0](https://github.com/mitty93-lang/TryHardToxin/blob/02b2ab31babd4a25e913a7c1358c1264037e166c/source-previews/android-installer-review/v0.1.0/README.md) | Review the installer of record for third-party apps in authorized Android audits, with private aggregate counts by default. | [Source ZIP](https://raw.githubusercontent.com/mitty93-lang/TryHardToxin/02b2ab31babd4a25e913a7c1358c1264037e166c/source-previews/android-installer-review/TryHardToxin-installer-review-v0.1.0-source-preview.zip) |
 | [Android hardening review](https://github.com/mitty93-lang/TryHardToxin/blob/4e68b3d7e7480c020781b7aab8298a0c40fe1ada/source-previews/android-hardening-review/README.md) | Check authorized Android audit exports against the four hardening settings and distinguish mismatch from missing evidence. | [Source ZIP](https://raw.githubusercontent.com/mitty93-lang/TryHardToxin/4e68b3d7e7480c020781b7aab8298a0c40fe1ada/source-previews/android-hardening-review/TryHardToxin-hardening-review-source-preview.zip) |
 | [Offline APK provenance](https://github.com/mitty93-lang/TryHardToxin/blob/7ed252911b10c456393379575933611a8b5c10e4/source-previews/apk-provenance/README.md) | Check a local APK against an independently trusted SHA-256 digest and exact signing-certificate set without installing it. | [Source ZIP](https://raw.githubusercontent.com/mitty93-lang/TryHardToxin/7ed252911b10c456393379575933611a8b5c10e4/source-previews/apk-provenance/TryHardToxin-apk-provenance-source-preview.zip) |
+
+</details>
 
 ### Production engineering commitment
 
