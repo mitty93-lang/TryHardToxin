@@ -16,6 +16,8 @@
 
 ## Start here
 
+**Saved audit privacy:** [Android Audit Focus Lock v0.1.0](docs/android-audit-focus-lock/v0.1.0/README.md) closes saved report details as soon as the dashboard loses input focus.
+
 **Installed app privacy evidence:** [Android App Network Evidence v0.1.0](docs/android-app-network-evidence/v0.1.0/README.md) checks this app’s Internet permission on the dashboard without making a network request.
 
 **Local audit controls:** [Android Clear Saved Audit v0.1.0](docs/android-clear-saved-audit/v0.1.0/README.md) deletes the current local audit report on confirmation without changing app settings or security policy.
