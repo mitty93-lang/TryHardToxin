@@ -1,5 +1,7 @@
 # Qualification ledger — 0.3.0 source preview
 
+> The 0.3.0–0.5.1 entries below are historical. [Current native qualification](https://github.com/mitty93-lang/TryHardToxin/actions/runs/49579234291) verifies debug SDK build/install, read-only companion audits and the native test suite on API 35, 36 and 37.2. It does not verify OEM hardware, physical writes or production signing. See [current scope](ENGINEERING.md#current-scope-and-next-milestone).
+
 ## Executed locally
 - Host: 41/41 Python stateful tests; previous 28 + 13 autonomous regression tests.
 - Mobile policy engine: 11/11 JVM synthetic tests using the actual shared Java logic and a fake Android adapter.

@@ -4,6 +4,12 @@ Research → develop → test → analyze → optimize → retest → validate �
 
 Every catalog case has an observable defensive outcome, a test scope, and a build-specific evidence record. Unresolved cases are prioritized for another R&D iteration rather than counted as successful. Keep the actual evidence and the next corrective action. Use concise reports and retain diagnostic logs separately.
 
+## Current scope and next milestone
+
+- **PC companion:** the read-only audit ran on official Android debug emulators and produced evidence for patch, installed-app, network and configuration review. Host tests ran on Linux, Windows and macOS. The companion implements an authorized, reversible four-setting maintenance transaction; those read-only emulator runs do not qualify physical USB writes or rollback.
+- **Native Android:** the debug SDK build installed and ran on API 35, 36 and 37.2. [Audit Share Expiry’s qualification](https://github.com/mitty93-lang/TryHardToxin/actions/runs/49579234291) covered ten native tests per API, including local audit display, report disclosure and deletion, screen/focus privacy, and limited-share review. Device-owner policy enforcement, Samsung One UI hardware, OEM OTA installation and production signing are separate acceptance gates.
+- **Next milestone: integrated update assurance (THT-R02/R04/R05/R07/R09/R10).** Reconcile the companion’s read-only device inventory with pinned official OEM advisories for the exact build. Report OS, vendor, boot, WebView and Google Play layer results separately, with source and evidence hashes. Exercise exact public entry points on retained authentic emulator audits and reject omitted, altered or wrong-build evidence. This is a planned milestone, not shipped functionality.
+
 ## Continuity by design
 
 - Independent host-platform, JVM, APK compilation, and exact-version emulator tracks run independently where dependencies permit. Matrix failures do not cancel sibling jobs. Aggregate results and preserve artifacts even after a partial run.

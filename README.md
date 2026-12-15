@@ -28,13 +28,15 @@
 
 **Audit privacy:** [Android Audit Share Boundary v0.1.0](docs/android-audit-share-boundary/v0.1.0/README.md) verifies the two-field share preview and Cancel path, and tells you when Android cannot open its share sheet.
 
-**Latest integrated improvement:** [Android Debug Status v0.1.0](docs/android-debug-status/v0.1.0/README.md) clarifies reported debugging observations without treating a reported zero as proof debugging is disabled. [Qualification run](https://github.com/mitty93-lang/TryHardToxin/actions/runs/49436172358) passed for that commit.
+**Latest native source preview:** [Android Audit Share Expiry v0.1.0](docs/android-audit-share-expiry/v0.1.0/README.md) closes a pending share review when Android pauses the dashboard. [Exact qualification](https://github.com/mitty93-lang/TryHardToxin/actions/runs/49579234291) passed all ten tests on each of the three emulator versions. [Recent native downloads](docs/SOURCE-PREVIEW-DOWNLOADS.md#recent-native-android-previews).
 
-**Latest source preview:** [Android Policy Write Guard v0.1.0](source-previews/android-policy-write-guard/v0.1.0/README.md) rechecks authorization and current policy before journaled Android writes. **No production APK is published.**
+**Latest source preview:** [Qualification Retry Review v0.1.0](source-previews/qualification-retry-review/v0.1.0/README.md) is a receipt-backed download for inspecting qualification attempts. The latest native preview is linked above. **No production APK is published.**
 
 - [Source ZIPs, checksums and receipts](docs/SOURCE-PREVIEW-DOWNLOADS.md) · [Verification instructions](docs/RELEASE.md#download-and-verify-source) · [Quick start](#quick-start).
 - [Requirements and roadmap](docs/REQUIREMENTS.md) and [release and qualification status](#release-status).
 - [Public failure ledger](FAILURE-LEDGER.md).
+
+**What’s verified today:** The PC companion’s read-only audit and native Android privacy controls ran on official debug emulators. The four-setting PC transaction and owner-only Android policy paths are implemented, but those emulator runs did not apply policies or qualify physical phones. See [current engineering scope and next milestone](docs/ENGINEERING.md#current-scope-and-next-milestone).
 
 ## Your phone. Your security.
 
