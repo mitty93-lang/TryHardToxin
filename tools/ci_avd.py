@@ -105,7 +105,7 @@ def run(api, sdk, apk, test_apk, out):
             try:
                 r = call([adb, '-s', serial, 'shell', 'am', 'instrument', '-w', 'com.synthicsoft.tryhardtoxin.test/androidx.test.runner.AndroidJUnitRunner'], timeout=180, check=False)
                 (out/'instrumentation.log').write_text(r.stdout+'\n'+r.stderr, encoding='utf-8')
-                evidence['checks']['instrumentation'] = 'pass' if r.returncode == 0 and re.search(r'^OK \(7 tests\)\r?$', r.stdout, re.MULTILINE) and 'FAILURES!!!' not in r.stdout else 'needs_rework'
+                evidence['checks']['instrumentation'] = 'pass' if r.returncode == 0 and re.search(r'^OK \(8 tests\)\r?$', r.stdout, re.MULTILINE) and 'FAILURES!!!' not in r.stdout else 'needs_rework'
             except (OSError, sp.SubprocessError) as exc:
                 (out/'instrumentation.log').write_text(type(exc).__name__, encoding='utf-8')
                 evidence['checks']['instrumentation'] = 'incomplete'

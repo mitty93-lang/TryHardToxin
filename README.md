@@ -16,6 +16,8 @@
 
 ## Start here
 
+**Installed app privacy evidence:** [Android App Network Evidence v0.1.0](docs/android-app-network-evidence/v0.1.0/README.md) checks this app’s Internet permission on the dashboard without making a network request.
+
 **Local audit controls:** [Android Clear Saved Audit v0.1.0](docs/android-clear-saved-audit/v0.1.0/README.md) deletes the current local audit report on confirmation without changing app settings or security policy.
 
 **Screen privacy:** [Android Audit Screen Privacy v0.1.0](docs/android-audit-screen-privacy/v0.1.0/README.md) enables Android secure-window protection for the audit dashboard. The limited, previewed share action stays available.
