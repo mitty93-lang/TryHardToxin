@@ -12,7 +12,14 @@ public final class Guardian {
  static String reportSaveLabel(){return reportSave.label();}
  static SharedPreferences prefs(Context c){return c.getSharedPreferences("guardian",Context.MODE_PRIVATE);}
  static boolean enabled(Context c){return prefs(c).getBoolean("enabled",true);}
- static String latest(Context c){return prefs(c).getString("last","No cycle recorded yet");}
+ static String latest(Context c){return prefs(c).getString("last","No saved report");}
+ static synchronized boolean deleteSavedAudit(Context c){
+  try {
+   if(!prefs(c).edit().remove("last").commit())return false;
+   reportSave=ReportSaveState.UNKNOWN;
+   return true;
+  } catch(RuntimeException unavailable){return false;}
+ }
  static String registrationLabel(Context c){
   JobScheduler scheduler=c.getSystemService(JobScheduler.class);
   return JobRegistration.observe(enabled(c),scheduler==null?null:()->scheduler.getPendingJob(JOB)!=null).label();

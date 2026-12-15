@@ -1,0 +1,63 @@
+diff --git a/android/app/src/main/java/com/synthicsoft/tryhardtoxin/Guardian.java b/android/app/src/main/java/com/synthicsoft/tryhardtoxin/Guardian.java
+index 210bf39..fd74765 100644
+--- a/android/app/src/main/java/com/synthicsoft/tryhardtoxin/Guardian.java
++++ b/android/app/src/main/java/com/synthicsoft/tryhardtoxin/Guardian.java
+@@ -12,7 +12,14 @@ public final class Guardian {
+  static String reportSaveLabel(){return reportSave.label();}
+  static SharedPreferences prefs(Context c){return c.getSharedPreferences("guardian",Context.MODE_PRIVATE);}
+  static boolean enabled(Context c){return prefs(c).getBoolean("enabled",true);}
+- static String latest(Context c){return prefs(c).getString("last","No cycle recorded yet");}
++ static String latest(Context c){return prefs(c).getString("last","No saved report");}
++ static synchronized boolean deleteSavedAudit(Context c){
++  try {
++   if(!prefs(c).edit().remove("last").commit())return false;
++   reportSave=ReportSaveState.UNKNOWN;
++   return true;
++  } catch(RuntimeException unavailable){return false;}
++ }
+  static String registrationLabel(Context c){
+   JobScheduler scheduler=c.getSystemService(JobScheduler.class);
+   return JobRegistration.observe(enabled(c),scheduler==null?null:()->scheduler.getPendingJob(JOB)!=null).label();
+diff --git a/android/app/src/main/java/com/synthicsoft/tryhardtoxin/MainActivity.java b/android/app/src/main/java/com/synthicsoft/tryhardtoxin/MainActivity.java
+index 3c93886..6b7717b 100644
+--- a/android/app/src/main/java/com/synthicsoft/tryhardtoxin/MainActivity.java
++++ b/android/app/src/main/java/com/synthicsoft/tryhardtoxin/MainActivity.java
+@@ -23,7 +23,7 @@ public final class MainActivity extends Activity {
+  section("00 / Autonomous protection");button("Run protection cycle now",()->{Guardian.cycle(this);refresh();});button("Pause periodic protection",()->{notice(Guardian.pause(this));refresh();});button("Resume periodic protection",()->{Guardian.resume(this);Guardian.cycle(this);refresh();});section("01 / Update every supported layer");button("System & firmware updates",this::openUpdateScreen);button("Troubleshoot an update check",this::showUpdateTriage);button("Google Play system update / security",()->open(Settings.ACTION_SECURITY_SETTINGS));button("Google Play app updates",()->market("com.android.vending","market://search?q=updates"));button("Galaxy Store / Samsung apps",()->market("com.sec.android.app.samsungapps","samsungapps://MainPage"));button("OEM security advisories",()->openAdvisory(AdvisoryDestination.forManufacturer(Build.MANUFACTURER)));
+  section("02 / Reduce attack surface");button("Review screen lock & Play Protect",()->open(Settings.ACTION_SECURITY_SETTINGS));button("Review unknown app installation",()->open(Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES));button("Review accessibility services",()->open(Settings.ACTION_ACCESSIBILITY_SETTINGS));button("Review notification access",()->open("android.settings.ACTION_NOTIFICATION_LISTENER_SETTINGS"));button("Review overlay permissions",()->open(Settings.ACTION_MANAGE_OVERLAY_PERMISSION));button("Review VPN",()->open(Settings.ACTION_VPN_SETTINGS));button("Review DNS, proxy & network",()->open(Settings.ACTION_WIRELESS_SETTINGS));button("Review developer / USB / wireless debugging",()->open(Settings.ACTION_APPLICATION_DEVELOPMENT_SETTINGS));button("Review installed applications",()->open(Settings.ACTION_APPLICATION_SETTINGS));
+  section("03 / Managed device automation");button("Enable automatic OTA policy (device owner)",()->policy(true));button("Restore previous OTA policy",()->policy(false));
+- section("04 / Verify & export");button("Refresh local audit",this::refresh);disclosureButton=button(disclosure.label(),()->{disclosure.toggle();refresh();});button("Review & share limited audit",this::showLimitedAuditDialog);button("Android security bulletins",()->openAdvisory(AdvisoryDestination.ANDROID));heading("Local-only audit. No root, telemetry, account or background network access. OEM availability controls actual updates. A reported patch or setting is not proof of absence of compromise.",14);Guardian.schedule(this);Guardian.cycle(this);refresh();}
++ section("04 / Verify & export");button("Refresh local audit",this::refresh);disclosureButton=button(disclosure.label(),()->{disclosure.toggle();refresh();});button("Review & share limited audit",this::showLimitedAuditDialog);button("Delete saved audit report",this::showDeleteSavedAuditDialog);button("Android security bulletins",()->openAdvisory(AdvisoryDestination.ANDROID));heading("Local-only audit. No root, telemetry, account or background network access. OEM availability controls actual updates. A reported patch or setting is not proof of absence of compromise.",14);Guardian.schedule(this);Guardian.cycle(this);refresh();}
+  private int dp(int n){return Math.round(n*getResources().getDisplayMetrics().density);}
+  private TextView heading(String s,int size){TextView t=new TextView(this);t.setText(s);t.setTextSize(size);t.setTextColor(ink);t.setPadding(0,dp(7),0,dp(7));content.addView(t);return t;}
+  private void markAccessibleHeading(TextView t){
+@@ -64,6 +64,16 @@ public final class MainActivity extends Activity {
+     catch(ActivityNotFoundException|SecurityException e){notice("No permitted browser opened this advisory.");}
+    }).show();
+  }
++ AlertDialog showDeleteSavedAuditDialog(){
++  return new AlertDialog.Builder(this).setTitle("Delete saved audit report?")
++   .setMessage("This removes the current local report. Security settings stay unchanged. A later protection cycle can save a new report.")
++   .setNegativeButton("Cancel",null).setPositiveButton("Delete",(dialog,which)->{
++    boolean deleted=Guardian.deleteSavedAudit(this);
++    disclosure.collapse();
++    refresh();
++    notice(deleted?"Saved audit report deleted.":"Deletion could not be confirmed.");
++   }).show();
++ }
+  AlertDialog showLimitedAuditDialog(){
+   KeyguardManager k=getSystemService(KeyguardManager.class);
+   LockObservation lock=LockObservation.read(k==null?null:k::isDeviceSecure);
+diff --git a/tools/ci_avd.py b/tools/ci_avd.py
+index e855108..c8c0e38 100644
+--- a/tools/ci_avd.py
++++ b/tools/ci_avd.py
+@@ -105,7 +105,7 @@ def run(api, sdk, apk, test_apk, out):
+             try:
+                 r = call([adb, '-s', serial, 'shell', 'am', 'instrument', '-w', 'com.synthicsoft.tryhardtoxin.test/androidx.test.runner.AndroidJUnitRunner'], timeout=180, check=False)
+                 (out/'instrumentation.log').write_text(r.stdout+'\n'+r.stderr, encoding='utf-8')
+-                evidence['checks']['instrumentation'] = 'pass' if r.returncode == 0 and re.search(r'^OK \(6 tests\)\r?$', r.stdout, re.MULTILINE) and 'FAILURES!!!' not in r.stdout else 'needs_rework'
++                evidence['checks']['instrumentation'] = 'pass' if r.returncode == 0 and re.search(r'^OK \(7 tests\)\r?$', r.stdout, re.MULTILINE) and 'FAILURES!!!' not in r.stdout else 'needs_rework'
+             except (OSError, sp.SubprocessError) as exc:
+                 (out/'instrumentation.log').write_text(type(exc).__name__, encoding='utf-8')
+                 evidence['checks']['instrumentation'] = 'incomplete'

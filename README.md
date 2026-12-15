@@ -16,6 +16,8 @@
 
 ## Start here
 
+**Local audit controls:** [Android Clear Saved Audit v0.1.0](docs/android-clear-saved-audit/v0.1.0/README.md) deletes the current local audit report on confirmation without changing app settings or security policy.
+
 **Screen privacy:** [Android Audit Screen Privacy v0.1.0](docs/android-audit-screen-privacy/v0.1.0/README.md) enables Android secure-window protection for the audit dashboard. The limited, previewed share action stays available.
 
 **Audit privacy:** [Android Audit Share Boundary v0.1.0](docs/android-audit-share-boundary/v0.1.0/README.md) verifies the two-field share preview and Cancel path, and tells you when Android cannot open its share sheet.
