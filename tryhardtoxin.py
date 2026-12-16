@@ -111,9 +111,10 @@ def sync(folder,months):
    elif name=='kev':
     obj=json.loads(data); rows=obj['vulnerabilities']; result['kev']=[{'id':x['cveID'],'vendor':x.get('vendorProject'),'product':x.get('product'),'action':x.get('requiredAction')} for x in rows]; status['catalog_version']=obj.get('catalogVersion')
    elif name=='mitre':
-    obj=json.loads(data); result['mobile_techniques']=[{'id':r.get('external_id'),'name':x.get('name'),'url':r.get('url')} for x in obj['objects'] if x.get('type')=='attack-pattern' and not x.get('revoked') and not x.get('x_mitre_deprecated') and 'Android' in x.get('x_mitre_platforms',[]) for r in x.get('external_references',[]) if r.get('source_name')=='mitre-mobile-attack']
+    obj=json.loads(data)
     from intel_index import mobile_records
     result['mobile_records']=mobile_records(obj)
+    result['mobile_techniques']=[{k:r[k] for k in ('id','name','url')} for r in result['mobile_records'] if r['kind']=='attack-pattern']
     if not result['mobile_techniques']: raise Stop('No Android techniques parsed')
    else:
     ids=sorted(set(re.findall(r'\bCVE-\d{4}-\d{4,}\b',data.decode('utf-8','replace')))); status['cve_count']=len(ids); status['review']='OEM release applicability requires manual verification'; status['cves']=ids

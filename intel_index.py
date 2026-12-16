@@ -23,7 +23,12 @@ def mobile_records(bundle):
         if not isinstance(name,str) or not name.strip(): continue
         for ref in mappings(x.get('external_references')):
             ident=ref.get('external_id')
-            if ref.get('source_name')!='mitre-mobile-attack' or not isinstance(ident,str) or not ATTACK[kind].fullmatch(ident): continue
+            ref_source=ref.get('source_name')
+            domains=x.get('x_mitre_domains')
+            scoped=isinstance(domains,list) and domains == ['mobile-attack']
+            legacy=ref_source=='mitre-mobile-attack' and (domains is None or scoped)
+            current=ref_source=='mitre-attack' and scoped
+            if not (legacy or current) or not isinstance(ident,str) or not ATTACK[kind].fullmatch(ident): continue
             url='https://attack.mitre.org/'+('techniques/'+ident.replace('.','/') if kind=='attack-pattern' else 'software/'+ident)+'/'
             records[ident]={'id':ident,'name':name[:256],'kind':kind,'url':url,'platform':'Android'}
     return [records[k] for k in sorted(records)]

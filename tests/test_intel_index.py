@@ -26,3 +26,11 @@ class IndexTests(unittest.TestCase):
     def test_unhashable_type(self):
         self.assertEqual(mobile_records({'objects':[{'type':[]}]}),[])
         self.assertEqual(public_index({'mobile_records':[{'kind':[]} ]})['counts']['android_software'],0)
+
+    def test_current_mitre_name_requires_explicit_mobile_only_domain(self):
+        def modern(ident,domains,**more):
+            return self.row(ident,'attack-pattern',external_references=[{'source_name':'mitre-attack','external_id':ident}],x_mitre_domains=domains,**more)
+        objects=[modern('T1001',['mobile-attack']),modern('T1002',['enterprise-attack']),
+                 modern('T1003',None),modern('T1004',['mobile-attack','ics-attack']),
+                 modern('T1005',['mobile-attack'],revoked=True)]
+        self.assertEqual([x['id'] for x in mobile_records({'objects':objects})],['T1001'])
