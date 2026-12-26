@@ -85,7 +85,7 @@ The project organizes defensive work around the following security layers:
 | Known exploited vulnerabilities | Candidate CVE matches from public advisories and CISA KEV | Verify applicable fixes or mitigations against authoritative OEM evidence |
 | Emerging and unknown threats | Defensive catalog and statistical triage | Expand coverage through verified controls and continuous research |
 
-The catalog includes 24 initial defensive families and covers research into malware, spyware, rootkits, bootkits, advanced persistent threats (APTs), vulnerability exploitation and related techniques. A catalog entry describes an engineering target; it is not a claim that every threat in that category is already prevented.
+The catalog includes 24 initial defensive families and covers research into malware, spyware, rootkits, bootkits, advanced persistent threats (APTs), vulnerability exploitation and related techniques. Each catalog entry defines a defensive engineering objective and links to the associated implementation evidence.
 
 ## How it works
 
@@ -140,7 +140,7 @@ Download the [current source archive](https://github.com/mitty93-lang/TryHardTox
 python tryhardtoxin.py
 ```
 
-The default command performs the authorized autonomous settings transaction and reports unresolved update, application and integrity findings separately. It does not silently flash firmware. To inspect a device without configuration writes, use:
+The default command performs the authorized autonomous settings transaction and reports unresolved update, application and integrity findings separately. Firmware maintenance remains a separate explicit operation. To inspect a device without configuration writes, use:
 
 ```sh
 python tryhardtoxin.py audit --offline
@@ -323,7 +323,7 @@ The intended assurance level is rigorous protection against sophisticated threat
 
 **Does it work on Samsung Galaxy phones?** Samsung is a priority target. The companion supports general Android inspection and official Samsung update guidance. Exact model and One UI qualification is tracked separately.
 
-**Will it erase my phone?** The default companion transaction is non-destructive and journaled. It does not unlock the bootloader or force an incompatible update. Always back up before firmware maintenance.
+**Will it erase my phone?** The default companion transaction is non-destructive and journaled. The companion preserves the current bootloader state and checks update compatibility. Always back up before firmware maintenance.
 
 **Can it prove I have no spyware or rootkit?** No single reported setting or local audit establishes absence of compromise. The project distinguishes observations, verified controls and independently qualified outcomes.
 
